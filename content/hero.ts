@@ -60,3 +60,9 @@ export const ACTIVE_HERO_VARIANT: HeroVariantId = HERO_CONTROL;
 export function getHeroVariant(id?: string): HeroVariant {
   return (id && Object.hasOwn(HERO_VARIANTS, id) ? HERO_VARIANTS[id as HeroVariantId] : HERO_VARIANTS[ACTIVE_HERO_VARIANT]);
 }
+
+// FE-135 visual split test. Control is the Fidura check.
+export type HeroVisualId = "fidura-check" | "comparison";
+export const HERO_VISUALS: ReadonlyArray<HeroVisualId> = ["fidura-check", "comparison"];
+export const HERO_VISUAL_CONTROL: HeroVisualId = "fidura-check";
+export const ACTIVE_HERO_VISUAL: HeroVisualId = HERO_VISUAL_CONTROL;

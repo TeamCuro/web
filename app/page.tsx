@@ -7,6 +7,7 @@ import TrustRow from "@/components/TrustRow";
 import { PRIVACY_LINE } from "@/lib/messaging";
 import { resolveCopy } from "@/content/gated";
 import { getHeroVariant } from "@/content/hero";
+import HeroCheck from "@/components/home/HeroCheck";
 
 export default function Home() {
   const hero = getHeroVariant();
@@ -34,50 +35,7 @@ export default function Home() {
                 </div>
                 <TrustRow placement="home_hero" />
               </div>
-              <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura 'Send a Check' screen, step 1 of 5: entering a $250.00 amount with a memo, ready to continue to delivery."
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Send a Check</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-steps">
-                      <span className="on">Amount</span>
-                      <span>Delivery</span>
-                      <span>Payee</span>
-                      <span>Funding</span>
-                      <span>Review</span>
-                    </div>
-                    <div>
-                      <div className="aw-eyebrow">Step 1 of 5</div>
-                      <div className="aw-title">How much are you sending?</div>
-                      <div className="aw-sub">Enter the check amount and an optional memo.</div>
-                    </div>
-                    <div className="aw-amount">
-                      <span className="cur">$</span>
-                      <span className="amt">250.00</span>
-                    </div>
-                    <div className="aw-field">
-                      <span className="fl">Memo (optional)</span>Home care, March
-                    </div>
-                    <div className="aw-btns">
-                      <span className="aw-btn ghost">Cancel</span>
-                      <span className="aw-btn green">Next →</span>
-                    </div>
-                  </div>
-                </div>
-                <p className="appshot-cap">
-                  <CheckSvg />
-                  Create a check in five steps: amount, delivery, payee, funding, and review.
-                </p>
-              </div>
+              <HeroCheck />
             </div>
           </div>
         </section>
