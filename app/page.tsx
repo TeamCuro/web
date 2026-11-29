@@ -4,7 +4,6 @@ import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
-import { PRIVACY_LINE } from "@/lib/messaging";
 import { isApproved, gatedText, resolveCopy, type CopyParts } from "@/content/gated";
 import HowTracks from "@/components/home/HowTracks";
 import LiveLink from "@/components/LiveLink";
@@ -13,6 +12,8 @@ import HeroCheck from "@/components/home/HeroCheck";
 import ProblemBand from "@/components/home/ProblemBand";
 import CheckTimeline from "@/components/home/CheckTimeline";
 import { FLAGS } from "@/lib/flags";
+import type { Metadata } from "next";
+import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import FeaturePhone from "@/components/home/FeaturePhone";
 
@@ -77,6 +78,22 @@ const PERSONAS = [
     label: "For partners",
   },
 ];
+
+const HOME_DESCRIPTION = resolveCopy([
+  "Write a check online and print, mail, or send it",
+  { gate: "timingClaims", on: " instantly" },
+  ".",
+  { gate: "privacyLine", on: " Your account number never appears on the check." },
+  " The person you pay needs no Fidura account.",
+]);
+
+// Own description so the gated lines in the layout default never reach the home page.
+// Next replaces openGraph/twitter wholesale, so the shared defaults are spread back in.
+export const metadata: Metadata = {
+  description: HOME_DESCRIPTION,
+  openGraph: { ...defaultOpenGraph, description: HOME_DESCRIPTION },
+  twitter: { ...defaultTwitter, description: HOME_DESCRIPTION },
+};
 
 export default function Home() {
   const hero = getHeroVariant();
@@ -268,7 +285,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PRODUCT SHOWCASE */}
+        {/* FEATURE ROWS (FE-142) */}
         <section className="sec">
           <div className="wrap">
             <div className="sec-head center" style={{ margin: "0 auto 56px" }}>
@@ -277,135 +294,129 @@ export default function Home() {
               </span>
               <h2>The app that does the work behind the check.</h2>
             </div>
-            <div className="showcase">
-              <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura Payees screen listing saved recipients: Riverside Home Care and City Utilities marked Known, Meadow Pharmacy marked Unverified, all Active."
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Payees</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-head">
-                      <div>
-                        <div className="aw-eyebrow">Payees</div>
-                        <div className="aw-title">Your saved recipients</div>
-                      </div>
-                      <span className="aw-btn blue">+ Create payee</span>
+            <div className="hm-rows">
+              <div className="hm-row">
+                <div className="hm-ui-wrap">
+                  <div
+                    className="hm-ui"
+                    role="img"
+                    aria-label="Sample data. Fidura Payees list showing which payees are verified, so you know before you pay: Riverside Home Care and City Utilities are verified, Meadow Pharmacy is not verified yet."
+                  >
+                    <span className="hm-ui-sample">Sample data</span>
+                    <div className="hm-ui-t">Payees</div>
+                    <div className="hm-ui-r">
+                      <span>Riverside Home Care</span>
+                      <span className="hm-bdg hm-bdg-ok">Verified</span>
                     </div>
-                    <div className="aw-tbl">
-                      <div className="aw-trow hd">
-                        <span>Name</span>
-                        <span>Trust</span>
-                        <span>Status</span>
-                      </div>
-                      <div className="aw-trow">
-                        <span className="aw-name">
-                          <span className="aw-ava">R</span>Riverside Home Care
-                        </span>
-                        <span className="aw-pill known">Known</span>
-                        <span className="aw-pill ok">Active</span>
-                      </div>
-                      <div className="aw-trow">
-                        <span className="aw-name">
-                          <span className="aw-ava">C</span>City Utilities
-                        </span>
-                        <span className="aw-pill known">Known</span>
-                        <span className="aw-pill ok">Active</span>
-                      </div>
-                      <div className="aw-trow">
-                        <span className="aw-name">
-                          <span className="aw-ava">M</span>Meadow Pharmacy
-                        </span>
-                        <span className="aw-pill warn">Unverified</span>
-                        <span className="aw-pill ok">Active</span>
-                      </div>
+                    <div className="hm-ui-r">
+                      <span>City Utilities</span>
+                      <span className="hm-bdg hm-bdg-ok">Verified</span>
+                    </div>
+                    <div className="hm-ui-r">
+                      <span>Meadow Pharmacy</span>
+                      <span className="hm-bdg hm-bdg-wn">Not verified yet</span>
                     </div>
                   </div>
+                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
                 </div>
-                <p className="appshot-cap">
-                  <CheckSvg />
-                  See who&rsquo;s verified before you pay.
-                </p>
-              </div>
-              <div>
-                <span className="eyebrow">Send securely</span>
-                <h2 style={{ marginBottom: 18 }}>You always know exactly who it&rsquo;s going to.</h2>
-                <p className="lede" style={{ color: "var(--fg-3)" }}>
-                  Every recipient is a saved payee with a trust status you can see at a glance. Print the check, mail
-                  it, or send it instantly. {PRIVACY_LINE}
-                </p>
-              </div>
-            </div>
-            <div className="showcase" style={{ marginTop: 64 }}>
-              <div>
-                <span className="eyebrow">Track &amp; confirm</span>
-                <h2 style={{ marginBottom: 18 }}>Track it, with the record already made.</h2>
-                <p className="lede" style={{ color: "var(--fg-3)" }}>
-                  See what you&rsquo;ve sent, received, and what&rsquo;s still pending. Every payment keeps an
-                  audit-ready record automatically, so when someone asks, the answer is already there.
-                </p>
-              </div>
-              <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and not yet cashed."
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Dashboard</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-head">
-                      <div>
-                        <div className="aw-eyebrow">Dashboard</div>
-                        <div className="aw-title">Welcome back, Morgan</div>
-                        <div className="aw-sub">Here&rsquo;s what&rsquo;s happening with your payments.</div>
-                      </div>
-                      <div className="aw-seg">
-                        <span>7d</span>
-                        <span className="on">30d</span>
-                        <span>90d</span>
-                      </div>
-                    </div>
-                    <div className="aw-cards">
-                      <div className="aw-card">
-                        <div className="k">Sent</div>
-                        <div className="v">$3,941.00</div>
-                        <div className="d">13 checks</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Received</div>
-                        <div className="v">$37.00</div>
-                        <div className="d">2 checks</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Pending</div>
-                        <div className="v">$3,795.00</div>
-                        <div className="d">7 pending</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Not yet cashed</div>
-                        <div className="v">0</div>
-                        <div className="d">All cashed</div>
-                      </div>
-                    </div>
-                  </div>
+                <div className="hm-row-text">
+                  <p className="eyebrow">Send to the right person</p>
+                  <h3>See who&rsquo;s verified before you pay.</h3>
+                  <p>Every payee shows whether we&rsquo;ve verified them, so you know before the check goes out.</p>
+                  <p className="hm-row-call">Meadow Pharmacy isn&rsquo;t verified yet. Check before you pay.</p>
                 </div>
-                <p className="appshot-cap">
-                  <CheckSvg />
-                  Sent, received, and pending totals, each with an audit-ready record.
-                </p>
+              </div>
+              <div className="hm-row hm-row-rev">
+                <div className="hm-ui-wrap">
+                  <div
+                    className="hm-ui"
+                    role="img"
+                    aria-label="Sample data. Fidura approval request: a $1,250 payment to Sunrise Home Care waits for a family member to approve or decline it."
+                  >
+                    <span className="hm-ui-sample">Sample data</span>
+                    <div className="hm-ui-t">Approval needed</div>
+                    <div className="hm-appr">
+                      <div className="hm-appr-q">Maria wants to send $1,250 to Sunrise Home Care.</div>
+                      <div className="hm-appr-bt">
+                        <span className="hm-appr-ok">Approve</span>
+                        <span className="hm-appr-no">Decline</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
+                </div>
+                <div className="hm-row-text">
+                  <p className="eyebrow">Approvals for families</p>
+                  <h3>Big payments wait for a yes.</h3>
+                  <p>Set a rule, and payments over your limit wait until the right family member approves.</p>
+                  <p className="hm-row-call">Maria wants to send $1,250 to Sunrise Home Care. Approve or decline?</p>
+                </div>
+              </div>
+              <div className="hm-row">
+                <div className="hm-ui-wrap">
+                  <div
+                    className="hm-ui"
+                    role="img"
+                    aria-label="Sample data. Fidura payment history: each payment lists who sent it and who approved it, with an Export record button to hand the record over."
+                  >
+                    <span className="hm-ui-sample">Sample data</span>
+                    <div className="hm-ui-t">
+                      Payment history <span className="hm-chip">Export record</span>
+                    </div>
+                    <div className="hm-ui-r">
+                      <span>Riverside Home Care</span>
+                      <span className="hm-ui-m">Sent by Maria, approved by Dan</span>
+                    </div>
+                    <div className="hm-ui-r">
+                      <span>City Utilities</span>
+                      <span className="hm-ui-m">Sent by Maria</span>
+                    </div>
+                    <div className="hm-ui-r">
+                      <span>Meadow Pharmacy</span>
+                      <span className="hm-ui-m">Sent by Dan</span>
+                    </div>
+                  </div>
+                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
+                </div>
+                <div className="hm-row-text">
+                  <p className="eyebrow">A record you can hand over</p>
+                  <h3>Every payment, already written down.</h3>
+                  <p>
+                    Each check keeps who sent it, who approved it, and when it was paid. Download it when an attorney,
+                    CPA, or family member asks.
+                  </p>
+                  <p className="hm-row-call">March records for Mom&rsquo;s household: 12 payments, ready to share.</p>
+                </div>
+              </div>
+              <div className="hm-row hm-row-rev">
+                <div className="hm-ui-wrap">
+                  <div
+                    className="hm-ui"
+                    role="img"
+                    aria-label="Sample data. Fidura funding step: pay from a bank account for $0 or use a debit card for 2.9% + $0.30, and the fee shows before you confirm."
+                  >
+                    <span className="hm-ui-sample">Sample data</span>
+                    <div className="hm-ui-t">Pay for this check</div>
+                    <div className="hm-ui-r hm-ui-sel">
+                      <span>Bank account</span>
+                      <span className="hm-ui-fee">$0</span>
+                    </div>
+                    <div className="hm-ui-r">
+                      <span>Debit card</span>
+                      <span className="hm-ui-fee">2.9% + $0.30</span>
+                    </div>
+                  </div>
+                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
+                </div>
+                <div className="hm-row-text">
+                  <p className="eyebrow">Paying is your choice</p>
+                  <h3>Pay from your bank for free, or use a debit card.</h3>
+                  <p>
+                    Fund each check from your bank account at no cost, or use a debit card for 2.9% + $0.30. You see
+                    the fee before you confirm.
+                  </p>
+                  <p className="hm-row-call">Bank account selected. Fee: $0.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -482,13 +493,5 @@ export default function Home() {
       </main>
       <Footer />
     </div>
-  );
-}
-
-function CheckSvg() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <path d="M5 12l4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
