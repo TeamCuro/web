@@ -10,6 +10,7 @@ import HowTracks from "@/components/home/HowTracks";
 import LiveLink from "@/components/LiveLink";
 import { getHeroVariant } from "@/content/hero";
 import HeroCheck from "@/components/home/HeroCheck";
+import ProblemBand from "@/components/home/ProblemBand";
 import CheckTimeline from "@/components/home/CheckTimeline";
 import { FLAGS } from "@/lib/flags";
 
@@ -124,6 +125,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* PROBLEM BAND (FE-139) */}
+        <ProblemBand />
 
         {/* HOW IT WORKS (FE-137) */}
         <section className="sec" id="how">

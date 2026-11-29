@@ -35,6 +35,12 @@ export function getApprovedStat(id: string): LibraryStat {
   return stat;
 }
 
+// Non-throwing lookup for optional placements: the statistic when it exists and is Approved, otherwise null.
+export function findApprovedStat(id: string): LibraryStat | null {
+  const stat = load().find((s) => s.id === id);
+  return stat && stat.status === "Approved" ? stat : null;
+}
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // YYYY-MM-DD and YYYY-MM become "Month YYYY"; a bare YYYY stays as is.
