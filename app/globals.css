@@ -1220,3 +1220,17 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .hm-pitem b { font-size: 32px; }
 }
 .hm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Feature cards (FE-141) */
+.hm-fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.hm-fc { border: 1px solid var(--border-default); border-radius: 16px; padding: 24px; background: #fff; }
+.hm-fc-ico { width: 48px; height: 48px; border-radius: 12px; background: var(--color-primary-50); color: var(--color-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.hm-fc-ico .ic { width: 24px; height: 24px; }
+.hm-fc h3 { font-size: 22px; line-height: 28px; margin: 0 0 8px; color: var(--color-primary); }
+.hm-fc p { font-size: 18px; line-height: 27px; color: var(--fg-3); margin: 0; }
+.hm-fc-call { border-color: var(--color-primary); background: #F7F9FA; }
+.hm-fc-phone { font-weight: 700; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; display: inline-block; min-height: 44px; line-height: 44px; margin-block: -10px; }
+@media (max-width: 900px) {
+  .hm-fgrid { grid-template-columns: 1fr; gap: 12px; }
+  .hm-fc { padding: 20px; }
+}

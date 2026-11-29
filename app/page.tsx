@@ -13,6 +13,8 @@ import HeroCheck from "@/components/home/HeroCheck";
 import ProblemBand from "@/components/home/ProblemBand";
 import CheckTimeline from "@/components/home/CheckTimeline";
 import { FLAGS } from "@/lib/flags";
+import { SUPPORT_PHONE } from "@/lib/contact";
+import FeaturePhone from "@/components/home/FeaturePhone";
 
 const ICO = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optional?: boolean; icon: React.ReactNode }> = [
@@ -23,6 +25,15 @@ const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optio
   { label: "Deposited", sub: "Money reaches them", show: isApproved("trackingClaims"), icon: <path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" /> },
 ];
 const TIMELINE_STAGES = TIMELINE.filter((t) => t.show);
+
+const FEATURE_CARDS: ReadonlyArray<{ title: string; body: string; icon: React.ReactNode }> = [
+  { title: "Money set aside first", body: "We confirm the money is there and set it aside before anything is sent.", icon: (<><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>) },
+  { title: "Every sender verified", body: "We verify every sender, so the person you pay knows who it\u2019s from.", icon: (<><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>) },
+  { title: "A record you can hand over", body: "Every payment is saved with who sent it, who approved it, and when it was paid.", icon: (<><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></>) },
+  { title: "A secure code on every check", body: "Print or mail a check with a secure code that shows it\u2019s real. If it\u2019s stolen, it\u2019s much harder to cash.", icon: (<><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" /></>) },
+  { title: "They don\u2019t need a Fidura account", body: "The person you pay picks a free bank deposit, or instant pay to a debit card for 1.5%.", icon: (<><path d="M4 12l16-8-6 16-3-7z" /><path d="M11 13l9-9" /></>) },
+];
+
 
 const SEND_STEP1: CopyParts = [
   "We confirm it\u2019s you and set the money aside before anything is sent.",
@@ -227,77 +238,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WHY FIDURA */}
-        <section className="sec bg-tint">
+        {/* FEATURE CARDS */}
+        <section className="sec bg-tint" id="features">
           <div className="wrap">
             <div className="sec-head" style={{ marginBottom: 48 }}>
               <span className="eyebrow">Why Fidura</span>
-              <h2>Proof and control, built into the money itself.</h2>
+              <h2>Proof and control on every payment.</h2>
             </div>
-            <div className="proof-grid">
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+            <div className="hm-fgrid">
+              {FEATURE_CARDS.map((f) => (
+                <div className="hm-fc" key={f.title}>
+                  <span className="hm-fc-ico">
+                    <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...ICO}>{f.icon}</svg>
+                  </span>
+                  <h3>{f.title}</h3>
+                  <p>{f.body}</p>
+                </div>
+              ))}
+              <div className="hm-fc hm-fc-call">
+                <span className="hm-fc-ico">
+                  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...ICO}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
                 </span>
-                <h3>Money set aside first</h3>
-                <p>The money is set aside before a payment is sent, so both sides get proof, not a promise.</p>
-              </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M4 20c0-3.3 3.6-5 8-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    <path d="M16.5 18.5l1.8 1.8 3.2-3.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <h3>Verified identity</h3>
-                <p>Every sender&rsquo;s identity is verified, so recipients know exactly who a payment came from.</p>
-              </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M8 5h9a2 2 0 012 2v12a2 2 0 01-2 2H8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    <path d="M8 3v18l-3-2-3 2V3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                    <path d="M11 9h6M11 13h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h3>Full audit trail</h3>
+                <h3>A real person to call<span className="hm-sr">:</span></h3>
                 <p>
-                  Approvals, roles, and receipts are recorded on every payment. It&rsquo;s the record a family member,
-                  attorney, or CPA can act on.
+                  <FeaturePhone />, {SUPPORT_PHONE.hours}. A real person answers.
                 </p>
-              </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M8 8h3v3H8zM8 13h3v3H8zM13 8h3v3h-3zM13 13h3v3h-3z" stroke="currentColor" strokeWidth="1.4" />
-                  </svg>
-                </span>
-                <h3>QR-secured checks</h3>
-                <p>A printable, mailable check backed by a secure QR code. The familiar check, now fraud-protected.</p>
-              </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M4 12h5l2 5 3-10 2 5h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <h3>No account required</h3>
-                <p>Recipients can get what you send without opening an account, then choose a bank deposit or instant pay to a debit card.</p>
-              </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <h3>Bank deposit or debit card</h3>
-                <p>Send instantly or on a schedule; recipients choose a bank deposit or instant pay to a debit card, whichever they prefer.</p>
               </div>
             </div>
           </div>
