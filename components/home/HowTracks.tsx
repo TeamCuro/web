@@ -1,0 +1,39 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+type Track = "sending" | "receiving";
+
+interface HowTracksProps {
+  sending: ReactNode;
+  receiving: ReactNode;
+}
+
+const OPTIONS: ReadonlyArray<{ id: Track; label: string }> = [
+  { id: "sending", label: "If you’re sending" },
+  { id: "receiving", label: "If you’re receiving" },
+];
+
+export default function HowTracks({ sending, receiving }: HowTracksProps) {
+  const [track, setTrack] = useState<Track>("sending");
+  return (
+    <>
+      <noscript>
+        <style>{`.hm-toggle{display:none!important}.hm-track[hidden]{display:block!important}`}</style>
+      </noscript>
+      <div className="hm-toggle" role="group" aria-label="Show steps for">
+        {OPTIONS.map((o) => (
+          <button key={o.id} type="button" aria-pressed={track === o.id} onClick={() => setTrack(o.id)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <div className="hm-track" role="group" aria-label="Steps for sending" hidden={track !== "sending"}>
+        {sending}
+      </div>
+      <div className="hm-track" role="group" aria-label="Steps for receiving" hidden={track !== "receiving"}>
+        {receiving}
+      </div>
+    </>
+  );
+}

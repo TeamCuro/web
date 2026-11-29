@@ -5,9 +5,21 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import { PRIVACY_LINE } from "@/lib/messaging";
-import { resolveCopy } from "@/content/gated";
+import { resolveCopy, type CopyParts } from "@/content/gated";
+import HowTracks from "@/components/home/HowTracks";
+import LiveLink from "@/components/LiveLink";
 import { getHeroVariant } from "@/content/hero";
 import HeroCheck from "@/components/home/HeroCheck";
+
+const SEND_STEP1: CopyParts = [
+  "We confirm it\u2019s you and set the money aside before anything is sent.",
+  { gate: "privacyLine", on: " Your account number never appears on the check." },
+];
+const SEND_STEP3_H: CopyParts = [{ gate: "trackingClaims", on: "You see it land", off: "Every step is saved" }];
+const SEND_STEP3_P: CopyParts = [
+  { gate: "trackingClaims", on: "See when it\u2019s received and when it\u2019s paid. " },
+  "Every step is saved to your records.",
+];
 
 const PERSONAS = [
   {
@@ -101,40 +113,60 @@ export default function Home() {
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
+        {/* HOW IT WORKS (FE-137) */}
         <section className="sec" id="how">
           <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 52 }}>
+            <div className="sec-head center" style={{ marginBottom: 32 }}>
               <span className="eyebrow">How it works</span>
-              <h2>Three steps, and it behaves like the check you already know.</h2>
+              <h2>Write a check in 3 steps: who it&rsquo;s for, the amount, and a memo.</h2>
             </div>
-            <div className="steps">
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Create</h3>
-                <p>
-                  Enter the amount and who it&rsquo;s for. In the app, that&rsquo;s five short screens: amount, delivery,
-                  payee, funding, and review. Fidura verifies your identity and sets the money aside first, before
-                  anything moves. {PRIVACY_LINE}
-                </p>
-              </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Send securely</h3>
-                <p>
-                  Print it, mail it, or send it instantly. Every check carries a secure QR code, so the recipient can
-                  claim it without opening an account.
-                </p>
-              </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Track &amp; confirm</h3>
-                <p>
-                  Track it in real time and keep an audit-ready record automatically. When it&rsquo;s done,
-                  you&rsquo;ll see: <b>Your payment is confirmed.</b>
-                </p>
-              </div>
-            </div>
+            <HowTracks
+              sending={
+                <>
+                  <ol className="hm-steps">
+                    <li>
+                      <h3>We confirm it&rsquo;s you</h3>
+                      <p>{resolveCopy(SEND_STEP1)}</p>
+                    </li>
+                    <li>
+                      <h3>They scan the code</h3>
+                      <p>The person you pay scans the code to get their money. They don&rsquo;t need a Fidura account.</p>
+                    </li>
+                    <li>
+                      <h3>{resolveCopy(SEND_STEP3_H)}</h3>
+                      <p>{resolveCopy(SEND_STEP3_P)}</p>
+                    </li>
+                  </ol>
+                  <p className="hm-inapp">
+                    In the app, sending takes five short screens: <b>Amount</b>, <b>Delivery</b> (print, mail, or send),{" "}
+                    <b>Payee</b>, <b>Funding</b> (bank or debit card), and <b>Review</b>.
+                  </p>
+                </>
+              }
+              receiving={
+                <>
+                  <ol className="hm-steps">
+                    <li>
+                      <h3>Scan the code</h3>
+                      <p>Use your phone camera to scan the QR code on the check.</p>
+                    </li>
+                    <li>
+                      <h3>Choose how to get paid</h3>
+                      <p>Pick a free bank deposit, or instant pay to a debit card for 1.5%.</p>
+                    </li>
+                    <li>
+                      <h3>Deposit it</h3>
+                      <p>Confirm your details and the money is on its way to you. You don&rsquo;t need a Fidura account.</p>
+                    </li>
+                  </ol>
+                  <p className="hm-inapp">
+                    <LiveLink href="/receive" className="hm-link">
+                      How receiving works
+                    </LiveLink>
+                  </p>
+                </>
+              }
+            />
           </div>
         </section>
 
@@ -198,7 +230,7 @@ export default function Home() {
                   </svg>
                 </span>
                 <h3>No account required</h3>
-                <p>Recipients can claim what you send without opening an account, then choose a bank deposit or instant pay to a debit card.</p>
+                <p>Recipients can get what you send without opening an account, then choose a bank deposit or instant pay to a debit card.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -302,7 +334,7 @@ export default function Home() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed."
+                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and not yet cashed."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
@@ -341,9 +373,9 @@ export default function Home() {
                         <div className="d">7 pending</div>
                       </div>
                       <div className="aw-card">
-                        <div className="k">Unclaimed</div>
+                        <div className="k">Not yet cashed</div>
                         <div className="v">0</div>
-                        <div className="d">All claimed</div>
+                        <div className="d">All cashed</div>
                       </div>
                     </div>
                   </div>
