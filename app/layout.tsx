@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/register";
 import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
+import { montserrat, roboto } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${montserrat.variable} ${roboto.variable}`}>
       <body className="antialiased">
         <a className="skip-link" href="#main">
           Skip to main content
