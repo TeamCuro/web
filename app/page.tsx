@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import { PRIVACY_LINE } from "@/lib/messaging";
-import { isApproved, resolveCopy, type CopyParts } from "@/content/gated";
+import { isApproved, gatedText, resolveCopy, type CopyParts } from "@/content/gated";
 import HowTracks from "@/components/home/HowTracks";
 import LiveLink from "@/components/LiveLink";
 import { getHeroVariant } from "@/content/hero";
@@ -33,6 +33,12 @@ const SEND_STEP3_P: CopyParts = [
   { gate: "trackingClaims", on: "See when it\u2019s received and when it\u2019s paid. " },
   "Every step is saved to your records.",
 ];
+
+const RISK_REVERSAL: string[] = [
+  "No monthly fees, no contract",
+  "You\u2019ll see every fee before you confirm",
+  gatedText("uncashedRefund"),
+].filter((t): t is string => Boolean(t));
 
 const PERSONAS = [
   {
@@ -196,6 +202,28 @@ export default function Home() {
                 ))}
               </ol>
             </CheckTimeline>
+          </div>
+        </section>
+
+        {/* Pricing strip and risk reversal (FE-140) */}
+        <section className="sec-sm" id="pricing-strip" aria-labelledby="hm-price-h">
+          <div className="wrap">
+            <h2 id="hm-price-h" className="hm-sr">What it costs</h2>
+            <div className="hm-pstrip">
+              <p className="hm-pitem"><b>$0</b><span>to send from your bank</span></p>
+              <p className="hm-pitem"><b>$0</b><span>standard bank deposit</span></p>
+              <p className="hm-pitem"><b>No</b><span>monthly fees</span></p>
+              <Link className="hm-plink" href="/pricing">See every fee ($0 from your bank)</Link>
+            </div>
+            <p className="hm-pfine">Paying by debit card costs 2.9% + $0.30. Instant pay to a debit card costs the person you pay 1.5%.</p>
+            <ul className="hm-rr">
+              {RISK_REVERSAL.map((t) => (
+                <li key={t}>
+                  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" {...ICO}><path d="M5 12l5 5L20 7" /></svg>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
