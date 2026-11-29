@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import FeaturePhone from "@/components/home/FeaturePhone";
+import HomeFaq from "@/components/home/HomeFaq";
 
 const ICO = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optional?: boolean; icon: React.ReactNode }> = [
@@ -472,6 +473,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* FAQ (FE-143) */}
+        <HomeFaq />
 
         {/* CTA BAND */}
         <section className="sec-sm">
