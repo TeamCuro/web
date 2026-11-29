@@ -2,7 +2,6 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
-import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import { isApproved, gatedText, resolveCopy, type CopyParts } from "@/content/gated";
 import HowTracks from "@/components/home/HowTracks";
@@ -480,17 +479,17 @@ export default function Home() {
         {/* CTA BAND */}
         <section className="sec-sm">
           <div className="wrap">
-            <div className="cta-band">
-              <h2>Ready to move money with proof attached?</h2>
+            <div className="cta-band hm-close">
+              <h2>Ready to send your first check?</h2>
               <p>
-                Managing money, for yourself or for someone else, is a real responsibility. Fidura is built to
-                make it easier.
+                Send your first check free from your bank account. Questions first? Call{" "}
+                <FeaturePhone placement="cta_band" className="hm-close-phone" />. A real person answers.
               </p>
-              <div className="cta-row" style={{ justifyContent: "center" }}>
+              <div className="hm-close-row">
                 <RegisterLink className="btn btn-white btn-lg" />
+                <TrustRow tone="navy" placement="cta_band" />
               </div>
-              <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
-              <TrustRow tone="navy" placement="cta_band" />
+              {gatedText("privacyLine") && <p className="hm-close-nb">{gatedText("privacyLine")}</p>}
             </div>
           </div>
         </section>

@@ -1285,3 +1285,14 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .hm-faq-open, .hm-faq-q button { padding-left: 18px; padding-right: 18px; }
   .hm-faq-q .hm-faq-ans { padding: 0 18px 18px; }
 }
+
+/* Closing CTA band (FE-144) */
+.hm-close { --focus-ring: #fff; border-top: 8px solid #27AE60; }
+.hm-close p { color: var(--fg-on-navy); }
+.hm-close-phone { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; min-height: 44px; line-height: 44px; margin-block: -10px; }
+.hm-close-row { display: flex; align-items: center; justify-content: center; gap: 32px; }
+.hm-close-row .trust-wrap { margin-top: 0; }
+.hm-close .hm-close-nb { margin: 16px auto 0; font-size: 16px; color: var(--fg-on-navy); }
+@media (max-width: 900px) {
+  .hm-close-row { flex-direction: column; gap: 24px; }
+}
