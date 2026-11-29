@@ -1,0 +1,21 @@
+name: House style
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  em-dash:
+    name: No em dashes in copy (FE-129)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check source (app/, components/, lib/)
+        run: npm run check:dashes
+      - name: Build and check rendered HTML
+        run: npm run build

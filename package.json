@@ -5,7 +5,12 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-em-dash.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-em-dash.mjs --built",
+    "check:dashes": "node scripts/check-em-dash.mjs",
+    "check:dashes:built": "node scripts/check-em-dash.mjs --built",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "start": "next start",
     "lint": "next lint",
     "indexnow": "node scripts/indexnow.mjs"

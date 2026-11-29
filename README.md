@@ -41,6 +41,19 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 | `npm run build` | Build for production |
 | `npm run start` | Run production build |
 | `npm run lint` | Run ESLint |
+| `npm run check:dashes` | Fail on em dashes in `app/`, `components/`, `lib/` |
+| `npm run check:dashes:built` | Fail on em dashes in the built HTML (`.next/server/app`) |
+
+## House Style
+
+Site copy never uses the em dash (U+2014). Use a period, comma, or colon instead, rewriting the sentence if needed. `scripts/check-em-dash.mjs` enforces this and prints `file:line:col` for every hit. It also catches encoded forms (`&mdash;`, `&#8212;`, `&#x2014;`, `\u2014`). En dashes in ranges such as "2–3 business days" are allowed.
+
+It runs in four places:
+
+1. **Pre-commit hook** (`.githooks/pre-commit`): checks staged files. `npm install` enables it via the `prepare` script (`git config core.hooksPath .githooks`).
+2. **`prebuild`**: checks source before every `npm run build`, so a Vercel deploy fails too.
+3. **`postbuild`**: checks the prerendered HTML.
+4. **CI** (`.github/workflows/house-style.yml`): runs the source check and the build on every push and pull request.
 
 ## Project Structure
 
@@ -81,7 +94,7 @@ Every lead form on the site (waitlist, contact, partner) shares the same [FormSu
 **How it works:**
 1. The form POSTs to `https://formsubmit.co/ajax/<endpoint>` via `fetch`
 2. FormSubmit emails the submission to the configured address
-3. A hidden honeypot input is included on every form — bots that auto-fill forms will populate it, and the form skips submission client-side
+3. A hidden honeypot input is included on every form. Bots that auto-fill forms will populate it, and the form skips submission client-side
 4. On first use, FormSubmit sends an activation email to confirm the endpoint
 
 **Pending setup:** Confirm the one-time activation email for the configured FormSubmit endpoint before live submissions are delivered.

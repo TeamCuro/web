@@ -1,0 +1,4 @@
+#!/bin/sh
+# House style (FE-129): block commits that add an em dash to app/, components/ or lib/.
+# Enabled by `npm install` (the prepare script sets core.hooksPath to .githooks).
+exec node scripts/check-em-dash.mjs --staged

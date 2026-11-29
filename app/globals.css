@@ -169,7 +169,7 @@ body {
 
 /* ==========================================================================
    Fidura marketing design-system tokens
-   Additive to the Tailwind @theme above — only bare/semantic names not
+   Additive to the Tailwind @theme above: only bare/semantic names not
    already produced by Tailwind's scaled tokens. --color-accent-* is
    intentionally scoped to .curopay-site (below) rather than :root, since
    Tailwind's theme already defines an orange --color-accent-* scale that
@@ -332,7 +332,7 @@ h6, .h6 { font-family: var(--font-heading); font-size: var(--h6-size); line-heig
 
 
 /* ==========================================================================
-   Fidura Marketing Site — shared layout & components
+   Fidura Marketing Site: shared layout & components
    Builds on colors_and_type.css (navy / orange / green, Montserrat + Roboto)
    ========================================================================== */
 
@@ -451,14 +451,14 @@ section { position: relative; }
 }
 
 /* ==========================================================================
-   Buttons — extend colors_and_type.css .btn
+   Buttons: extend colors_and_type.css .btn
    ========================================================================== */
 .btn { text-decoration: none; min-height: 52px; }
 @media (max-width: 600px) { .btn { white-space: normal; max-width: 100%; text-align: center; padding-left: 1.5rem; padding-right: 1.5rem; } }
 @media (max-width: 600px) { .cta-row { gap: 12px; } .cta-row .btn { width: 100%; } }
 p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underline-offset: 3px; }
 .btn:hover { text-decoration: none; }
-/* keep label legible on hover — override generic a:hover color */
+/* keep label legible on hover: override generic a:hover color */
 .btn-primary, .btn-primary:hover, .btn-action, .btn-action:hover, .btn-secondary, .btn-secondary:hover, .btn-white:hover, .btn-outline-light, .btn-outline-light:hover { color: inherit; }
 .btn-primary, .btn-primary:hover { color: #fff; }
 .btn-action, .btn-action:hover, .btn-secondary, .btn-secondary:hover { color: var(--color-white); }
@@ -491,7 +491,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .router-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
 
 /* ==========================================================================
-   How It Works — 3 steps
+   How It Works: 3 steps
    ========================================================================== */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
 .step { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 32px 28px; }
@@ -552,7 +552,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .cmp-head p { margin: 0; color: var(--fg-3); font-size: 18px; line-height: 1.5; }
 
 /* ==========================================================================
-   Anchor sections (Roommates / Underbanked — fast-follow)
+   Anchor sections (Roommates / Underbanked, fast-follow)
    ========================================================================== */
 .anchor-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .anchor { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 34px; }
@@ -670,7 +670,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .also-note b { color: var(--color-primary); }
 
 /* ==========================================================================
-   App product mockups — dark, demo data (recreated screens, no real info)
+   App product mockups: dark, demo data (recreated screens, no real info)
    ========================================================================== */
 .appwin { --awpanel:#18232f; --awbord:#25323f; --awmut:#8aa0b4; --awhead:#eef4f9; background:#0e151d; border:1px solid #1c2733; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(3,17,31,.42); font-family:var(--font-heading); }
 .appwin .awtop { display:flex; align-items:center; gap:7px; padding:11px 14px; background:#0a1019; border-bottom:1px solid #1c2733; }
@@ -748,7 +748,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 
 
 
-/* Seniors page — strictest accessibility: largest type, most spacing */
+/* Seniors page, strictest accessibility: largest type, most spacing */
 .senior { font-size: 19px; }
 .senior .lede { font-size: 1.5rem; line-height: 1.7; }
 .senior .sec { padding: 108px 0; }
@@ -770,7 +770,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .senior .call-line { display:inline-flex; align-items:center; gap:12px; font-family: var(--font-heading); font-weight:700; font-size:1.5rem; color: var(--color-primary); }
 .senior .call-line svg { width: 30px; height: 30px; color: var(--color-action); }
 
-/* Partner page — quieter, professional register */
+/* Partner page: quieter, professional register */
 .partner-hero { background: var(--bg-dark); color: #dfe8f0; padding: 96px 0 88px; }
 .partner-hero .eyebrow { color: var(--color-accent-400); }
 .partner-hero h1 { color: #fff; font-size: clamp(2.2rem, 3.6vw, 3.1rem); line-height: 1.1; letter-spacing: -.02em; max-width: 780px; margin: 0 0 20px; }
