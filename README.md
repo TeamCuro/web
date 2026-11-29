@@ -43,6 +43,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 | `npm run lint` | Run ESLint |
 | `npm run check:dashes` | Fail on em dashes in `app/`, `components/`, `lib/` |
 | `npm run check:dashes:built` | Fail on em dashes in the built HTML (`.next/server/app`) |
+| `npm run check:claims` | Fail on banned or counsel-removed claims in `app/`, `components/`, `lib/` |
+| `npm run check:claims:built` | Same claims check on the built HTML |
+| `npm run check:claims:launch` | Built claims check that also fails while any counsel decision is Pending |
 
 ## House Style
 
@@ -54,6 +57,16 @@ It runs in four places:
 2. **`prebuild`**: checks source before every `npm run build`, so a Vercel deploy fails too.
 3. **`postbuild`**: checks the prerendered HTML.
 4. **CI** (`.github/workflows/house-style.yml`): runs the source check and the build on every push and pull request.
+
+### Claims (FE-130)
+
+`scripts/check-claims.mjs` keeps unapproved claims off the site. It runs in the same four places as the em dash check and prints `file:line:col` and the rule name for every hit.
+
+Some claims are always banned, whatever counsel decides: FDIC (and "pass-through insurance"), "bank level" or "bank-level", "KYC verified", user counts such as "10,000 users" or "trusted by thousands of families", and "certified" in any form until counsel rules on claim C01.
+
+`compliance/claims-review.md` is the counsel packet. Its "Claims for counsel" table gives each claim a search pattern, and the Decision column drives the check. `Remove` fails the build while the pattern still matches site copy. `Reword` prints a warning until the copy is updated. `Approve` and `Pending` are not flagged.
+
+Before launch, run `npm run build` and then `npm run check:claims:launch`. It must pass, which means counsel has decided every claim and none of the removed ones remain.
 
 ## Project Structure
 

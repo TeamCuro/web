@@ -92,7 +92,7 @@ export default function ComparePage() {
                       rows: [
                           { key: "r0", title: "Co-signing and approvals", cells: { alt: N("No co-signing or role-based approvals"), us: Y("Role-based approvals built in") } },
                           { key: "r1", title: "Other person\u2019s identity verified", cells: { alt: N("No identity check of the other party"), us: Y("Verified on both sides of the payment") } },
-                          { key: "r2", title: "Safe to pay someone new", cells: { alt: N("They tell you to only send to people you already trust"), us: Y("Funds confirmed before it’s sent: proof, not just a promise") } },
+                          { key: "r2", title: "Safe to pay someone new", cells: { alt: N("They tell you to only send to people you already trust"), us: Y("Money set aside first: proof, not just a promise") } },
                           { key: "r3", title: "Help if something goes wrong", cells: { alt: N("Little recourse"), us: Y("A real receipt and audit trail on every payment") } },
                       ],
                     },

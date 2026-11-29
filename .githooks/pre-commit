@@ -1,4 +1,5 @@
 #!/bin/sh
-# House style (FE-129): block commits that add an em dash to app/, components/ or lib/.
+# House style (FE-129) and claims (FE-130): block commits that add an em dash or a banned claim
+# to app/, components/ or lib/. Em dash check runs first; both must pass.
 # Enabled by `npm install` (the prepare script sets core.hooksPath to .githooks).
-exec node scripts/check-em-dash.mjs --staged
+node scripts/check-em-dash.mjs --staged && exec node scripts/check-claims.mjs --staged

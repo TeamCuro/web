@@ -52,11 +52,11 @@ export default function PartnersPage() {
                 <div
                   className="scene-check"
                   role="img"
-                  aria-label="A Fidura check made out to Riverside Home Care for $1,250.00, marked identity-verified with a QR code."
+                  aria-label="A Fidura check made out to Riverside Home Care for $1,250.00, marked money set aside, with a QR code."
                 >
                   <div className="sc-top" aria-hidden="true">
                     <span className="sc-brand">Fidura</span>
-                    <span className="sc-cert">VERIFIED</span>
+                    <span className="sc-cert">MONEY SET ASIDE</span>
                   </div>
                   <div className="sc-line" aria-hidden="true">
                     <span className="sc-lbl">Pay to the order of</span>

@@ -135,9 +135,9 @@ export default function CaregiversPage() {
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Identity &amp; funds verification</h3>
+                <h3>Verified identity, money set aside first</h3>
                 <p>
-                  Both are verified on every payment, before the money moves. That is a level of proof and
+                  Every sender is verified and the money is set aside first, before a payment moves. That is a level of proof and
                   recourse neither paper checks nor payment apps were built to provide.
                 </p>
               </div>
@@ -165,7 +165,7 @@ export default function CaregiversPage() {
               <div className="a">
                 <p className="a-label">The answer</p>
                 <p>
-                  Confirmed funds, verified identity, and an audit trail are built into <em>every</em> payment, not
+                  Money set aside first, verified identity, and an audit trail are built into <em>every</em> payment, not
                   bolted on afterward. That means the money is accounted for before anyone has to ask, and
                   there&rsquo;s a clean, exportable record whenever someone does.
                 </p>

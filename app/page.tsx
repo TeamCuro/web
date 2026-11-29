@@ -133,7 +133,7 @@ export default function Home() {
               </span>
               <p>
                 <b>Also works for everyday money.</b> Split rent with roommates or pay a bill without a bank
-                account. Collect or send with a real receipt every time, with funds confirmed before anything is sent.
+                account. Collect or send with a real receipt every time, with the money set aside first.
               </p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function Home() {
                 <span className="step-n"></span>
                 <h3>Create</h3>
                 <p>
-                  Enter the amount and who it&rsquo;s for. Fidura verifies your identity and confirms the funds
+                  Enter the amount and who it&rsquo;s for. Fidura verifies your identity and sets the money aside first,
                   before anything moves. {PRIVACY_LINE}
                 </p>
               </div>
@@ -190,8 +190,8 @@ export default function Home() {
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Funds confirmed</h3>
-                <p>Funds are confirmed before a payment is sent, so both sides get proof, not a promise.</p>
+                <h3>Money set aside first</h3>
+                <p>The money is set aside before a payment is sent, so both sides get proof, not a promise.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">

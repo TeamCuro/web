@@ -5,8 +5,8 @@ on:
   pull_request:
 
 jobs:
-  em-dash:
-    name: No em dashes in copy (FE-129)
+  house-style:
+    name: No em dashes or banned claims in copy (FE-129, FE-130)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,5 +17,7 @@ jobs:
       - run: npm ci
       - name: Check source (app/, components/, lib/)
         run: npm run check:dashes
+      - name: Check claims (FE-130)
+        run: npm run check:claims
       - name: Build and check rendered HTML
         run: npm run build
