@@ -3,6 +3,7 @@
 import { SUPPORT_PHONE } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 import { FLAGS } from "@/lib/flags";
+import { GATED } from "@/content/gated";
 
 interface TrustRowProps {
   /** Analytics label for the phone link, e.g. "home_hero", "cta_band". */
@@ -69,9 +70,7 @@ export default function TrustRow({
         </li>
       </ul>
       {showDisclosure && (
-        <p className="disclose">
-          Fidura is not a bank. Payments are processed by Stripe and held with its partner financial institutions.
-        </p>
+        <p className="disclose">{GATED.notABank.text}</p>
       )}
     </div>
   );

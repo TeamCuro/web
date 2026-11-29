@@ -5,22 +5,24 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import { PRIVACY_LINE } from "@/lib/messaging";
+import { resolveCopy } from "@/content/gated";
+import { getHeroVariant } from "@/content/hero";
 
 export default function Home() {
+  const hero = getHeroVariant();
+  const heroEyebrow = resolveCopy(hero.eyebrow);
   return (
     <div className="curopay-site">
       <Header active="/" />
       <main id="main" tabIndex={-1}>
         {/* HERO */}
-        <section className="hero hero-home">
+        <section className="hero hero-home" data-hero-variant={hero.id}>
           <div className="wrap">
             <div className="hero-grid">
               <div>
-                <span className="tagline">As familiar as a paper check</span>
-                <h1 className="promise">Write a check online. Print, mail, or send it instantly.</h1>
-                <p className="lede">
-                  Track every payment, add optional approvals, and keep a record of each one. The person you pay needs no Fidura account.
-                </p>
+                {heroEyebrow && <p className="eyebrow">{heroEyebrow}</p>}
+                <h1 className="promise">{resolveCopy(hero.h1)}</h1>
+                <p className="lede">{resolveCopy(hero.subhead)}</p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" />
                   <a className="btn btn-outline" href="#how">
