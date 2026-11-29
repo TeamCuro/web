@@ -1,20 +1,22 @@
 import Image from "next/image";
 import { findApprovedStat, formatSourceDate, type LibraryStat } from "@/lib/claimsLibrary";
 
-// Big numeral per statistic id (S01, S02, S04). Presentational only: the fact itself is the library wording.
-// Each numeral is split into prefix, figure and suffix and drawn with CSS from data attributes (aria-hidden),
-// so the page carries the figure once, in the library wording with its source link.
-const NUMERALS: ReadonlyArray<{ id: string; prefix: string; figure: string; suffix: string }> = [
-  { id: "S01", prefix: "", figure: "16", suffix: "×" },
-  { id: "S02", prefix: "$", figure: "688", suffix: "M+" },
-  { id: "S04", prefix: "$", figure: "7.7", suffix: "B" },
+// Figure to emphasise per statistic id. The fact is the library wording, printed once; the figure is the part of that
+// wording matched here, so it can never drift from the approved text. A wording that stops matching fails the build.
+const FIGURES: ReadonlyArray<{ id: string; pattern: RegExp }> = [
+  { id: "S01", pattern: /\d+ times\b/ },
+  { id: "S02", pattern: /\$\d+ million\b/ },
+  { id: "S04", pattern: /\$[\d.]+ billion\b/ },
 ];
 
 // Only Approved library entries render. Pending ones are skipped, so no empty grid when none are ready.
-const FACTS = NUMERALS.flatMap((n) => {
-  const stat = findApprovedStat(n.id);
-  return stat ? [{ ...n, stat }] : [];
-}) satisfies ReadonlyArray<{ id: string; prefix: string; figure: string; suffix: string; stat: LibraryStat }>;
+const FACTS = FIGURES.flatMap(({ id, pattern }) => {
+  const stat = findApprovedStat(id);
+  if (!stat) return [];
+  const m = pattern.exec(stat.wording);
+  if (!m) throw new Error(`Statistic ${id} wording no longer matches ${pattern} in the figure map of components/home/ProblemBand.tsx. Update the pattern to the new wording.`);
+  return [{ id, before: stat.wording.slice(0, m.index), figure: m[0], after: stat.wording.slice(m.index + m[0].length), stat }];
+}) satisfies ReadonlyArray<{ id: string; before: string; figure: string; after: string; stat: LibraryStat }>;
 
 export default function ProblemBand() {
   return (
@@ -39,10 +41,13 @@ export default function ProblemBand() {
         </div>
         {FACTS.length > 0 && (
           <ul className="hm-facts">
-            {FACTS.map(({ id, prefix, figure, suffix, stat }) => (
+            {FACTS.map(({ id, before, figure, after, stat }) => (
               <li key={id} className="hm-fact" data-stat-id={id}>
-                <span className="hm-num" aria-hidden="true" data-p={prefix} data-n={figure} data-s={suffix} />
-                <p>{stat.wording}</p>
+                <p>
+                  {before}
+                  <span className="hm-fig">{figure}</span>
+                  {after}
+                </p>
                 <a className="hm-fact-src" href={stat.url} target="_blank" rel="noopener noreferrer">
                   {stat.publisher}, {formatSourceDate(stat.sourceDate)}
                 </a>

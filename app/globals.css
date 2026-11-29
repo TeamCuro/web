@@ -1195,13 +1195,11 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .hm-prob-illus img { max-width: 100%; height: auto; }
 .hm-facts { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .hm-fact { border-top: 4px solid var(--color-primary); padding-top: 20px; }
-.hm-num { display: block; font: 800 56px/1 var(--font-heading); color: var(--color-primary); margin-bottom: 12px; }
-.hm-num::before { content: attr(data-p) attr(data-n) attr(data-s); }
+.hm-fig { font: 700 1.9em/1.1 var(--font-heading); color: var(--color-primary); white-space: nowrap; }
 .hm-fact p { font-size: 18px; line-height: 27px; color: #333; margin: 0; }
 .hm-fact-src { display: inline-block; margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   .hm-prob-head { grid-template-columns: 1fr; gap: 24px; }
   .hm-prob-illus { min-height: 120px; max-width: 240px; }
   .hm-facts { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
-  .hm-num { font-size: 44px; }
 }
