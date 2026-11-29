@@ -58,5 +58,5 @@ export const HERO_CONTROL: HeroVariantId = "A";
 export const ACTIVE_HERO_VARIANT: HeroVariantId = HERO_CONTROL;
 
 export function getHeroVariant(id?: string): HeroVariant {
-  return (id && id in HERO_VARIANTS ? HERO_VARIANTS[id as HeroVariantId] : HERO_VARIANTS[ACTIVE_HERO_VARIANT]);
+  return (id && Object.hasOwn(HERO_VARIANTS, id) ? HERO_VARIANTS[id as HeroVariantId] : HERO_VARIANTS[ACTIVE_HERO_VARIANT]);
 }
