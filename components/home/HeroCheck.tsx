@@ -21,7 +21,7 @@ function qrPath(): string {
         on = ring === 3 || ring <= 1;
         if (fx === 7 || fy === 7 || fx < 0 || fy < 0) on = false;
       } else {
-        seed = (seed * 1103515245 + 12345) % 2147483648;
+        seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
         on = seed % 100 < 48;
       }
       if (on) d += `M${x} ${y}h1v1h-1z`;
@@ -39,7 +39,7 @@ function FiduraCheck({ className }: { className?: string }) {
         <span className="hm-chk-bn">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 34 34" focusable="false">
             <rect x="1" y="1" width="32" height="32" rx="9" fill="#092C4C" />
-            <text x="17" y="23.5" textAnchor="middle" fontFamily="Montserrat, sans-serif" fontSize="18" fontWeight="800" fill="#fff">
+            <text x="17" y="23.5" textAnchor="middle" style={{ fontFamily: "var(--font-heading)" }} fontSize="18" fontWeight="800" fill="#fff">
               F
             </text>
           </svg>
@@ -63,10 +63,11 @@ function FiduraCheck({ className }: { className?: string }) {
         </svg>
         <div>
           <div className="hm-chk-sig">Sender verified &middot; Maria L.</div>
-          <div className="hm-chk-blank">Blank on purpose</div>
+          <div className="hm-chk-blank" aria-hidden="true" />
         </div>
       </div>
-      <span className="hm-callout">No account numbers here</span>
+      <span className="hm-callout hm-callout-scan">Scan to deposit</span>
+      <span className="hm-callout hm-callout-none">No account numbers here</span>
     </div>
   );
 }
