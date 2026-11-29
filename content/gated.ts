@@ -109,6 +109,27 @@ export const GATED = {
 
 export type GateId = keyof typeof GATED;
 
+/** A phrase that shows `on` when its gate is approved, otherwise `off` (default empty). */
+export type GatedPart = { gate: GateId; on: string; off?: string };
+export type CopyParts = ReadonlyArray<string | GatedPart>;
+
+// Gated phrases used inside sentences on the home page. Counsel and product approve here: flip a gate above, never edit copy elsewhere.
+export const GATED_PHRASES = {
+  privacyAndPerson: { gate: "privacyLine", on: `${PRIVACY_LINE.slice(0, -1)}, and the person`, off: "The person" },
+  privacyClause: { gate: "privacyLine", on: `, and ${PRIVACY_LINE.charAt(0).toLowerCase()}${PRIVACY_LINE.slice(1, -1)}` },
+  privacyOnIt: { gate: "privacyLine", on: " Your account number never appears on it." },
+  privacySentence: { gate: "privacyLine", on: ` ${PRIVACY_LINE}` },
+  instantly: { gate: "timingClaims", on: " instantly" },
+  inSeconds: { gate: "timingClaims", on: " in seconds" },
+  fastForPayee: { gate: "timingClaims", on: "Fast for the person you pay" },
+  stepSeeItLand: { gate: "trackingClaims", on: "You see it land", off: "Every step is saved" },
+  stepReceivedPaid: { gate: "trackingClaims", on: "See when it\u2019s received and when it\u2019s paid. " },
+} as const satisfies Record<string, GatedPart>;
+
+/** The Deposited stage of the check timeline, shown only when trackingClaims is approved. */
+export const DEPOSITED_STAGE = { gate: "trackingClaims", label: "Deposited", sub: "Money reaches them" } as const;
+
+
 export function isApproved(id: GateId): boolean {
   return GATED[id].approved;
 }
@@ -118,10 +139,6 @@ export function gatedText(id: GateId): string | null {
   const entry: GatedEntry = GATED[id];
   return entry.approved ? entry.text : null;
 }
-
-/** A phrase that shows `on` when its gate is approved, otherwise `off` (default empty). */
-export type GatedPart = { gate: GateId; on: string; off?: string };
-export type CopyParts = ReadonlyArray<string | GatedPart>;
 
 export function resolveCopy(parts: CopyParts): string {
   return parts

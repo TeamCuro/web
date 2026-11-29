@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import TrustRow from "@/components/TrustRow";
-import { isApproved, gatedText, resolveCopy, type CopyParts } from "@/content/gated";
+import { isApproved, gatedText, resolveCopy, DEPOSITED_STAGE, GATED_PHRASES as G, type CopyParts } from "@/content/gated";
 import HowTracks from "@/components/home/HowTracks";
 import LiveLink from "@/components/LiveLink";
 import { getHeroVariant } from "@/content/hero";
@@ -24,7 +24,7 @@ const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optio
   { label: "Approved", sub: "Only if approvals are on", show: FLAGS.approvalsEnabled, optional: true, icon: <path d="M5 12l5 5L20 7" /> },
   { label: "Sent or mailed", sub: "Printed, mailed, or sent", show: true, icon: (<><path d="M4 12l16-8-6 16-3-7z" /><path d="M11 13l9-9" /></>) },
   { label: "Scanned", sub: "They scan the code", show: true, icon: (<><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" /></>) },
-  { label: "Deposited", sub: "Money reaches them", show: isApproved("trackingClaims"), icon: <path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" /> },
+  { label: DEPOSITED_STAGE.label, sub: DEPOSITED_STAGE.sub, show: isApproved(DEPOSITED_STAGE.gate), icon: <path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" /> },
 ];
 const TIMELINE_STAGES = TIMELINE.filter((t) => t.show);
 
@@ -39,11 +39,11 @@ const FEATURE_CARDS: ReadonlyArray<{ title: string; body: string; icon: React.Re
 
 const SEND_STEP1: CopyParts = [
   "We confirm it\u2019s you and set the money aside before anything is sent.",
-  { gate: "privacyLine", on: " Your account number never appears on the check." },
+  G.privacySentence,
 ];
-const SEND_STEP3_H: CopyParts = [{ gate: "trackingClaims", on: "You see it land", off: "Every step is saved" }];
+const SEND_STEP3_H: CopyParts = [G.stepSeeItLand];
 const SEND_STEP3_P: CopyParts = [
-  { gate: "trackingClaims", on: "See when it\u2019s received and when it\u2019s paid. " },
+  G.stepReceivedPaid,
   "Every step is saved to your records.",
 ];
 
@@ -82,9 +82,9 @@ const PERSONAS = [
 
 const HOME_DESCRIPTION = resolveCopy([
   "Write a check online and print, mail, or send it",
-  { gate: "timingClaims", on: " instantly" },
+  G.instantly,
   ".",
-  { gate: "privacyLine", on: " Your account number never appears on the check." },
+  G.privacySentence,
   " The person you pay needs no Fidura account.",
 ]);
 
