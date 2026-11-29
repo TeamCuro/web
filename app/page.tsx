@@ -237,11 +237,11 @@ export default function Home() {
         {/* Pricing strip and risk reversal (FE-140) */}
         <section className="sec-sm" id="pricing-strip" aria-labelledby="hm-price-h">
           <div className="wrap">
-            <h2 id="hm-price-h" className="hm-sr">What it costs</h2>
+            <h2 id="hm-price-h" className="sr-only">What it costs</h2>
             <div className="hm-pstrip">
-              <p className="hm-pitem"><b>$0</b><span>to send from your bank</span></p>
-              <p className="hm-pitem"><b>$0</b><span>standard bank deposit</span></p>
-              <p className="hm-pitem"><b>No</b><span>monthly fees</span></p>
+              <p className="hm-pitem"><b>$0</b>{" "}<span>to send from your bank</span></p>
+              <p className="hm-pitem"><b>$0</b>{" "}<span>standard bank deposit</span></p>
+              <p className="hm-pitem"><b>No</b>{" "}<span>monthly fees</span></p>
               <Link className="hm-plink" href="/pricing">See every fee ($0 from your bank)</Link>
             </div>
             <p className="hm-pfine">Paying by debit card costs 2.9% + $0.30. Instant pay to a debit card costs the person you pay 1.5%.</p>
@@ -277,7 +277,7 @@ export default function Home() {
                 <span className="hm-fc-ico">
                   <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...ICO}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
                 </span>
-                <h3>A real person to call<span className="hm-sr">:</span></h3>
+                <h3>A real person to call<span className="sr-only">:</span></h3>
                 <p>
                   <FeaturePhone />, {SUPPORT_PHONE.hours}. A real person answers.
                 </p>
