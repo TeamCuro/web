@@ -23,15 +23,15 @@ export default function HowTracks({ sending, receiving }: HowTracksProps) {
       </noscript>
       <div className="hm-toggle" role="group" aria-label="Show steps for">
         {OPTIONS.map((o) => (
-          <button key={o.id} type="button" aria-pressed={track === o.id} onClick={() => setTrack(o.id)}>
+          <button key={o.id} type="button" aria-controls={`hm-track-${o.id}`} aria-pressed={track === o.id} onClick={() => setTrack(o.id)}>
             {o.label}
           </button>
         ))}
       </div>
-      <div className="hm-track" role="group" aria-label="Steps for sending" hidden={track !== "sending"}>
+      <div className="hm-track" id="hm-track-sending" role="group" aria-label="Steps for sending" hidden={track !== "sending"}>
         {sending}
       </div>
-      <div className="hm-track" role="group" aria-label="Steps for receiving" hidden={track !== "receiving"}>
+      <div className="hm-track" id="hm-track-receiving" role="group" aria-label="Steps for receiving" hidden={track !== "receiving"}>
         {receiving}
       </div>
     </>

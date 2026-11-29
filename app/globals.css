@@ -1128,6 +1128,9 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .hm-toggle button { all: unset; box-sizing: border-box; min-height: 56px; padding: 0 28px; font: 700 18px/1 var(--font-heading); color: var(--color-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
 .hm-toggle button[aria-pressed="true"] { background: var(--color-primary); color: #fff; }
 .hm-toggle button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -5px; }
+.hm-toggle button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+.live-link-pending { font: 600 18px/1.4 var(--font-body); color: var(--fg-3); text-decoration: none; }
+.live-link-note { font-size: 16px; }
 .hm-track:not([hidden]) { display: block; }
 .hm-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; counter-reset: hms; }
 .hm-steps li { counter-increment: hms; border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; background: #fff; }

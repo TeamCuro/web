@@ -123,7 +123,7 @@ export default function Home() {
             <HowTracks
               sending={
                 <>
-                  <ol className="hm-steps">
+                  <ol className="hm-steps" role="list">
                     <li>
                       <h3>We confirm it&rsquo;s you</h3>
                       <p>{resolveCopy(SEND_STEP1)}</p>
@@ -145,7 +145,7 @@ export default function Home() {
               }
               receiving={
                 <>
-                  <ol className="hm-steps">
+                  <ol className="hm-steps" role="list">
                     <li>
                       <h3>Scan the code</h3>
                       <p>Use your phone camera to scan the QR code on the check.</p>
