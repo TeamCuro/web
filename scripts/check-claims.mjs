@@ -5,18 +5,26 @@
 //   node scripts/check-claims.mjs --built    -> scan prerendered output in .next/server/app (run after build)
 //   node scripts/check-claims.mjs --launch   -> also fail while any counsel decision is still Pending (combine with any mode)
 //   node scripts/check-claims.mjs --packet <path>  -> read the counsel table from another file (for testing)
+//   node scripts/check-claims.mjs --library <path> -> read the claims library from another file (for testing)
 //
-// Two rule sets:
+// Three rule sets:
 //   1. Always banned ("Never on the site" in the packet): FDIC, bank level, KYC verified, user counts,
 //      and "certified" in any form until counsel rules on C01.
 //   2. The "## Claims for counsel" table in compliance/claims-review.md (the counsel packet). Each row's Search pattern is a
 //      case-insensitive regex. Decision Remove: every match fails. Reword: matches warn. Approve or Pending: ignored.
+//   3. The claims library, compliance/claims-library.md (FE-131). It is validated on every run (unique S-IDs, https source URL,
+//      valid source date, known status, valid "Not statistics" regexes). Rule "unsourced statistic": any stat-shaped text (a percent,
+//      "N times more", a dollar amount in millions/billions) fails unless a "Not statistics" pattern covers it. Statistics must come
+//      from the library via <Stat id="S01" />. In --built mode the text of each .html page is checked after removing every Approved
+//      library wording, and each removed wording must sit next to its source URL in the same page. CSS files are skipped.
 // compliance/, docs/ and scripts/ are never scanned (the packet and this file contain the words on purpose).
 // Exits 1 and prints path:line:col for every failing hit.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
+import { parseLibrary } from "./lib/claims-library.mjs";
+import { readTable } from "./lib/md-table.mjs";
 
 const ROOT = process.cwd();
 const SOURCE_DIRS = ["app", "components", "lib"];
@@ -24,6 +32,7 @@ const SOURCE_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css
 const BUILT_DIR = join(".next", "server", "app");
 const BUILT_EXTS = new Set([".html", ".rsc", ".body", ".meta"]);
 const DEFAULT_PACKET = join("compliance", "claims-review.md");
+const DEFAULT_LIBRARY = join("compliance", "claims-library.md");
 const TABLE_HEADING = "## Claims for counsel";
 const DECISIONS = { pending: "pending", approve: "approved", reword: "reword", remove: "remove" };
 
@@ -53,70 +62,48 @@ const launch = args.includes("--launch");
 const packetIdx = args.indexOf("--packet");
 const packetPath = packetIdx >= 0 ? args[packetIdx + 1] : DEFAULT_PACKET;
 if (packetIdx >= 0 && (!packetPath || packetPath.startsWith("--"))) fail("--packet needs a file path.");
+const libraryIdx = args.indexOf("--library");
+const libraryPath = libraryIdx >= 0 ? args[libraryIdx + 1] : DEFAULT_LIBRARY;
+if (libraryIdx >= 0 && (!libraryPath || libraryPath.startsWith("--"))) fail("--library needs a file path.");
+
+// Stat-shaped text (FE-131). A hit is a statistic unless a "Not statistics" pattern covers it.
+const NUM_WORDS = "two|three|four|five|six|seven|eight|nine|ten";
+const STAT_SHAPES = [
+  /\d+(?:\.\d+)?\s?%/gi,
+  /\d+(?:\.\d+)?\s+percent\b/gi,
+  /\b\d+(?:\.\d+)?\s?per\s?cent\b/gi,
+  /\b(?:\d+(?:\.\d+)?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|sixteen|twenty|fifty|hundred)\s+times\s+(?:more|less|as|likelier|higher|lower|greater)\b/gi,
+  /\b\d+(?:\.\d+)?x\s+(?:more|less|as)\b/gi,
+  /\b\d+(?:\.\d+)?[\s-]fold\b/gi,
+  new RegExp(`\\b(?:\\d+|one|${NUM_WORDS})\\s+in\\s+(?:\\d+|${NUM_WORDS})\\b`, "gi"),
+  /\$\d[\d,.]*\s?(?:million|billion|trillion)\b/gi,
+  /\$\d[\d,.]*\s?[MBK]\b/gi,
+  /\$\d[\d,.]*\s?(?:bn|mn)\b/gi,
+  /\b\d[\d,.]*\s+(?:million|billion|trillion)\b/gi,
+  /\$\d{1,3}(?:,\d{3}){2,}/gi,
+];
 
 function fail(msg) {
   console.error(`check-claims: ${msg}`);
   process.exit(1);
 }
 
-// Split a markdown table row on unescaped "|". "\|" inside a cell becomes a literal "|".
-function splitRow(line) {
-  let s = line.trim();
-  if (s.startsWith("|")) s = s.slice(1);
-  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
-  const cells = [];
-  let cur = "";
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === "\\" && s[i + 1] === "|") {
-      cur += "|";
-      i++;
-    } else if (s[i] === "|") {
-      cells.push(cur.trim());
-      cur = "";
-    } else cur += s[i];
-  }
-  cells.push(cur.trim());
-  return cells;
-}
-
 function loadClaims() {
   if (!existsSync(packetPath)) fail(`counsel packet ${packetPath} not found.`);
-  const lines = readFileSync(packetPath, "utf8").split(/\r?\n/);
-  const start = lines.findIndex((l) => l.trim() === TABLE_HEADING);
-  if (start < 0) fail(`heading "${TABLE_HEADING}" not found in ${packetPath}.`);
-
-  let i = start + 1;
-  while (i < lines.length && !lines[i].trim().startsWith("|")) {
-    if (lines[i].trim().startsWith("#")) fail(`no table under "${TABLE_HEADING}" in ${packetPath}.`);
-    i++;
+  let table;
+  try {
+    table = readTable(readFileSync(packetPath, "utf8"), TABLE_HEADING, ["ID", "Search pattern", "Decision"], packetPath);
+  } catch (e) {
+    fail(e.message);
   }
-  if (i >= lines.length) fail(`no table under "${TABLE_HEADING}" in ${packetPath}.`);
-
-  const header = splitRow(lines[i]).map((h) => h.toLowerCase());
-  const col = (name) => {
-    const idx = header.indexOf(name.toLowerCase());
-    if (idx < 0) fail(`column "${name}" missing from the table in ${packetPath}.`);
-    return idx;
-  };
-  const cId = col("ID");
-  const cPattern = col("Search pattern");
-  const cDecision = col("Decision");
-
-  const sepRow = lines[i + 1] ? splitRow(lines[i + 1]) : [];
-  if (!sepRow.length || !sepRow.every((c) => /^:?-{3,}:?$/.test(c))) fail(`table header in ${packetPath} has no separator row.`);
 
   const claims = [];
   const errors = [];
-  for (let j = i + 2; j < lines.length && lines[j].trim().startsWith("|"); j++) {
-    const cells = splitRow(lines[j]);
-    const lineNo = j + 1;
-    if (cells.length !== header.length) {
-      errors.push(`${packetPath}:${lineNo}: expected ${header.length} cells, found ${cells.length} (escape a literal "|" as "\\|").`);
-      continue;
-    }
-    const id = cells[cId];
-    const raw = cells[cPattern].replace(/^`+|`+$/g, "").trim();
-    const decisionCell = cells[cDecision].trim();
+  errors.push(...table.errors);
+  for (const { line: lineNo, cells } of table.rows) {
+    const id = cells["ID"];
+    const raw = cells["Search pattern"].replace(/^`+|`+$/g, "").trim();
+    const decisionCell = cells["Decision"].trim();
     const decision = decisionCell === "" ? "pending" : decisionCell.toLowerCase();
     if (!id) errors.push(`${packetPath}:${lineNo}: row has no ID.`);
     if (!(decision in DECISIONS)) {
@@ -139,6 +126,49 @@ function loadClaims() {
   }
   if (!claims.length) fail(`the table under "${TABLE_HEADING}" in ${packetPath} has no rows.`);
   return claims;
+}
+
+function loadLibrary() {
+  if (!existsSync(libraryPath)) fail(`claims library ${libraryPath} not found.`);
+  const lib = parseLibrary(readFileSync(libraryPath, "utf8"), libraryPath);
+  if (lib.errors.length) {
+    for (const e of lib.errors) console.error(e);
+    fail(`${lib.errors.length} problem${lib.errors.length === 1 ? "" : "s"} in the claims library.`);
+  }
+  return lib;
+}
+
+// A tag, allowing > inside quoted attribute values.
+const TAG = /<(?:[^>"']|"[^"]*"|'[^']*')*>/g;
+
+function decodeEntities(t) {
+  return t
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+// Visible text of a built page: scripts, styles, and tags removed, entities decoded.
+function htmlText(html) {
+  return decodeEntities(
+    html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+      .replace(TAG, ""),
+  );
+}
+
+// Text carried in attributes (meta content, alt, aria-label, title) of a built page, one value per line.
+function attrText(html) {
+  const bare = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
+  const out = [];
+  for (const tag of bare.match(TAG) ?? []) {
+    for (const m of tag.matchAll(/\s(?:content|alt|aria-label|title)=(?:"([^"]*)"|'([^']*)')/gi)) out.push(decodeEntities(m[1] ?? m[2]));
+  }
+  return out.join("\n");
 }
 
 function walk(dir, exts, out = []) {
@@ -172,6 +202,8 @@ function collect() {
 }
 
 const claims = loadClaims();
+const library = loadLibrary();
+const approved = library.stats.filter((st) => st.status === "Approved");
 const rules = [
   ...BANNED.map((r) => ({ pattern: r.pattern, level: "error", label: `banned claim (${r.name})` })),
   ...claims
@@ -186,8 +218,41 @@ const rules = [
 const files = collect();
 const hits = [];
 const warnings = [];
+let statHits = 0;
+
+// FE-131: flag stat-shaped text that is not covered by a "Not statistics" pattern.
+function scanStats(path, text) {
+  text.split(/\r?\n/).forEach((line, i) => {
+    const spans = library.notStats.flatMap((n) => [...line.matchAll(n.pattern)].map((m) => [m.index, m.index + m[0].length]));
+    const seen = [];
+    for (const shape of STAT_SHAPES) {
+      for (const m of line.matchAll(shape)) {
+        const end = m.index + m[0].length;
+        if (seen.some(([a, b]) => m.index < b && a < end) || spans.some(([a, b]) => a <= m.index && end <= b)) continue;
+        seen.push([m.index, end]);
+        const snippet = line.slice(Math.max(0, m.index - 60), end + 60).trim();
+        hits.push(`${path}:${i + 1}:${m.index + 1}: unsourced statistic: ${snippet}`);
+        statHits++;
+      }
+    }
+  });
+}
 for (const file of files) {
-  const lines = file.read().split(/\r?\n/);
+  const content = file.read();
+  const lines = content.split(/\r?\n/);
+  if (mode === "built") {
+    if (extname(file.path) === ".html") {
+      let text = `${htmlText(content)}\n${attrText(content)}`;
+      for (const st of approved) {
+        if (!text.includes(st.wording)) continue;
+        text = text.split(st.wording).join("");
+        if (!content.includes(st.url) && !content.includes(st.url.replace(/&/g, "&amp;"))) {
+          hits.push(`${file.path}: statistic ${st.id} rendered without its source link (${st.url}). Render it with <Stat id="${st.id}" />.`);
+        }
+      }
+      scanStats(file.path, text);
+    }
+  } else if (extname(file.path) !== ".css") scanStats(file.path, content);
   lines.forEach((line, i) => {
     for (const rule of rules) {
       for (const m of line.matchAll(rule.pattern)) {
@@ -205,7 +270,12 @@ const counts = Object.entries(DECISIONS)
   .filter(([, n]) => n)
   .map(([label, n]) => `${n} ${label}`)
   .join(", ");
-const summary = `${claims.length} claim${claims.length === 1 ? "" : "s"}: ${counts}`;
+const libCounts = Object.entries(
+  library.stats.reduce((acc, st) => ({ ...acc, [st.status.toLowerCase()]: (acc[st.status.toLowerCase()] ?? 0) + 1 }), {}),
+)
+  .map(([label, n]) => `${n} ${label}`)
+  .join(", ");
+const summary = `${claims.length} claim${claims.length === 1 ? "" : "s"}: ${counts}; ${library.stats.length} statistic${library.stats.length === 1 ? "" : "s"}: ${libCounts}`;
 const pending = claims.filter((c) => c.decision === "pending").map((c) => c.id);
 
 for (const w of warnings) console.error(`warning: ${w}`);
@@ -214,8 +284,13 @@ if (warnings.length) console.error(`\ncheck-claims: ${warnings.length} warning${
 let failed = false;
 if (hits.length) {
   for (const h of hits) console.error(h);
-  console.error(`\ncheck-claims: ${hits.length} banned claim${hits.length === 1 ? "" : "s"} in ${scope} (${summary}).`);
-  console.error(`See ${packetPath} (FE-130). Remove the claim or use the approved wording.`);
+  console.error(`\ncheck-claims: ${hits.length} banned claim${hits.length === 1 ? "" : "s"} or unsourced statistic${hits.length === 1 ? "" : "s"} in ${scope} (${summary}).`);
+  if (hits.length > statHits) console.error(`See ${packetPath} (FE-130). Remove the claim or use the approved wording.`);
+  if (statHits) {
+    console.error(
+      `${statHits} unsourced statistic${statHits === 1 ? "" : "s"} (FE-131): use <Stat id="..." /> with an Approved entry from ${libraryPath}, or list Fidura prices and UI mocks under "Not statistics".`,
+    );
+  }
   failed = true;
 }
 if (launch && pending.length) {
@@ -223,4 +298,4 @@ if (launch && pending.length) {
   failed = true;
 }
 if (failed) process.exit(1);
-console.log(`check-claims: OK, 0 banned claims in ${files.length} ${scope} (${summary}).${launch ? " Launch check passed." : ""}`);
+console.log(`check-claims: OK, 0 banned claims or unsourced statistics in ${files.length} ${scope} (${summary}).${launch ? " Launch check passed." : ""}`);

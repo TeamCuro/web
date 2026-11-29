@@ -33,13 +33,14 @@ export default function Home() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura 'Send a Check' screen, step 1 of 5: entering a $250.00 amount with a memo, ready to continue to delivery."
+                  aria-label="Sample data. Fidura 'Send a Check' screen, step 1 of 5: entering a $250.00 amount with a memo, ready to continue to delivery."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Send a Check</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-steps">
@@ -151,8 +152,9 @@ export default function Home() {
                 <span className="step-n"></span>
                 <h3>Create</h3>
                 <p>
-                  Enter the amount and who it&rsquo;s for. Fidura verifies your identity and sets the money aside first,
-                  before anything moves. {PRIVACY_LINE}
+                  Enter the amount and who it&rsquo;s for. In the app, that&rsquo;s five short screens: amount, delivery,
+                  payee, funding, and review. Fidura verifies your identity and sets the money aside first, before
+                  anything moves. {PRIVACY_LINE}
                 </p>
               </div>
               <div className="step">
@@ -265,13 +267,14 @@ export default function Home() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Payees screen listing verified recipients (Riverside Home Care, City Utilities, and Meadow Pharmacy) with trust and status labels."
+                  aria-label="Sample data. Fidura Payees screen listing saved recipients: Riverside Home Care and City Utilities marked Known, Meadow Pharmacy marked Unverified, all Active."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Payees</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -313,7 +316,7 @@ export default function Home() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Send to a saved, identity-checked payee, never a bare phone number.
+                  See who&rsquo;s verified before you pay.
                 </p>
               </div>
               <div>
@@ -338,13 +341,14 @@ export default function Home() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed."
+                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Dashboard</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -361,16 +365,12 @@ export default function Home() {
                     </div>
                     <div className="aw-cards">
                       <div className="aw-card">
-                        <div className="k">
-                          Sent <em>↗ 100%</em>
-                        </div>
+                        <div className="k">Sent</div>
                         <div className="v">$3,941.00</div>
                         <div className="d">13 checks</div>
                       </div>
                       <div className="aw-card">
-                        <div className="k">
-                          Received <em>↗ 100%</em>
-                        </div>
+                        <div className="k">Received</div>
                         <div className="v">$37.00</div>
                         <div className="d">2 checks</div>
                       </div>

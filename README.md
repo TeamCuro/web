@@ -68,6 +68,16 @@ Some claims are always banned, whatever counsel decides: FDIC (and "pass-through
 
 Before launch, run `npm run build` and then `npm run check:claims:launch`. It must pass, which means counsel has decided every claim and none of the removed ones remain.
 
+#### Claims library (FE-131)
+
+`compliance/claims-library.md` is the one approved list of statistics. Each entry has an ID (S01, S02, ...), the exact wording, the publisher, the primary source URL, the source date, who verified it, and a status (`Approved`, `Pending counsel`, `Hold`, `Internal only`, `Retired`).
+
+Writer flow: find the statistic in the library, check that it is `Approved`, and render it with `<Stat id="S01" />` (`components/Stat.tsx`, server component). It prints the exact wording plus a "Source: publisher, month year" link to the primary source. `lib/claimsLibrary.ts` reads the library at build time, so the build fails if the ID is missing or the entry is not `Approved`. To add or change a statistic, edit the library table, not the page.
+
+The rule: `scripts/check-claims.mjs` validates the library on every run and fails on any "unsourced statistic", meaning stat-shaped text (a percent, "N times more", a dollar amount in millions or billions) typed straight into `app/`, `components/` or `lib/`. Stat-shaped means: percents (`50%`, `50 percent`, `50 per cent`), multiples (`16 times more`, `16x more`, `16-fold`, `sixteen times more`), ratios (`1 in 4`), and money in millions or billions (`$688 million`, `$7.7bn`, `688 million dollars`, `$688,000,000`). Numbers spelled out beyond the words the patterns list are not detected, so review copy by eye too. CSS files are skipped. `--built` also removes every rendered `Approved` wording from each page and requires its source URL on the same page. It also scans `content`, `alt`, `aria-label` and `title` attribute values. Use `--library <path>` to check another file.
+
+"Not statistics": numbers that look like statistics but are not (Fidura's own prices, UI mock-ups) go in the "Not statistics" table at the bottom of the library as a case-insensitive regex. A hit is skipped when a pattern matches the text around it. Never list a third-party figure there.
+
 ## Project Structure
 
 ```

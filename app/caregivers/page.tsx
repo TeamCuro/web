@@ -45,13 +45,14 @@ export default function CaregiversPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
+                  aria-label="Sample data. Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Limits &amp; Approvals</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-tabs">
@@ -182,13 +183,14 @@ export default function CaregiversPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed, each with an audit-ready record."
+                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed, each with an audit-ready record."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Dashboard</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -205,16 +207,12 @@ export default function CaregiversPage() {
                     </div>
                     <div className="aw-cards">
                       <div className="aw-card">
-                        <div className="k">
-                          Sent <em>↗ 100%</em>
-                        </div>
+                        <div className="k">Sent</div>
                         <div className="v">$3,941.00</div>
                         <div className="d">13 checks</div>
                       </div>
                       <div className="aw-card">
-                        <div className="k">
-                          Received <em>↗ 100%</em>
-                        </div>
+                        <div className="k">Received</div>
                         <div className="v">$37.00</div>
                         <div className="d">2 checks</div>
                       </div>
@@ -269,13 +267,14 @@ export default function CaregiversPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Household group 'Elm Street House' with an owner and two co-payers who can pay and approve shared payments."
+                  aria-label="Sample data. Fidura Household group 'Elm Street House' with an owner and two co-payers who can pay and approve shared payments."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Household group</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">

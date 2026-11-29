@@ -55,13 +55,14 @@ export default function SeniorsPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label={`Fidura 'Send a Check' screen: entering a $250.00 amount with a memo, ready to continue. ${PRIVACY_LINE}`}
+                  aria-label={`Sample data. Fidura 'Send a Check' screen: entering a $250.00 amount with a memo, ready to continue. ${PRIVACY_LINE}`}
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
                     <b>app.fidurapay.com / Send a Check</b>
+                    <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-steps">
