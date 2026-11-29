@@ -12,7 +12,8 @@ export default function FounderNote() {
           <Image className="hm-fphoto" src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="96px" />
         ) : (
           <span className="hm-fphoto hm-fphoto-ph" aria-hidden="true">
-            Billy&apos;s photo coming (WEB 11.1)
+            <span>Photo coming</span>
+            <span>(WEB 11.1)</span>
           </span>
         )}
         <div>
@@ -28,13 +29,17 @@ export default function FounderNote() {
           </LiveLink>
         </div>
       </div>
-      <VideoSlot
-        src={video?.src}
-        poster={video?.poster}
-        captionsSrc={video?.captionsSrc}
-        transcriptHref={video?.transcriptHref}
-        title={video?.title ?? "Founder video"}
-      />
+      {video ? (
+        <VideoSlot
+          src={video.src}
+          poster={video.poster}
+          captionsSrc={video.captionsSrc}
+          transcriptHref={video.transcriptHref}
+          title={video.title}
+        />
+      ) : (
+        <VideoSlot title="Founder video" />
+      )}
     </div>
   );
 }

@@ -1301,18 +1301,21 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .hm-fnd { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: stretch; margin-bottom: 28px; }
 .hm-fnote { border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 32px; background: #fff; display: grid; grid-template-columns: 96px 1fr; gap: 24px; }
 .hm-fphoto { width: 96px; height: 96px; border-radius: 999px; object-fit: cover; }
-.hm-fphoto-ph { display: flex; align-items: center; justify-content: center; background: #D1DDE7; color: var(--fg-3); font: 600 12px/1.3 var(--font-body); text-align: center; padding: 8px; }
+.hm-fphoto-ph { flex-direction: column; display: flex; align-items: center; justify-content: center; background: #D1DDE7; color: var(--fg-3); font: 600 12px/1.3 var(--font-body); text-align: center; padding: 4px; }
 .hm-fnote h3 { font: 700 24px/30px var(--font-heading); margin: 0 0 10px; }
 .hm-fnote p { font-size: 18px; line-height: 28px; color: var(--fg-2); margin: 0; }
 .hm-fnote .hm-ph-text { font-style: italic; color: var(--fg-3); }
 .hm-fnote .hm-fwho { margin-top: 14px; font: 700 16px/1.4 var(--font-heading); color: var(--color-primary); }
 .hm-flink { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: var(--color-action); text-decoration: underline; }
+.tstack.hm-tstack { grid-template-columns: repeat(2, 1fr); }
 .hm-video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-xl); background: #000; display: block; }
 .hm-video-ph { border: 2px dashed #7A8A99; background: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--fg-3); font-size: 17px; }
+.hm-fnd > .hm-video, .hm-video-wrap { align-self: start; }
 .hm-video-wrap { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .hm-video-transcript { color: var(--color-action); font-weight: 700; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 900px) {
   .hm-fnd { grid-template-columns: 1fr; gap: 16px; }
   .hm-fnote { grid-template-columns: 1fr; padding: 24px; gap: 16px; }
-  .hm-fphoto { width: 72px; height: 72px; }
+  .hm-fphoto { width: 88px; height: 88px; }
+  .tstack.hm-tstack { grid-template-columns: 1fr; }
 }

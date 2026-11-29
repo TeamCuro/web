@@ -433,7 +433,7 @@ export default function Home() {
               <h2>Built by people who answer the phone</h2>
             </div>
             <FounderNote />
-            <div className="tstack">
+            <div className="tstack hm-tstack">
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
                   &ldquo;Before Fidura, every payment for my mom meant a text to my brother and a folder of

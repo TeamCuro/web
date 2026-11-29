@@ -1,10 +1,7 @@
-interface VideoSlotProps {
-  src?: string;
-  poster?: string;
-  captionsSrc?: string;
-  transcriptHref?: string;
-  title: string;
-}
+/** With a src, captions and a transcript are required. */
+type VideoSlotProps =
+  | { src?: undefined; poster?: undefined; captionsSrc?: undefined; transcriptHref?: undefined; title: string }
+  | { src: string; poster?: string; captionsSrc: string; transcriptHref: string; title: string };
 
 /** Founder video. Never autoplays. Shows a labeled 16:9 placeholder until a video exists. */
 export default function VideoSlot({ src, poster, captionsSrc, transcriptHref, title }: VideoSlotProps) {
@@ -19,13 +16,11 @@ export default function VideoSlot({ src, poster, captionsSrc, transcriptHref, ti
     <div className="hm-video-wrap">
       <video className="hm-video" controls preload="none" poster={poster} title={title} aria-label={title}>
         <source src={src} />
-        {captionsSrc ? <track kind="captions" srcLang="en" label="English" src={captionsSrc} default /> : null}
+        <track kind="captions" srcLang="en" label="English" src={captionsSrc} default />
       </video>
-      {transcriptHref ? (
-        <a className="hm-video-transcript" href={transcriptHref}>
-          Read the transcript
-        </a>
-      ) : null}
+      <a className="hm-video-transcript" href={transcriptHref}>
+        Read the transcript
+      </a>
     </div>
   );
 }
