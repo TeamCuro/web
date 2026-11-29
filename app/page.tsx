@@ -5,11 +5,23 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import { PRIVACY_LINE } from "@/lib/messaging";
-import { resolveCopy, type CopyParts } from "@/content/gated";
+import { isApproved, resolveCopy, type CopyParts } from "@/content/gated";
 import HowTracks from "@/components/home/HowTracks";
 import LiveLink from "@/components/LiveLink";
 import { getHeroVariant } from "@/content/hero";
 import HeroCheck from "@/components/home/HeroCheck";
+import CheckTimeline from "@/components/home/CheckTimeline";
+import { FLAGS } from "@/lib/flags";
+
+const ICO = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optional?: boolean; icon: React.ReactNode }> = [
+  { label: "Created", sub: "You write it", show: true, icon: (<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M14 6l4 4" /></>) },
+  { label: "Approved", sub: "Only if approvals are on", show: FLAGS.approvalsEnabled, optional: true, icon: <path d="M5 12l5 5L20 7" /> },
+  { label: "Sent or mailed", sub: "Printed, mailed, or sent", show: true, icon: (<><path d="M4 12l16-8-6 16-3-7z" /><path d="M11 13l9-9" /></>) },
+  { label: "Scanned", sub: "They scan the code", show: true, icon: (<><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" /></>) },
+  { label: "Deposited", sub: "Money reaches them", show: isApproved("trackingClaims"), icon: <path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" /> },
+];
+const TIMELINE_STAGES = TIMELINE.filter((t) => t.show);
 
 const SEND_STEP1: CopyParts = [
   "We confirm it\u2019s you and set the money aside before anything is sent.",
@@ -167,6 +179,19 @@ export default function Home() {
                 </>
               }
             />
+            <CheckTimeline>
+              <ol className="hm-lc" role="list" aria-label="What happens to a Fidura check" style={{ "--n": TIMELINE_STAGES.length } as React.CSSProperties}>
+                {TIMELINE_STAGES.map((t) => (
+                  <li key={t.label} className={t.optional ? "hm-stg hm-stg-opt" : "hm-stg"}>
+                    <span className="hm-dot">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" {...ICO}>{t.icon}</svg>
+                    </span>
+                    <b>{t.label}</b>
+                    <small>{t.sub}</small>
+                  </li>
+                ))}
+              </ol>
+            </CheckTimeline>
           </div>
         </section>
 
