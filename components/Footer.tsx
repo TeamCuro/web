@@ -4,6 +4,7 @@ import { SECURITY_LINE } from "@/lib/trust";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { FACT_BLOCK } from "@/lib/factBlock";
 import { isLive } from "@/lib/routes";
+import { POSITIONING_LINE_SHORT } from "@/lib/messaging";
 
 // Epic 08 pages; each appears once its route is added to LIVE_ROUTES.
 const HELP_TRUST_LINKS = [
@@ -31,7 +32,7 @@ export default function Footer() {
               </svg>
               <span className="brand-word">Fidura</span>
             </Link>
-            <p className="footer-tag">Fidura: write a check online. Print, mail, or send it instantly.</p>
+            <p className="footer-tag">{POSITIONING_LINE_SHORT}</p>
             {FACT_BLOCK && <p className="footer-fact">{FACT_BLOCK}</p>}
           </div>
           <div className="footer-sec">

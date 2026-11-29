@@ -16,8 +16,8 @@ const sections: LegalSection[] = [
   { id: "t-overview", title: "Overview",
     body: (
       <>
-        <p>These Terms of Service (“Terms”) govern access to and use of the website, waitlist, and early-access services offered by Curo Co LLC (“Fidura,” “we,” “us,” or “our”) at FiduraPay.com (the “Platform”). Fidura is currently making the Platform available on an early-access basis. Certain features described in these Terms — including check creation, payment processing, and payout functionality — are not yet available to all users and will be enabled in phases as described in Section 1. Throughout these Terms, “you” and “your” refer to you as a user of the Platform.</p>
-        <p>By accessing or using the Platform — including by submitting your information through our waitlist or account form — you agree to be bound by these Terms. If you do not agree to these Terms, do not use the Platform.</p>
+        <p>These Terms of Service (“Terms”) govern access to and use of the website, waitlist, and early-access services offered by Curo Co LLC (“Fidura,” “we,” “us,” or “our”) at FiduraPay.com (the “Platform”). Fidura is currently making the Platform available on an early-access basis. Certain features described in these Terms (including check creation, payment processing, and payout functionality) are not yet available to all users and will be enabled in phases as described in Section 1. Throughout these Terms, “you” and “your” refer to you as a user of the Platform.</p>
+        <p>By accessing or using the Platform (including by submitting your information through our waitlist or account form), you agree to be bound by these Terms. If you do not agree to these Terms, do not use the Platform.</p>
       </>
     ),
   },
@@ -63,7 +63,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <h3>3.1 Waitlist and Account Creation</h3>
-        <p>Creating a waitlist entry requires only a name and email address. Activating full account functionality — including the ability to send or receive payments — requires:</p>
+        <p>Creating a waitlist entry requires only a name and email address. Activating full account functionality (including the ability to send or receive payments) requires:</p>
         <ul>
           <li>Valid email address and phone number</li>
           <li>Full legal name and mailing address</li>
@@ -122,7 +122,7 @@ const sections: LegalSection[] = [
   { id: "t-7", title: "7. Fees and Pricing",
     body: (
       <>
-        <p>To begin, Fidura&apos;s payout fees are: ACH Bank Transfer — 2–3 business days: $1; 1 business day: $3; same-day: $7. Instant Debit Card Payout — $1, or free with an active subscription. Additional pricing displayed on the Platform is illustrative and subject to change. We will disclose applicable fees to you before you are charged, and we reserve the right to modify fees with advance notice. Fees are deducted from your funding source along with the payment amount.</p>
+        <p>To begin, Fidura&apos;s payout fees are: ACH Bank Transfer (2–3 business days: $1; 1 business day: $3; same-day: $7). Instant Debit Card Payout ($1, or free with an active subscription). Additional pricing displayed on the Platform is illustrative and subject to change. We will disclose applicable fees to you before you are charged, and we reserve the right to modify fees with advance notice. Fees are deducted from your funding source along with the payment amount.</p>
       </>
     ),
   },
@@ -164,7 +164,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>You agree to comply with all applicable laws, including Anti-Money Laundering (AML) regulations, Know Your Customer (KYC) requirements, the Bank Secrecy Act (BSA), the USA PATRIOT Act, OFAC regulations, and applicable state money transmission laws. We may report suspicious activity to relevant authorities as required by law.</p>
-        <p>Because Fidura processes payments through Stripe Connect and does not take custody or control of funds, Fidura does not currently hold state money transmitter licenses. If Fidura&apos;s payment processing structure changes — including through the addition of other processors or a change in how funds are held — Fidura will evaluate its licensing obligations at that time.</p>
+        <p>Because Fidura processes payments through Stripe Connect and does not take custody or control of funds, Fidura does not currently hold state money transmitter licenses. If Fidura&apos;s payment processing structure changes (including through the addition of other processors or a change in how funds are held), Fidura will evaluate its licensing obligations at that time.</p>
       </>
     ),
   },

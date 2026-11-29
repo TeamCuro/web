@@ -5,6 +5,7 @@ import TrustRow from "@/components/TrustRow";
 import PartnerForm from "@/components/PartnerForm";
 import PartnerNav from "@/components/PartnerNav";
 import { PARTNERS_OG_IMAGE, socialImage } from "@/lib/seo";
+import { PRIVACY_LINE } from "@/lib/messaging";
 
 export const metadata: Metadata = {
   title: "Partner Program for Attorneys, CPAs, and Banks | Fidura",
@@ -32,9 +33,9 @@ export default function PartnersPage() {
             <div className="partner-hero-grid">
               <div>
                 <span className="eyebrow">Partner with Fidura</span>
-                <h1>Protect the clients who trust you — and grow the relationship while you do it.</h1>
+                <h1>Protect the clients who trust you, and grow the relationship while you do it.</h1>
                 <p>
-                  Fidura is a certified digital-check platform for the caregivers, fiduciaries, and older clients
+                  Fidura is a way to write a check online, built for the caregivers, fiduciaries, and older clients
                   you already serve. Recommend it with confidence, cut the fraud and paperwork that lands back on
                   your desk, and stay the name your clients count on.
                 </p>
@@ -51,11 +52,11 @@ export default function PartnersPage() {
                 <div
                   className="scene-check"
                   role="img"
-                  aria-label="A Fidura certified digital check made out to Riverside Home Care for $1,250.00, marked identity-verified with a QR code."
+                  aria-label="A Fidura check made out to Riverside Home Care for $1,250.00, marked identity-verified with a QR code."
                 >
                   <div className="sc-top" aria-hidden="true">
                     <span className="sc-brand">Fidura</span>
-                    <span className="sc-cert">CERTIFIED</span>
+                    <span className="sc-cert">VERIFIED</span>
                   </div>
                   <div className="sc-line" aria-hidden="true">
                     <span className="sc-lbl">Pay to the order of</span>
@@ -77,7 +78,7 @@ export default function PartnersPage() {
                       <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                       <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    Verified &amp; certified
+                    Identity verified
                   </span>
                 </div>
               </div>
@@ -91,7 +92,7 @@ export default function PartnersPage() {
             <div className="sec-head" style={{ marginBottom: 44 }}>
               <span className="eyebrow">Two ways to partner</span>
               <h2>Built around what you&rsquo;re trying to do.</h2>
-              <p>Whether you advise families or serve members, the partnership starts from your goal — not our product.</p>
+              <p>Whether you advise families or serve members, the partnership starts from your goal, not our product.</p>
             </div>
             <div className="tracks">
               <div className="track">
@@ -99,7 +100,7 @@ export default function PartnersPage() {
                 <h3>Give clients a defensible way to move money.</h3>
                 <div className="kv">
                   <span className="lbl">Your goal</span>
-                  <p>Protect clients and keep clean, defensible records — without the work landing back on your desk.</p>
+                  <p>Protect clients and keep clean, defensible records, without the work landing back on your desk.</p>
                 </div>
                 <div className="kv">
                   <span className="lbl">Today</span>
@@ -109,7 +110,7 @@ export default function PartnersPage() {
                 <ul className="tlist">
                   <li>
                     <CheckSvg />
-                    Every transfer arrives audit-ready, so the annual accounting takes a fraction of the time.
+                    Every payment arrives audit-ready, so the annual accounting takes a fraction of the time.
                   </li>
                   <li>
                     <CheckSvg />
@@ -117,7 +118,7 @@ export default function PartnersPage() {
                   </li>
                   <li>
                     <CheckSvg />
-                    Concierge onboarding handles the client&rsquo;s first transfer, so support calls don&rsquo;t route to you.
+                    Concierge onboarding handles the client&rsquo;s first payment, so support calls don&rsquo;t route to you.
                   </li>
                   <li>
                     <CheckSvg />
@@ -130,7 +131,7 @@ export default function PartnersPage() {
               </div>
               <div className="track">
                 <p className="t-label">Community banks &amp; credit unions</p>
-                <h3>Offer families a safer check — without building it.</h3>
+                <h3>Offer families a safer check without building it.</h3>
                 <div className="kv">
                   <span className="lbl">Your goal</span>
                   <p>Deepen relationships with aging members and their families, and cut the fraud losses that come with paper.</p>
@@ -143,7 +144,7 @@ export default function PartnersPage() {
                 <ul className="tlist">
                   <li>
                     <CheckSvg />
-                    Give members a modern, certified-check capability you didn&rsquo;t have to build.
+                    Give members a modern way to write a check online that you didn&rsquo;t have to build.
                   </li>
                   <li>
                     <CheckSvg />
@@ -151,7 +152,7 @@ export default function PartnersPage() {
                   </li>
                   <li>
                     <CheckSvg />
-                    Payouts can settle by ACH — helping keep funds in your institution.
+                    Recipients can choose a bank deposit, which helps keep funds in your institution.
                   </li>
                   <li>
                     <CheckSvg />
@@ -173,23 +174,23 @@ export default function PartnersPage() {
               <span className="eyebrow" style={{ justifyContent: "center" }}>
                 A partnership that works both ways
               </span>
-              <h2>Everyone gains — including the client in the middle.</h2>
+              <h2>Everyone gains, including the client in the middle.</h2>
             </div>
             <div className="value-grid">
               <div className="value-col">
                 <p className="vl">What your clients get</p>
-                <p>Safer payments, human support, and proof on every transfer — from a name they already trust: yours.</p>
+                <p>Safer payments, human support, and proof on every payment, from a name they already trust: yours.</p>
               </div>
               <div className="value-col">
                 <p className="vl">What you get</p>
-                <p>Stronger relationships, fewer fraud headaches, and a service you can stand behind — at no cost to recommend.</p>
+                <p>Stronger relationships, fewer fraud headaches, and a service you can stand behind, at no cost to recommend.</p>
               </div>
             </div>
             <div className="why-row">
               <div className="why">
                 <CheckSvg />
                 <span>
-                  <b>Referral-first.</b> No quotas, no lock-in — recommend when it fits the client.
+                  <b>Referral-first.</b> No quotas, no lock-in. Recommend when it fits the client.
                 </span>
               </div>
               <div className="why">
@@ -221,7 +222,7 @@ export default function PartnersPage() {
                 <h3>Refer or introduce</h3>
                 <p>
                   Share a co-branded link or a printed hand-off card. Clients land on a page written for someone
-                  arriving through a trusted advisor — not a cold ad.
+                  arriving through a trusted advisor, not a cold ad.
                 </p>
               </div>
               <div className="flow-step">
@@ -229,14 +230,14 @@ export default function PartnersPage() {
                 <h3>We onboard your client</h3>
                 <p>
                   Fidura&rsquo;s guided setup and concierge phone support walk your client through their first
-                  transfer, so the work doesn&rsquo;t come back to your office.
+                  payment, so the work doesn&rsquo;t come back to your office.
                 </p>
               </div>
               <div className="flow-step">
                 <span className="f-n"></span>
                 <h3>Grow together</h3>
                 <p>
-                  Optional joint materials for your office, branch, or seminars — comparison flyers, counter
+                  Optional joint materials for your office, branch, or seminars: comparison flyers, counter
                   collateral, referral tracking, and elder-fraud education.
                 </p>
               </div>
@@ -253,7 +254,7 @@ export default function PartnersPage() {
                 <h2 style={{ marginBottom: 18 }}>A recommendation you can make with confidence.</h2>
                 <p className="lede" style={{ color: "var(--fg-3)" }}>
                   When a client is weighing how to handle a parent&rsquo;s bills or a trust&rsquo;s outflows, Fidura
-                  gives them proof and control built into the transfer — the same accountability you&rsquo;d want
+                  gives them proof and control built into every payment. It&rsquo;s the same accountability you&rsquo;d want
                   documented for the annual accounting.
                 </p>
               </div>
@@ -261,7 +262,7 @@ export default function PartnersPage() {
                 <p className="s-label">Suggested language</p>
                 <blockquote>
                   &ldquo;Fidura lets you move money on someone else&rsquo;s behalf with approvals, verified
-                  identity, and an audit-ready record on every transfer — so there&rsquo;s a clean trail for me and
+                  identity, and an audit-ready record on every payment, so there&rsquo;s a clean trail for me and
                   for the CPA when we review it.&rdquo;
                 </blockquote>
               </div>
@@ -283,27 +284,27 @@ export default function PartnersPage() {
                   <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                   <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                No account or routing number is ever exposed
+                {PRIVACY_LINE}
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                   <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
                   <path d="M4 20c0-3.3 3.6-5 8-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
-                Identity verification on senders and recipients
+                Identity verification on senders and recipients.
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                   <path d="M8 5h9a2 2 0 012 2v12a2 2 0 01-2 2H8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <path d="M8 3v18l-3-2-3 2V3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                 </svg>
-                Audit-ready records on every transfer
+                Audit-ready records on every payment.
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                   <path d="M5 12l4 4 10-10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Role-based approvals and spending thresholds
+                Role-based approvals and spending thresholds.
               </li>
             </ul>
           </div>

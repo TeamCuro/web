@@ -25,7 +25,7 @@ export default function CaregiversPage() {
     <div className="curopay-site">
       <Header active="/caregivers" persona="caregiver" />
       <main id="main" tabIndex={-1}>
-        {/* HERO — written for someone arriving via a trusted referral */}
+        {/* HERO, written for someone arriving via a trusted referral */}
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
@@ -33,7 +33,7 @@ export default function CaregiversPage() {
                 <span className="eyebrow">For Caregivers &amp; Fiduciaries</span>
                 <h1 className="promise">Move money for someone else, with proof and control.</h1>
                 <p className="lede">
-                  If your attorney, CPA, or bank pointed you here — you&rsquo;re in the right place. Fidura is built
+                  If your attorney, CPA, or bank pointed you here, you&rsquo;re in the right place. Fidura is built
                   for trustees, POAs, and caregivers who move money on someone else&rsquo;s behalf and have to
                   account for every dollar.
                 </p>
@@ -45,13 +45,13 @@ export default function CaregiversPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payout over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
+                  aria-label="Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Limits &amp; Approvals</b>
+                    <b>app.fidurapay.com / Limits &amp; Approvals</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-tabs">
@@ -62,7 +62,7 @@ export default function CaregiversPage() {
                     <div className="aw-toggle">
                       <span className="aw-sw on"></span>
                       <div>
-                        <div className="tt">Require my approval for any single payout over a set amount</div>
+                        <div className="tt">Require my approval for any single payment over a set amount</div>
                         <div className="td">Applies to every helper, even within their own limit.</div>
                       </div>
                       <span className="aw-over">$1,000</span>
@@ -86,7 +86,7 @@ export default function CaregiversPage() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Role-based approvals &amp; thresholds — funds don&rsquo;t move without the right sign-off.
+                  Role-based approvals &amp; thresholds: funds don&rsquo;t move without the right sign-off.
                 </p>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function CaregiversPage() {
           <div className="wrap">
             <div className="sec-head" style={{ marginBottom: 48 }}>
               <span className="eyebrow">The proof points</span>
-              <h2>Everything a fiduciary needs, built into the transfer.</h2>
+              <h2>Everything a fiduciary needs, built into the payment.</h2>
             </div>
             <div className="proof-grid">
               <div className="proof">
@@ -111,7 +111,7 @@ export default function CaregiversPage() {
                 <h3>Role-based approvals &amp; thresholds</h3>
                 <p>
                   Set who can approve, who can only view, and the dollar amount that requires sign-off. Funds never
-                  move without the right approval — siblings and co-trustees stay in the loop, not in the dark.
+                  move without the right approval. Siblings and co-trustees stay in the loop, not in the dark.
                 </p>
               </div>
               <div className="proof">
@@ -124,7 +124,7 @@ export default function CaregiversPage() {
                 </span>
                 <h3>Audit-ready receipts</h3>
                 <p>
-                  Every payment produces the record your attorney and CPA can act on — no more stitching together
+                  Every payment produces the record your attorney and CPA can act on. No more stitching together
                   cashier&rsquo;s checks, email threads, and shared folders before the annual accounting.
                 </p>
               </div>
@@ -135,10 +135,10 @@ export default function CaregiversPage() {
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Identity &amp; funds certification</h3>
+                <h3>Identity &amp; funds verification</h3>
                 <p>
-                  Both are verified and certified on every transfer, before the money moves — the level of proof and
-                  recourse neither paper checks nor P2P apps were built to provide.
+                  Both are verified on every payment, before the money moves. That is a level of proof and
+                  recourse neither paper checks nor payment apps were built to provide.
                 </p>
               </div>
             </div>
@@ -159,13 +159,13 @@ export default function CaregiversPage() {
                 <p className="q-label">The concern</p>
                 <p>
                   You&rsquo;re moving money that isn&rsquo;t yours, and you may have to defend the decision later. It
-                  has to be safe — and it has to be legitimate enough for a trust, an attorney, and the IRS.
+                  has to be safe, and it has to be legitimate enough for a trust, an attorney, and the IRS.
                 </p>
               </div>
               <div className="a">
                 <p className="a-label">The answer</p>
                 <p>
-                  Certified funds, verified identity, and an audit trail are built into <em>every</em> transfer — not
+                  Confirmed funds, verified identity, and an audit trail are built into <em>every</em> payment, not
                   bolted on afterward. That means the money is accounted for before anyone has to ask, and
                   there&rsquo;s a clean, exportable record whenever someone does.
                 </p>
@@ -182,13 +182,13 @@ export default function CaregiversPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending payout, and unclaimed — each with an audit-ready record."
+                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed, each with an audit-ready record."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Dashboard</b>
+                    <b>app.fidurapay.com / Dashboard</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -221,7 +221,7 @@ export default function CaregiversPage() {
                       <div className="aw-card">
                         <div className="k">Pending</div>
                         <div className="v">$3,795.00</div>
-                        <div className="d">7 in flight</div>
+                        <div className="d">7 pending</div>
                       </div>
                       <div className="aw-card">
                         <div className="k">Unclaimed</div>
@@ -233,14 +233,14 @@ export default function CaregiversPage() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Audit-ready receipts — every payment produces the record your attorney and CPA can act on.
+                  Audit-ready receipts: every payment produces the record your attorney and CPA can act on.
                 </p>
               </div>
               <div>
                 <span className="eyebrow">Built for the accountability problem</span>
                 <h2 style={{ marginBottom: 20 }}>Replace the cashier&rsquo;s checks, email threads, and shared folders.</h2>
                 <p className="lede" style={{ marginBottom: 24 }}>
-                  Coordinate recurring outflows — home care, rent, prescriptions — and one-off expenses, while
+                  Coordinate recurring outflows (home care, rent, prescriptions) and one-off expenses, while
                   staying accountable to siblings, attorneys, and CPAs. Disputes over &ldquo;who approved what&rdquo;
                   don&rsquo;t happen after the money&rsquo;s gone, because approval happens before it moves.
                 </p>
@@ -261,7 +261,7 @@ export default function CaregiversPage() {
                 <h2 style={{ marginBottom: 18 }}>Keep siblings and co-trustees in the loop.</h2>
                 <p className="lede" style={{ color: "var(--fg-3)" }}>
                   Add the people who share the responsibility as owners, co-payers, or view-only. Each one sees
-                  what&rsquo;s shared and what cleared — so nobody&rsquo;s left guessing, and no change happens
+                  what&rsquo;s shared and what was paid, so nobody&rsquo;s left guessing, and no change happens
                   one-sided.
                 </p>
               </div>
@@ -275,7 +275,7 @@ export default function CaregiversPage() {
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Household group</b>
+                    <b>app.fidurapay.com / Household group</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -316,7 +316,7 @@ export default function CaregiversPage() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Owners, co-payers, and view-only roles — everyone sees what&rsquo;s shared.
+                  Owners, co-payers, and view-only roles: everyone sees what&rsquo;s shared.
                 </p>
               </div>
             </div>
@@ -345,7 +345,7 @@ export default function CaregiversPage() {
               </figure>
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every transfer already
+                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every payment already
                   carries the record I need, so the review takes a fraction of the time.&rdquo;
                 </blockquote>
                 <figcaption className="t-who">
@@ -356,8 +356,8 @@ export default function CaregiversPage() {
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
                   &ldquo;Before Fidura, every payment for my mom meant a text to my brother and a folder of
-                  receipts. Now the approval happens before the money moves, and my sister sees exactly what cleared
-                  — the arguments stopped.&rdquo;
+                  receipts. Now the approval happens before the money moves, and my sister sees exactly what was paid.
+                  The arguments stopped.&rdquo;
                 </blockquote>
                 <figcaption className="t-who">
                   <span className="t-avatar"></span>
@@ -385,7 +385,7 @@ export default function CaregiversPage() {
           <div className="wrap">
             <div className="cta-band">
               <h2>Set up approvals for your family&rsquo;s money.</h2>
-              <p>Get the controls, the certification, and the record — in one account you can share with the people who need to see it.</p>
+              <p>Get the controls, the verification, and the record in one account you can share with the people who need to see it.</p>
               <div className="cta-row">
                 <RegisterLink className="btn btn-white btn-lg" persona="caregiver" />
               </div>

@@ -67,7 +67,7 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className="cf-success" role="status" style={{ display: "block" }}>
-        <strong>Thanks — your message is on its way.</strong>
+        <strong>Thanks! Your message is on its way.</strong>
         <p>We&rsquo;ll get back to you within one business day. For anything urgent, call {SUPPORT_PHONE.display}.</p>
       </div>
     );
@@ -125,7 +125,7 @@ export default function ContactForm() {
         <textarea
           {...fieldProps("message", { help: true })}
           rows={4}
-          placeholder="Tell us what you need — the more detail, the faster we can help."
+          placeholder="Tell us what you need. The more detail, the faster we can help."
         />
         <FieldError id={errId("message")}>{errors.message}</FieldError>
       </div>

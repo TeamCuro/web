@@ -7,6 +7,7 @@ import TrustRow from "@/components/TrustRow";
 import ResponsiveTable from "@/components/ResponsiveTable";
 import JsonLd from "@/components/JsonLd";
 import { faqPageSchema, type FaqItem } from "@/lib/schema";
+import { PRIVACY_LINE } from "@/lib/messaging";
 
 export const metadata: Metadata = {
   title: "Fidura Pricing: Free Bank Funded Checks, No Monthly Fee",
@@ -19,7 +20,7 @@ const PRICING_FAQ: readonly FaqItem[] = [
   {
     question: "Is there a signup or monthly fee?",
     answer:
-      "No. There’s no signup fee, no monthly fee, and no subscription. You only pay the per-transaction fees listed above — and only when you choose a card-based or instant option.",
+      "No. There’s no signup fee, no monthly fee, and no subscription. You only pay the per-transaction fees listed above, and only when you choose a card-based or instant option.",
   },
   {
     question: "Are there any hidden fees?",
@@ -28,12 +29,12 @@ const PRICING_FAQ: readonly FaqItem[] = [
   {
     question: "What’s the cheapest way to send?",
     answer:
-      "Fund the check from a linked bank account and let the recipient take a standard ACH payout. Both are free — start to finish, at no cost.",
+      "Fund the check from a linked bank account and let the recipient take a standard bank deposit. Both are free, start to finish.",
   },
   {
-    question: "Who pays the instant-payout fee?",
+    question: "Who pays the instant pay fee?",
     answer:
-      "The recipient. The 1.5% is deducted from their payment only if they choose instant delivery to a debit card. The standard payout is always free.",
+      "The recipient. The 1.5% is deducted from their payment only if they choose instant delivery to a debit card. The standard bank deposit is always free.",
   },
   {
     question: "What about physical check delivery?",
@@ -58,7 +59,7 @@ export default function PricingPage() {
               Simple, transparent fees.
             </h1>
             <p className="lede" style={{ margin: "0 auto" }}>
-              Send by bank for free. Pay only when using card-based or faster payment options.
+              Send by bank for free. Pay only when using card-based or faster payment options. {PRIVACY_LINE}
             </p>
           </div>
         </section>
@@ -70,11 +71,11 @@ export default function PricingPage() {
             <div className="hl-row">
               <div className="hl">
                 <div className="big">$0 to send by bank</div>
-                <p>Bank-funded checks and standard ACH payouts are always free.</p>
+                <p>Bank-funded checks and standard bank deposits are always free.</p>
               </div>
               <div className="hl">
                 <div className="big">No subscriptions</div>
-                <p>No monthly plans and no signup fee — you only pay per transaction when you choose a card or instant option.</p>
+                <p>No monthly plans and no signup fee. You only pay per transaction when you choose a card or instant option.</p>
               </div>
             </div>
 
@@ -91,7 +92,7 @@ export default function PricingPage() {
                     {
                       key: "bank-check",
                       title: "Bank-funded check",
-                      sub: "Fund a check from a linked bank account (ACH)",
+                      sub: "Fund a check from a linked bank account",
                       cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },
                     },
                     {
@@ -110,17 +111,17 @@ export default function PricingPage() {
                     },
                     {
                       key: "standard-payout",
-                      title: "Standard payout",
-                      sub: "Recipient receives funds by ACH",
+                      title: "Standard bank deposit",
+                      sub: "Recipient receives funds as a bank deposit",
                       cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },
                     },
                     {
                       key: "instant-payout",
-                      title: "Instant payout",
+                      title: "Instant pay to a debit card",
                       sub: "Recipient chooses instant delivery to a debit card",
                       cells: {
                         fee: <span className="rt-strong">1.5%</span>,
-                        who: "Recipient \u2014 deducted from their payment",
+                        who: "Recipient, deducted from their payment",
                       },
                     },
                   ],
@@ -130,7 +131,7 @@ export default function PricingPage() {
                   rows: [
                     {
                       key: "wallet-payout",
-                      title: "Fidura Wallet payout",
+                      title: "Fidura Wallet",
                       badge: "Coming later",
                       sub: "Recipient keeps funds in a Fidura Wallet",
                       cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },

@@ -93,7 +93,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Some of the information above — including Social Security Number/Tax Identification Number, government-issued ID, and financial account details — is “sensitive personal information” under certain state privacy laws. We collect and use this information only as necessary to verify your identity, comply with legal obligations (including KYC/AML requirements), process payments, and prevent fraud. We do not use sensitive personal information to infer characteristics about you. Where required by law, you may have the right to limit our use of sensitive personal information to these purposes; see “State-Specific Privacy Rights” below.
+          Some of the information above (including Social Security Number/Tax Identification Number, government-issued ID, and financial account details) is “sensitive personal information” under certain state privacy laws. We collect and use this information only as necessary to verify your identity, comply with legal obligations (including KYC/AML requirements), process payments, and prevent fraud. We do not use sensitive personal information to infer characteristics about you. Where required by law, you may have the right to limit our use of sensitive personal information to these purposes; see “State-Specific Privacy Rights” below.
         </p>
       </>
     ),

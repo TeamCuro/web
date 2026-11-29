@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/register";
 import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
+import { PRIVACY_LINE } from "@/lib/messaging";
 import { montserrat, roboto } from "@/lib/fonts";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: "Write a Check Online | Print, Mail, or Send | Fidura",
   description:
-    "Write a check online and print, mail, or send it instantly. Your account number never appears on it, and the person you pay needs no Fidura account.",
+    `Write a check online and print, mail, or send it instantly. ${PRIVACY_LINE} The person you pay needs no Fidura account.`,
   icons: {
     icon: [
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },

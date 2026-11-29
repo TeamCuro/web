@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 export type OgImage = { url: string; width: number; height: number; alt: string };
 
-// Interim branded card. Swap url/alt to the Fidura check render when WEB 11.2 delivers (everything inherits from here).
+// Swap url/alt to the Fidura check render when WEB 11.2 delivers (everything inherits from here).
 export const DEFAULT_OG_IMAGE: OgImage = {
   url: "/og/fidura-default.png",
   width: 1200,
   height: 630,
-  alt: "Fidura: the trust of a certified check, brought to digital money.",
+  alt: "Fidura: write a check online and print, mail, or send it instantly.",
 };
 
 export const PARTNERS_OG_IMAGE: OgImage = {

@@ -4,6 +4,7 @@ import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
+import { PRIVACY_LINE } from "@/lib/messaging";
 
 export default function Home() {
   return (
@@ -15,11 +16,10 @@ export default function Home() {
           <div className="wrap">
             <div className="hero-grid">
               <div>
-                <span className="tagline">Certified money, familiar as a check</span>
-                <h1 className="promise">The trust of a certified check, brought to digital money.</h1>
+                <span className="tagline">As familiar as a paper check</span>
+                <h1 className="promise">Write a check online. Print, mail, or send it instantly.</h1>
                 <p className="lede">
-                  Fidura replaces the paper check with an identity-verified, funds-certified digital equivalent —
-                  printable, mailable, or sent instantly — without ever exposing an account or routing number.
+                  Track every payment, add optional approvals, and keep a record of each one. The person you pay needs no Fidura account.
                 </p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" />
@@ -39,7 +39,7 @@ export default function Home() {
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Send a Check</b>
+                    <b>app.fidurapay.com / Send a Check</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-steps">
@@ -59,7 +59,7 @@ export default function Home() {
                       <span className="amt">250.00</span>
                     </div>
                     <div className="aw-field">
-                      <span className="fl">Memo (optional)</span>Home care — March
+                      <span className="fl">Memo (optional)</span>Home care, March
                     </div>
                     <div className="aw-btns">
                       <span className="aw-btn ghost">Cancel</span>
@@ -69,7 +69,7 @@ export default function Home() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Create a check in five steps — amount, delivery, payee, funding, and review.
+                  Create a check in five steps: amount, delivery, payee, funding, and review.
                 </p>
               </div>
             </div>
@@ -94,7 +94,7 @@ export default function Home() {
                 </span>
                 <h3>I&rsquo;m managing money for someone else</h3>
                 <p>
-                  You&rsquo;re a trustee, POA, or caregiver moving money for a parent or relative — and you need
+                  You&rsquo;re a trustee, POA, or caregiver moving money for a parent or relative, and you need
                   approvals, roles, and a clean record.
                 </p>
                 <span className="r-go">
@@ -114,8 +114,8 @@ export default function Home() {
                 </span>
                 <h3>I mail my own checks</h3>
                 <p>
-                  You still send checks for bills and gifts. Keep the check you trust — printed, mailed, or handed
-                  over — now with verified identity behind it.
+                  You still send checks for bills and gifts. Keep the check you trust (printed, mailed, or handed
+                  over), now with verified identity behind it.
                 </p>
                 <span className="r-go">
                   For Seniors
@@ -132,8 +132,8 @@ export default function Home() {
                 </svg>
               </span>
               <p>
-                <b>Also works for everyday money.</b> Splitting rent with roommates, or paying a bill without a bank
-                account — collect or send with certified funds and a real receipt every time.
+                <b>Also works for everyday money.</b> Split rent with roommates or pay a bill without a bank
+                account. Collect or send with a real receipt every time, with funds confirmed before anything is sent.
               </p>
             </div>
           </div>
@@ -151,8 +151,8 @@ export default function Home() {
                 <span className="step-n"></span>
                 <h3>Create</h3>
                 <p>
-                  Enter the amount and who it&rsquo;s for. Fidura verifies your identity and certifies the funds
-                  before anything moves — no account or routing number is ever exposed.
+                  Enter the amount and who it&rsquo;s for. Fidura verifies your identity and confirms the funds
+                  before anything moves. {PRIVACY_LINE}
                 </p>
               </div>
               <div className="step">
@@ -167,7 +167,7 @@ export default function Home() {
                 <span className="step-n"></span>
                 <h3>Track &amp; confirm</h3>
                 <p>
-                  Watch it clear in real time and keep an audit-ready record automatically. When it&rsquo;s done,
+                  Track it in real time and keep an audit-ready record automatically. When it&rsquo;s done,
                   you&rsquo;ll see: <b>Your payment is confirmed.</b>
                 </p>
               </div>
@@ -190,8 +190,8 @@ export default function Home() {
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Certified funds</h3>
-                <p>Funds are verified and certified before a payment moves — so both sides get proof, not a promise.</p>
+                <h3>Funds confirmed</h3>
+                <p>Funds are confirmed before a payment is sent, so both sides get proof, not a promise.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -214,7 +214,7 @@ export default function Home() {
                 </span>
                 <h3>Full audit trail</h3>
                 <p>
-                  Approvals, roles, and receipts are recorded on every transfer — the record a family member,
+                  Approvals, roles, and receipts are recorded on every payment. It&rsquo;s the record a family member,
                   attorney, or CPA can act on.
                 </p>
               </div>
@@ -226,7 +226,7 @@ export default function Home() {
                   </svg>
                 </span>
                 <h3>QR-secured checks</h3>
-                <p>A printable, mailable check backed by a secure QR code — the familiar artifact, now fraud-protected.</p>
+                <p>A printable, mailable check backed by a secure QR code. The familiar check, now fraud-protected.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -235,7 +235,7 @@ export default function Home() {
                   </svg>
                 </span>
                 <h3>No account required</h3>
-                <p>Recipients can claim what you send without opening an account, then choose ACH or instant debit.</p>
+                <p>Recipients can claim what you send without opening an account, then choose a bank deposit or instant pay to a debit card.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -244,8 +244,8 @@ export default function Home() {
                     <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Flexible payout</h3>
-                <p>Send instantly or on a schedule; recipients get paid by ACH or instant debit, whichever they prefer.</p>
+                <h3>Bank deposit or debit card</h3>
+                <p>Send instantly or on a schedule; recipients choose a bank deposit or instant pay to a debit card, whichever they prefer.</p>
               </div>
             </div>
           </div>
@@ -265,13 +265,13 @@ export default function Home() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Payees screen listing verified recipients — Riverside Home Care, City Utilities, and Meadow Pharmacy — with trust and status labels."
+                  aria-label="Fidura Payees screen listing verified recipients (Riverside Home Care, City Utilities, and Meadow Pharmacy) with trust and status labels."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Payees</b>
+                    <b>app.fidurapay.com / Payees</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -313,7 +313,7 @@ export default function Home() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Send to a saved, identity-checked payee — never a bare phone number.
+                  Send to a saved, identity-checked payee, never a bare phone number.
                 </p>
               </div>
               <div>
@@ -321,30 +321,30 @@ export default function Home() {
                 <h2 style={{ marginBottom: 18 }}>You always know exactly who it&rsquo;s going to.</h2>
                 <p className="lede" style={{ color: "var(--fg-3)" }}>
                   Every recipient is a saved payee with a trust status you can see at a glance. Print the check, mail
-                  it, or send it instantly — the account and routing numbers never appear on it.
+                  it, or send it instantly. {PRIVACY_LINE}
                 </p>
               </div>
             </div>
             <div className="showcase" style={{ marginTop: 64 }}>
               <div>
                 <span className="eyebrow">Track &amp; confirm</span>
-                <h2 style={{ marginBottom: 18 }}>Watch it clear, with the record already made.</h2>
+                <h2 style={{ marginBottom: 18 }}>Track it, with the record already made.</h2>
                 <p className="lede" style={{ color: "var(--fg-3)" }}>
-                  See what you&rsquo;ve sent, received, and what&rsquo;s still in flight. Every payment keeps an
-                  audit-ready record automatically — so when someone asks, the answer is already there.
+                  See what you&rsquo;ve sent, received, and what&rsquo;s still pending. Every payment keeps an
+                  audit-ready record automatically, so when someone asks, the answer is already there.
                 </p>
               </div>
               <div className="appshot">
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending payout, and unclaimed."
+                  aria-label="Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed."
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Dashboard</b>
+                    <b>app.fidurapay.com / Dashboard</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
@@ -377,7 +377,7 @@ export default function Home() {
                       <div className="aw-card">
                         <div className="k">Pending</div>
                         <div className="v">$3,795.00</div>
-                        <div className="d">7 in flight</div>
+                        <div className="d">7 pending</div>
                       </div>
                       <div className="aw-card">
                         <div className="k">Unclaimed</div>
@@ -389,7 +389,7 @@ export default function Home() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Sent, received, and in-flight totals — each with an audit-ready record.
+                  Sent, received, and pending totals, each with an audit-ready record.
                 </p>
               </div>
             </div>
@@ -409,8 +409,8 @@ export default function Home() {
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
                   &ldquo;Before Fidura, every payment for my mom meant a text to my brother and a folder of
-                  receipts. Now the approval happens before the money moves, and my sister sees exactly what cleared
-                  — the arguments stopped.&rdquo;
+                  receipts. Now the approval happens before the money moves, and my sister sees exactly what was paid.
+                  The arguments stopped.&rdquo;
                 </blockquote>
                 <figcaption className="t-who">
                   <span className="t-avatar"></span>
@@ -433,7 +433,7 @@ export default function Home() {
               </figure>
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every transfer already
+                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every payment already
                   carries the record I need, so the review takes a fraction of the time.&rdquo;
                 </blockquote>
                 <figcaption className="t-who">
@@ -453,7 +453,7 @@ export default function Home() {
             <div className="cta-band">
               <h2>Ready to move money with proof attached?</h2>
               <p>
-                Managing money — for yourself or for someone else — is a real responsibility. Fidura is built to
+                Managing money, for yourself or for someone else, is a real responsibility. Fidura is built to
                 make it easier.
               </p>
               <div className="cta-row" style={{ justifyContent: "center" }}>

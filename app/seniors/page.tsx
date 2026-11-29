@@ -4,6 +4,7 @@ import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
+import { PRIVACY_LINE } from "@/lib/messaging";
 
 export const metadata: Metadata = {
   title: "A Safer Way to Mail a Check | Fidura",
@@ -30,10 +31,10 @@ export default function SeniorsPage() {
             <div className="hero-grid hero-grid-even">
               <div>
                 <span className="eyebrow">For Seniors</span>
-                <h1 className="promise">The same check you trust — just safer.</h1>
+                <h1 className="promise">The same check you trust, just safer.</h1>
                 <p className="lede">
-                  Keep sending checks exactly the way you always have. Print one, mail it, or hand it over — now with
-                  a verified identity behind every one, and a real person to call if anything is unclear.
+                  Keep sending checks exactly the way you always have. Print one, mail it, or hand it over. Every one now has
+                  a verified identity behind it, and there&rsquo;s a real person to call if anything is unclear.
                 </p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" persona="senior" />
@@ -54,13 +55,13 @@ export default function SeniorsPage() {
                 <div
                   className="appwin"
                   role="img"
-                  aria-label="Fidura 'Send a Check' screen: entering a $250.00 amount with a memo, ready to continue — the account number never appears on the check."
+                  aria-label={`Fidura 'Send a Check' screen: entering a $250.00 amount with a memo, ready to continue. ${PRIVACY_LINE}`}
                 >
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com — Send a Check</b>
+                    <b>app.fidurapay.com / Send a Check</b>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-steps">
@@ -80,7 +81,7 @@ export default function SeniorsPage() {
                       <span className="amt">250.00</span>
                     </div>
                     <div className="aw-field">
-                      <span className="fl">Memo (optional)</span>Rent — October
+                      <span className="fl">Memo (optional)</span>Rent, October
                     </div>
                     <div className="aw-btns">
                       <span className="aw-btn ghost">Cancel</span>
@@ -90,7 +91,7 @@ export default function SeniorsPage() {
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Write your check in five steps — amount, delivery, payee, funding, and review. Your account number stays private.
+                  Write your check in five steps: amount, delivery, payee, funding, and review. {PRIVACY_LINE}
                 </p>
               </div>
             </div>
@@ -107,7 +108,7 @@ export default function SeniorsPage() {
               <div className="step">
                 <span className="step-n"></span>
                 <h3>Write your check</h3>
-                <p>Enter who it&rsquo;s for and the amount. Your account number stays private — it&rsquo;s never printed on the check.</p>
+                <p>Enter who it&rsquo;s for and the amount. {PRIVACY_LINE}</p>
               </div>
               <div className="step">
                 <span className="step-n"></span>
@@ -117,7 +118,7 @@ export default function SeniorsPage() {
               <div className="step">
                 <span className="step-n"></span>
                 <h3>Know it arrived</h3>
-                <p>You&rsquo;ll see a clear confirmation when it&rsquo;s claimed. No more wondering whether it cleared.</p>
+                <p>You&rsquo;ll get a confirmation when it&rsquo;s claimed. No more wondering whether it was paid.</p>
               </div>
             </div>
           </div>
@@ -141,7 +142,7 @@ export default function SeniorsPage() {
                   </svg>
                 </span>
                 <h3>A printable, QR-backed check</h3>
-                <p>The familiar paper artifact you already trust — now with a secure code that proves it&rsquo;s genuine.</p>
+                <p>The familiar paper check you already trust, now with a secure code that proves it&rsquo;s genuine.</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -182,12 +183,12 @@ export default function SeniorsPage() {
               <div className="q">
                 <p className="q-label">A fair question</p>
                 <p>
-                  You&rsquo;ve trusted checks your whole life. You want to know this is the same thing — not a
+                  You&rsquo;ve trusted checks your whole life. You want to know this is the same thing, not a
                   confusing new app that could go wrong.
                 </p>
               </div>
               <div className="a">
-                <p className="a-label">Yes — and safer</p>
+                <p className="a-label">Yes, and safer</p>
                 <p>
                   It&rsquo;s the same familiar check you already know how to use. The difference is that it&rsquo;s
                   now fraud-protected and identity-verified, so it&rsquo;s far harder to steal or fake. And if you

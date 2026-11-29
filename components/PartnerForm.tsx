@@ -56,7 +56,7 @@ export default function PartnerForm() {
   if (status === "sent") {
     return (
       <div className="pf-success" role="status" style={{ display: "block" }}>
-        <strong>Thanks — we&rsquo;ll be in touch.</strong>
+        <strong>Thanks, we&rsquo;ll be in touch.</strong>
         <p>Your details are on their way to our partnerships team. Expect a call or email within one business day.</p>
       </div>
     );

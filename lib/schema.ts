@@ -1,5 +1,6 @@
 // schema.org JSON-LD builders. Plain objects; render with components/JsonLd.tsx.
 import { SITE_URL } from "@/lib/register";
+import { POSITIONING_LINE } from "@/lib/messaging";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -28,6 +29,7 @@ export function organizationNode() {
     "@id": ORG_ID,
     name: "Fidura",
     alternateName: "CuroPay", // former brand name; never "Curo"
+    description: POSITIONING_LINE,
     legalName: "Curo Co LLC",
     url: `${SITE_URL}/`,
     email: SUPPORT_EMAIL.address,
