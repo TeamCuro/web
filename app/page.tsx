@@ -23,9 +23,12 @@ export default function Home() {
                 {heroEyebrow && <p className="eyebrow">{heroEyebrow}</p>}
                 <h1 className="promise">{resolveCopy(hero.h1)}</h1>
                 <p className="lede">{resolveCopy(hero.subhead)}</p>
-                <div className="cta-row" id="signup">
-                  <RegisterLink className="btn btn-primary btn-lg" />
-                  <a className="btn btn-outline" href="#how">
+                <div className="cta-row hero-cta" id="signup">
+                  <div className="hero-cta-main">
+                    <RegisterLink className="btn btn-primary btn-lg" />
+                    <p className="hero-micro">Free to send from your bank. No monthly fees. About 5 minutes. Have a photo ID ready.</p>
+                  </div>
+                  <a className="hero-link" href="#how">
                     See how it works
                   </a>
                 </div>

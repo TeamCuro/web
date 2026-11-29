@@ -659,9 +659,15 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 @media (max-width: 600px) {
   .senior .hero { padding-top: 40px; }
   /* FE-116: keeps the Home hero TrustRow on the first screen at 390x844 */
-  .hero-home { padding-top: 36px; }
-  .hero-home .lede { margin-bottom: 24px; }
-  .hero-home .trust-wrap { margin-top: 20px; }
+  .hero-home { padding-top: 28px; padding-bottom: 48px; }
+  .hero-home .eyebrow { margin-bottom: 12px; }
+  .hero-home .promise { font-size: 2rem; margin-bottom: 16px; }
+  .hero-home .lede { margin-bottom: 20px; }
+  .hero-home .trust-wrap { margin-top: 16px; }
+  .hero-home .hero-cta { gap: 4px; }
+  .hero-home .hero-cta-main { width: 100%; }
+  .hero-home .btn-lg { padding: 1rem 1.5rem; }
+  .hero-home .hero-grid { gap: 28px; }
 }
 
 /* "Also works for" note (folds rent-splitting / no-bank into a brief mention) */
@@ -1078,3 +1084,10 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .legal-body h2 { font-size: 24px; line-height: 30px; }
   .legal-summary { padding: 20px; }
 }
+
+/* Home redesign (Epic 05) */
+.hero-cta { align-items: flex-start; gap: 12px 28px; }
+.hero-cta-main { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 460px; }
+.hero-micro { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg-3); }
+.hero-link { display: inline-flex; align-items: center; min-height: 44px; font: 700 16px/1.4 var(--font-heading); color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+.hero-link:hover { color: var(--color-action); }
