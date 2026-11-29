@@ -3,7 +3,7 @@ import LiveLink from "@/components/LiveLink";
 import FaqDisclosure from "@/components/home/FaqDisclosure";
 import { HOME_FAQ, type HomeFaqItem } from "@/content/home-faq";
 import { gatedText } from "@/content/gated";
-import { SUPPORT_PHONE } from "@/lib/contact";
+import FeaturePhone from "@/components/home/FeaturePhone";
 
 function Answer({ item }: { item: HomeFaqItem }) {
   const text = gatedText(item.answerGate);
@@ -11,9 +11,7 @@ function Answer({ item }: { item: HomeFaqItem }) {
     return (
       <p>
         We&rsquo;re finishing this answer. Call{" "}
-        <a className="hm-link" href={SUPPORT_PHONE.href}>
-          {SUPPORT_PHONE.display}
-        </a>{" "}
+        <FeaturePhone placement="home_faq" className="hm-link" />{" "}
         and a real person will walk you through it.
       </p>
     );
@@ -51,7 +49,7 @@ export default function HomeFaq() {
           <h2 id="hm-faq-h">What people ask before they sign up</h2>
         </div>
         <noscript>
-          <style>{".hm-faq-ans[hidden]{display:block}"}</style>
+          <style>{"@layer base{.hm-faq-ans[hidden]{display:block!important}}"}</style>
         </noscript>
         <div className="hm-faq">
           {HOME_FAQ.map((item) =>
