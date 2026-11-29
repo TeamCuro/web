@@ -16,6 +16,7 @@ import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import FeaturePhone from "@/components/home/FeaturePhone";
 import HomeFaq from "@/components/home/HomeFaq";
+import FounderNote from "@/components/home/FounderNote";
 
 const ICO = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const TIMELINE: ReadonlyArray<{ label: string; sub: string; show: boolean; optional?: boolean; icon: React.ReactNode }> = [
@@ -427,10 +428,11 @@ export default function Home() {
           <div className="wrap">
             <div className="sec-head center" style={{ margin: "0 auto 44px" }}>
               <span className="eyebrow" style={{ justifyContent: "center" }}>
-                What people tell us
+                Who&rsquo;s behind Fidura
               </span>
-              <h2>Built for the people who answer for the money.</h2>
+              <h2>Built by people who answer the phone</h2>
             </div>
+            <FounderNote />
             <div className="tstack">
               <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
                 <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
@@ -454,18 +456,6 @@ export default function Home() {
                   <span className="t-avatar"></span>
                   <span className="t-role">
                     Elder-law attorney / Trustee
-                  </span>
-                </figcaption>
-              </figure>
-              <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
-                <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every payment already
-                  carries the record I need, so the review takes a fraction of the time.&rdquo;
-                </blockquote>
-                <figcaption className="t-who">
-                  <span className="t-avatar"></span>
-                  <span className="t-role">
-                    CPA
                   </span>
                 </figcaption>
               </figure>
