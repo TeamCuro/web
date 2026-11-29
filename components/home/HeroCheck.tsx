@@ -74,7 +74,7 @@ function FiduraCheck({ className }: { className?: string }) {
 
 function RegularCheck() {
   return (
-    <div className="hm-chk hm-chk-reg">
+    <div className="hm-chk">
       <span className="hm-chk-tag">Sample check</span>
       <div className="hm-chk-top">
         <span className="hm-chk-bn">First Sample Bank</span>
@@ -108,7 +108,7 @@ export default function HeroCheck({ visual = ACTIVE_HERO_VISUAL }: { visual?: He
   }
   return (
     <figure className="hm-hero-visual" data-hero-visual="fidura-check">
-      <div className="hm-hv-box hm-hv-single" role="img" aria-label={FIDURA_ALT}>
+      <div className="hm-hv-box" role="img" aria-label={FIDURA_ALT}>
         <div aria-hidden="true" className="hm-hv-front">
           <FiduraCheck />
         </div>
