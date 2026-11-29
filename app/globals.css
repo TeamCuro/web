@@ -474,24 +474,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .btn-outline-light { background: transparent; color: #fff; border: 2px solid var(--border-ui-on-navy); }
 .btn-outline-light:hover { background: rgba(255,255,255,.1); border-color: #fff; }
 
-/* ==========================================================================
-   Segment router (Home)
-   ========================================================================== */
-.router { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-/* Linked cards use --border-ui (WCAG 1.4.11); static cards keep --border-default */
-.router-card { display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid var(--border-ui); border-radius: var(--radius-xl); padding: 32px 28px 28px; text-decoration: none; color: inherit; transition: transform var(--dur-normal) var(--ease-default), box-shadow var(--dur-normal) var(--ease-default), border-color var(--dur-normal) var(--ease-default); }
-.router-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--color-primary); color: inherit; }
-.router-card .r-icon { width: 52px; height: 52px; border-radius: var(--radius-md); background: var(--color-primary-50); display: flex; align-items: center; justify-content: center; color: var(--color-primary); }
-.router-card .r-icon svg { width: 26px; height: 26px; }
-.router-card h3 { font-size: 1.35rem; margin: 0; color: var(--color-primary); }
-.router-card p { font-size: 18px; line-height: 1.5; color: var(--fg-3); margin: 0; flex: 1; }
-.router-card .r-go { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--color-action); }
-.router-card .r-go svg { width: 16px; height: 16px; transition: transform var(--dur-fast) var(--ease-default); }
-.router-card:hover .r-go svg { transform: translateX(4px); }
-.router-card.featured { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
-.router-card .r-tag { position: absolute; top: 18px; right: 18px; font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--color-action); background: var(--color-action-50); border: 1px solid var(--color-accent-200); padding: 4px 10px; border-radius: var(--radius-pill); }
-.router-card { position: relative; }
-.router-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
 
 /* ==========================================================================
    How It Works: 3 steps
@@ -598,7 +580,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
-  .router, .router-2, .steps, .proof-grid, .proof-grid.cols-2, .tstack, .anchor-row, .footer-grid { grid-template-columns: 1fr; }
+  .steps, .proof-grid, .proof-grid.cols-2, .tstack, .anchor-row, .footer-grid { grid-template-columns: 1fr; }
   .objection { grid-template-columns: 1fr; }
   .objection .a { border-left: 0; border-top: 1px solid var(--border-default); }
   .nav-links { display: none; }
@@ -607,7 +589,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .footer-grid { gap: 32px; }
   .hero-grid, .hero-grid-even, .grid-rev, .grid-9-11 { grid-template-columns: 1fr; gap: 40px; }
   .hero-trust { flex-direction: column; flex-wrap: nowrap; gap: 14px; }
-  .router-card.featured { padding-top: 56px; }
   .hero .promise, .hero .lede { overflow-wrap: break-word; }
   .hero .eyebrow { max-width: 100%; }
   .appwin .awtop b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -671,11 +652,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 }
 
 /* "Also works for" note (folds rent-splitting / no-bank into a brief mention) */
-.also-note { margin-top: 26px; display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 20px 24px; }
-.also-note .an-ic { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--color-action-50); color: var(--color-action); display: flex; align-items: center; justify-content: center; flex: none; }
-.also-note .an-ic svg { width: 22px; height: 22px; }
-.also-note p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--fg-3); }
-.also-note b { color: var(--color-primary); }
 
 /* ==========================================================================
    App product mockups: dark, demo data (recreated screens, no real info)
@@ -1133,3 +1109,16 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .hm-callout-scan::before { left: 30px; }
   .hm-callout-none::before { right: 40px; }
 }
+
+/* Persona cards (FE-136) */
+.hm-personas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.hm-pcard { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--border-ui); border-radius: 24px; padding: 28px; text-decoration: none; color: inherit; transition: transform var(--dur-normal) var(--ease-default), box-shadow var(--dur-normal) var(--ease-default), border-color var(--dur-normal) var(--ease-default); }
+.hm-pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--color-primary); color: inherit; }
+.hm-pcard-ph { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: linear-gradient(135deg, #E8EEF3, #D1DDE7); font: 600 14px/1.3 var(--font-body); color: var(--fg-3); padding: 8px; }
+.hm-pcard h3 { font-size: 1.375rem; line-height: 1.3; margin: 0; color: var(--color-primary); }
+.hm-pcard p { font-size: 18px; line-height: 1.5; color: var(--fg-3); margin: 0; flex: 1; }
+.hm-pcard-go { display: inline-flex; align-items: center; gap: 8px; font: 700 18px/1 var(--font-heading); color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.hm-pcard-go svg { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease-default); }
+.hm-pcard:hover .hm-pcard-go svg { transform: translateX(4px); }
+@media (max-width: 900px) { .hm-personas { grid-template-columns: 1fr; gap: 16px; } .hm-pcard { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .hm-pcard, .hm-pcard-go svg { transition: none; } .hm-pcard:hover { transform: none; } .hm-pcard:hover .hm-pcard-go svg { transform: none; } }

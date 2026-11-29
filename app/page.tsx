@@ -9,6 +9,33 @@ import { resolveCopy } from "@/content/gated";
 import { getHeroVariant } from "@/content/hero";
 import HeroCheck from "@/components/home/HeroCheck";
 
+const PERSONAS = [
+  {
+    id: "caregiver",
+    href: "/caregivers",
+    slot: "Portrait coming: adult child",
+    title: "I pay bills for a parent or relative",
+    body: "You pay bills for a parent or relative as a caregiver, trustee, or power of attorney (POA). You need sign off from family and a record you can show.",
+    label: "For caregivers",
+  },
+  {
+    id: "senior",
+    href: "/seniors",
+    slot: "Portrait coming: older adult",
+    title: "I mail my own checks",
+    body: "Keep the check you trust. We add a secure code that shows it\u2019s real and leave your account number off.",
+    label: "For seniors",
+  },
+  {
+    id: "pro",
+    href: "/partners",
+    slot: "Portrait coming: advisor with a client",
+    title: "I advise clients",
+    body: "You\u2019re an elder law attorney, CPA, fiduciary, bank, or credit union. Refer clients and get a record you can review.",
+    label: "For partners",
+  },
+];
+
 export default function Home() {
   const hero = getHeroVariant();
   const heroEyebrow = resolveCopy(hero.eyebrow);
@@ -40,65 +67,36 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SEGMENT ROUTER */}
-        <section className="sec-sm bg-tint">
+        {/* PERSONAS (FE-136) */}
+        <section className="sec-sm bg-tint" id="s-persona">
           <div className="wrap">
             <div className="sec-head center" style={{ marginBottom: 44 }}>
               <h2>Which one sounds like you?</h2>
-              <p>Fidura works a little differently depending on why you&rsquo;re moving money. Start where you fit.</p>
+              <p>Start where you fit.</p>
             </div>
-            <div className="router router-2">
-              <Link className="router-card featured" href="/caregivers">
-                <span className="r-tag">Most common</span>
-                <span className="r-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M12 13a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h3>I&rsquo;m managing money for someone else</h3>
-                <p>
-                  You&rsquo;re a trustee, POA, or caregiver moving money for a parent or relative, and you need
-                  approvals, roles, and a clean record.
-                </p>
-                <span className="r-go">
-                  Caregivers &amp; Fiduciaries
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </Link>
-              <Link className="router-card" href="/seniors">
-                <span className="r-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M3 10h18" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M7 14h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h3>I mail my own checks</h3>
-                <p>
-                  You still send checks for bills and gifts. Keep the check you trust (printed, mailed, or handed
-                  over), now with verified identity behind it.
-                </p>
-                <span className="r-go">
-                  For Seniors
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </Link>
-            </div>
-            <div className="also-note" style={{ maxWidth: 760, marginLeft: "auto", marginRight: "auto" }}>
-              <span className="an-ic">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M4 12h5l2 5 3-10 2 5h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <p>
-                <b>Also works for everyday money.</b> Split rent with roommates or pay a bill without a bank
-                account. Collect or send with a real receipt every time, with the money set aside first.
-              </p>
+            <div className="hm-personas">
+              {PERSONAS.map((c) => (
+                <Link
+                  key={c.id}
+                  className="hm-pcard"
+                  href={c.href}
+                  aria-labelledby={`pc-${c.id}-h pc-${c.id}-go`}
+                >
+                  <span className="hm-pcard-ph" aria-hidden="true">
+                    {c.slot}
+                    <br />
+                    (WEB 11.1)
+                  </span>
+                  <h3 id={`pc-${c.id}-h`}>{c.title}</h3>
+                  <p>{c.body}</p>
+                  <span className="hm-pcard-go" id={`pc-${c.id}-go`}>
+                    {c.label}
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
