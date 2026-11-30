@@ -69,9 +69,12 @@ export interface AudienceFaqItem {
   answer: FaqPart[][];
 }
 
+// COUNSEL: shared record wording used in Q2-Q5 answers; WEB 04.3-4
 const RECORD_CONTENTS =
   "Each payment is saved with who sent it, who approved it, the payee, the amount, and when it was paid.";
+// TODO(product): confirm export format and contents
 const RECORD_EXPORT: FaqPart = { todo: "product", text: "export format and contents to confirm" };
+// COUNSEL: shared guarantee limits used in Q2-Q5 answers; WEB 04.3-4
 const RECORD_LIMITS =
   "Fidura keeps the record. It does not replace your attorney's or CPA's review, and it does not guarantee the record meets any court's or agency's requirements.";
 

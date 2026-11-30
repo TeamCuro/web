@@ -5,6 +5,13 @@ import FaqDisclosure from "@/components/home/FaqDisclosure";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import type { AudienceFaqItem, FaqPart } from "@/content/audience";
 
+/** True when part j follows a non-whitespace-ending part in the same paragraph. */
+function needsSpace(parts: FaqPart[], j: number): boolean {
+  if (j === 0) return false;
+  const prev = parts[j - 1];
+  return typeof prev !== "string" || !/\s$/.test(prev);
+}
+
 function Part({ part, spaceBefore }: { part: FaqPart; spaceBefore?: boolean }) {
   if (typeof part === "string") return <>{part}</>;
   if ("todo" in part)
@@ -32,7 +39,7 @@ function Answer({ paragraphs }: { paragraphs: FaqPart[][] }) {
       {paragraphs.map((parts, i) => (
         <p key={i}>
           {parts.map((part, j) => (
-            <Part key={j} part={part} spaceBefore={j > 0 && !/\s$/.test(typeof parts[j - 1] === "string" ? (parts[j - 1] as string) : "x")} />
+            <Part key={j} part={part} spaceBefore={needsSpace(parts, j)} />
           ))}
         </p>
       ))}
