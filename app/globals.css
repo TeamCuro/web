@@ -1343,3 +1343,19 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .au-checklist svg { flex: none; width: 22px; height: 22px; margin-top: 3px; color: var(--color-action); }
 .au-checklist a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; display: inline-block; min-height: 24px; }
 .au-faq .hm-faq-ans p + p { margin-top: 12px; }
+
+/* Task 4: roles, flow diagram, placeholder window */
+.au-role-head { font-weight: 700; color: var(--fg-2); margin: 0 0 4px; }
+.au-role-list { margin: 14px 0 0; padding-left: 20px; font-size: 18px; line-height: 1.55; color: var(--fg-3); display: grid; gap: 6px; }
+.au-flow-wrap { margin: 40px 0 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.au-flow { list-style: none; margin: 0; padding: 0; display: flex; gap: 36px; align-items: stretch; justify-content: center; width: 100%; }
+.au-flow li { position: relative; flex: 1 1 0; background: var(--color-white); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.au-flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -26px; width: 14px; height: 14px; border-top: 3px solid var(--color-action); border-right: 3px solid var(--color-action); transform: translateY(-50%) rotate(45deg); }
+.au-flow-t { font: 700 1.05rem/1.35 var(--font-heading); color: var(--color-primary); }
+.au-flow-s { font-size: 16px; line-height: 1.5; color: var(--fg-3); }
+.au-explain { max-width: 720px; margin: 28px auto 40px; text-align: center; color: var(--fg-2); }
+.au-ph-win { min-height: 240px; background: var(--bg-2); border: 2px dashed var(--border-ui); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--fg-3); font-size: 17px; }
+@media (max-width: 900px) {
+  .au-flow { flex-direction: column; gap: 32px; }
+  .au-flow li:not(:last-child)::after { top: auto; bottom: -24px; right: auto; left: 50%; transform: translateX(-50%) rotate(135deg); }
+}

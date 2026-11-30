@@ -73,60 +73,96 @@ export default function CaregiversPage() {
           </div>
         </section>
 
-        {/* LIMITS & APPROVALS (moved out of the hero; Task 4 relabels) */}
+        {/* WHO DOES WHAT */}
         <section className="sec-sm">
           <div className="wrap">
+            <div className="sec-head center" style={{ marginBottom: 40 }}>
+              <span className="eyebrow" style={{ justifyContent: "center" }}>
+                {CAREGIVERS.roles.eyebrow}
+              </span>
+              <h2>{CAREGIVERS.roles.h2}</h2>
+            </div>
+            <div className="proof-grid">
+              {CAREGIVERS.roles.cards.map((c) => (
+                <div className="proof" key={c.name}>
+                  <span className="p-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
+                      <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <h3>{c.name}</h3>
+                  <p className="au-role-head">{c.headline}</p>
+                  <p>{c.who}</p>
+                  <ul className="au-role-list">
+                    {c.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="au-flow-wrap">
+              <span className="au-pill">{CAREGIVERS.roles.flowSample}</span>
+              <ol className="au-flow" aria-label={CAREGIVERS.roles.flowLabel}>
+                {CAREGIVERS.roles.flow.map((f) => (
+                  <li key={f.title}>
+                    <span className="au-flow-t">{f.title}</span>
+                    <span className="au-flow-s">{f.sub}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="lede au-explain">{CAREGIVERS.roles.explain}</p>
+
             <div className="au-limits">
-<div className="appshot">
-                  <div
-                    className="appwin"
-                    role="img"
-                    aria-label="Sample data. Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
-                  >
-                    <div className="awtop" aria-hidden="true">
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                      <b>app.fidurapay.com / Limits &amp; Approvals</b>
-                      <span className="aw-sample">Sample data</span>
+              <div className="appshot">
+                <div className="appwin" role="img" aria-label={CAREGIVERS.roles.windowAria}>
+                  <div className="awtop" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <b>app.fidurapay.com / Limits &amp; Approvals</b>
+                    <span className="aw-sample">Sample data</span>
+                  </div>
+                  <div className="awbody" aria-hidden="true">
+                    <div className="aw-tabs">
+                      <span className="on">Limits</span>
+                      <span>Approvals</span>
                     </div>
-                    <div className="awbody" aria-hidden="true">
-                      <div className="aw-tabs">
-                        <span className="on">Limits</span>
-                        <span>Approvals</span>
+                    <div className="aw-eyebrow">Approval rules for everyone</div>
+                    <div className="aw-toggle">
+                      <span className="aw-sw on"></span>
+                      <div>
+                        <div className="tt">{CAREGIVERS.roles.toggle1Title}</div>
+                        <div className="td">{CAREGIVERS.roles.toggle1Sub}</div>
                       </div>
-                      <div className="aw-eyebrow">Approval rules for everyone</div>
-                      <div className="aw-toggle">
-                        <span className="aw-sw on"></span>
-                        <div>
-                          <div className="tt">Require my approval for any single payment over a set amount</div>
-                          <div className="td">Applies to every helper, even within their own limit.</div>
-                        </div>
-                        <span className="aw-over">$1,000</span>
+                      <span className="aw-over">{CAREGIVERS.roles.toggle1Amount}</span>
+                    </div>
+                    <div className="aw-toggle">
+                      <span className="aw-sw on"></span>
+                      <div>
+                        <div className="tt">{CAREGIVERS.roles.toggle2Title}</div>
+                        <div className="td">{CAREGIVERS.roles.toggle2Sub}</div>
                       </div>
-                      <div className="aw-toggle">
-                        <span className="aw-sw on"></span>
-                        <div>
-                          <div className="tt">Co-payer must co-sign changes to shared splits</div>
-                          <div className="td">Keeps household changes from happening one-sided.</div>
-                        </div>
+                    </div>
+                    <div className="aw-mem" style={{ borderTop: "1px solid var(--awbord)", paddingTop: 13 }}>
+                      <span className="aw-ava">J</span>
+                      <div>
+                        <div className="mn">{CAREGIVERS.roles.memberName}</div>
+                        <div className="mr">{CAREGIVERS.roles.memberText}</div>
                       </div>
-                      <div className="aw-mem" style={{ borderTop: "1px solid var(--awbord)", paddingTop: 13 }}>
-                        <span className="aw-ava">J</span>
-                        <div>
-                          <div className="mn">Jordan</div>
-                          <div className="mr">Can move up to $500 on their own</div>
-                        </div>
-                        <span className="aw-pill known">Delegate</span>
-                      </div>
+                      <span className="aw-pill known">{CAREGIVERS.roles.memberPill}</span>
                     </div>
                   </div>
-                  <p className="appshot-cap">
-                    <CheckSvg />
-                    Role-based approvals &amp; thresholds: funds don&rsquo;t move without the right sign-off.
-                  </p>
                 </div>
+                <p className="appshot-cap">
+                  <CheckSvg />
+                  {CAREGIVERS.roles.caption}
+                </p>
               </div>
+            </div>
           </div>
         </section>
 
@@ -237,58 +273,12 @@ export default function CaregiversPage() {
           <div className="wrap">
             <div className="hero-grid grid-rev">
               <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura Dashboard screen: 30-day totals for checks sent, received, pending, and unclaimed, each with an audit-ready record."
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Dashboard</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-head">
-                      <div>
-                        <div className="aw-eyebrow">Dashboard</div>
-                        <div className="aw-title">Welcome back, Morgan</div>
-                        <div className="aw-sub">Here&rsquo;s what&rsquo;s happening with your payments.</div>
-                      </div>
-                      <div className="aw-seg">
-                        <span>7d</span>
-                        <span className="on">30d</span>
-                        <span>90d</span>
-                      </div>
-                    </div>
-                    <div className="aw-cards">
-                      <div className="aw-card">
-                        <div className="k">Sent</div>
-                        <div className="v">$3,941.00</div>
-                        <div className="d">13 checks</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Received</div>
-                        <div className="v">$37.00</div>
-                        <div className="d">2 checks</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Pending</div>
-                        <div className="v">$3,795.00</div>
-                        <div className="d">7 pending</div>
-                      </div>
-                      <div className="aw-card">
-                        <div className="k">Unclaimed</div>
-                        <div className="v">0</div>
-                        <div className="d">All claimed</div>
-                      </div>
-                    </div>
-                  </div>
+                <div className="appwin au-ph-win" role="img" aria-label={CAREGIVERS.accountability.placeholderAria}>
+                  <span aria-hidden="true">{CAREGIVERS.accountability.placeholder}</span>
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Audit-ready receipts: every payment produces the record your attorney and CPA can act on.
+                  {CAREGIVERS.accountability.caption}
                 </p>
               </div>
               <div>
@@ -312,67 +302,55 @@ export default function CaregiversPage() {
           <div className="wrap">
             <div className="showcase">
               <div>
-                <span className="eyebrow">Everyone in the loop</span>
-                <h2 style={{ marginBottom: 18 }}>Keep siblings and co-trustees in the loop.</h2>
+                <span className="eyebrow">{CAREGIVERS.household.eyebrow}</span>
+                <h2 style={{ marginBottom: 18 }}>{CAREGIVERS.household.h2}</h2>
                 <p className="lede" style={{ color: "var(--fg-3)" }}>
-                  Add the people who share the responsibility as owners, co-payers, or view-only. Each one sees
-                  what&rsquo;s shared and what was paid, so nobody&rsquo;s left guessing, and no change happens
-                  one-sided.
+                  {CAREGIVERS.household.body}
                 </p>
               </div>
               <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura Household group 'Elm Street House' with an owner and two co-payers who can pay and approve shared payments."
-                >
+                <div className="appwin" role="img" aria-label={CAREGIVERS.household.aria}>
                   <div className="awtop" aria-hidden="true">
                     <i></i>
                     <i></i>
                     <i></i>
-                    <b>app.fidurapay.com / Household group</b>
+                    <b>{CAREGIVERS.household.windowPath}</b>
                     <span className="aw-sample">Sample data</span>
                   </div>
                   <div className="awbody" aria-hidden="true">
                     <div className="aw-head">
                       <div>
-                        <div className="aw-eyebrow">Household group</div>
-                        <div className="aw-title">Elm Street House</div>
-                        <div className="aw-sub">3 members · Owner: You</div>
+                        <div className="aw-eyebrow">{CAREGIVERS.household.windowEyebrow}</div>
+                        <div className="aw-title">{CAREGIVERS.household.title}</div>
+                        <div className="aw-sub">{CAREGIVERS.household.sub}</div>
                       </div>
-                      <span className="aw-btn blue">+ Add member</span>
+                      <span className="aw-btn blue">{CAREGIVERS.household.addMember}</span>
                     </div>
                     <div>
-                      <div className="aw-mem">
-                        <span className="aw-ava">J</span>
-                        <div>
-                          <div className="mn">Jordan</div>
-                          <div className="mr">Can pay and approve shared payments</div>
+                      {CAREGIVERS.household.members.map((m) => (
+                        <div className="aw-mem" key={m.name}>
+                          <span className="aw-ava">{m.initial}</span>
+                          <div>
+                            <div className="mn">{m.name}</div>
+                            <div className="mr">{m.text}</div>
+                          </div>
+                          <span className={`aw-pill ${m.tone}`}>{m.pill}</span>
                         </div>
-                        <span className="aw-pill known">Co-payer</span>
+                      ))}
+                    </div>
+                    <div className="aw-toggle">
+                      <span className="aw-sw on"></span>
+                      <div>
+                        <div className="tt">{CAREGIVERS.household.ruleTitle}</div>
+                        <div className="td">{CAREGIVERS.household.ruleSub}</div>
                       </div>
-                      <div className="aw-mem">
-                        <span className="aw-ava">A</span>
-                        <div>
-                          <div className="mn">Alex</div>
-                          <div className="mr">Can pay and approve shared payments</div>
-                        </div>
-                        <span className="aw-pill known">Co-payer</span>
-                      </div>
-                      <div className="aw-mem">
-                        <span className="aw-ava">Y</span>
-                        <div>
-                          <div className="mn">You</div>
-                          <div className="mr">Full control. Manages members &amp; roles.</div>
-                        </div>
-                        <span className="aw-pill ok">Owner</span>
-                      </div>
+                      <span className="aw-over">On</span>
                     </div>
                   </div>
                 </div>
                 <p className="appshot-cap">
                   <CheckSvg />
-                  Owners, co-payers, and view-only roles: everyone sees what&rsquo;s shared.
+                  {CAREGIVERS.household.caption}
                 </p>
               </div>
             </div>

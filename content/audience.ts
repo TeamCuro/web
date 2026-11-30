@@ -47,6 +47,78 @@ export const CAREGIVERS = {
     phoneAfter: ", ",
     phoneEnd: ".",
   },
+  roles: {
+    eyebrow: "Who does what",
+    h2: "Everyone who shares the job gets the right amount of control.",
+    cards: [
+      {
+        name: "Sender",
+        // COUNSEL: "Sees every payment and record" is design copy; confirm Sender visibility
+        headline: "Writes and sends payments",
+        who: "Usually the trustee or POA.",
+        bullets: ["Pays bills up to their own limit", "Sees every payment and record"],
+      },
+      {
+        name: "Approver",
+        headline: "Signs off on big payments",
+        who: "Often a co trustee or sibling.",
+        bullets: ["Approves or declines payments over the limit", "Approves changes to the rules"],
+      },
+      {
+        name: "View only",
+        headline: "Sees, but can't send",
+        who: "Siblings, the attorney, or the CPA.",
+        bullets: ["Sees what was paid and when", "Can't send or change anything"],
+      },
+    ],
+    flowLabel: "How an approval works",
+    flowSample: "Sample data",
+    flow: [
+      { title: "Maria writes a payment", sub: "$1,250 to Sunrise Home Care" },
+      { title: "Is it over $1,000?", sub: "Your approval rule" },
+      { title: "Jordan approves", sub: "Gets a notice to approve or decline" },
+      { title: "Payment is sent", sub: "Under $1,000? It's sent right away." },
+    ],
+    // COUNSEL: approval described as automatic only "when you set an approval rule" (WEB 06.5)
+    explain:
+      "Set a limit for the whole household (here, $1,000) and a personal limit for each helper (Jordan can send up to $500 on their own). When you set an approval rule, payments over a limit wait until the right person signs off.",
+    windowAria:
+      "Sample data. Fidura Limits & Approvals screen: a rule requiring approval for any single payment over $1,000, a rule that a co trustee must approve changes, and a helper, Jordan, who can send up to $500 on their own.",
+    toggle1Title: "Require my approval for any single payment over a set amount",
+    toggle1Sub: "Applies to every helper, even within their own limit.",
+    toggle1Amount: "$1,000",
+    toggle2Title: "Co trustee must approve changes",
+    toggle2Sub: "Keeps rule changes from happening one-sided.",
+    memberName: "Jordan",
+    memberText: "Can send up to $500 on their own",
+    memberPill: "Co trustee",
+    caption: "Role-based approvals & thresholds: funds don't move without the right sign-off.",
+  },
+  household: {
+    eyebrow: "Everyone in the loop",
+    h2: "Keep siblings and co-trustees in the loop.",
+    body: "Add the people who share the responsibility as a co trustee or view only. Each one sees what was paid and what's waiting, so nobody is left guessing and no rule changes one-sided.",
+    windowPath: "app.fidurapay.com / Mom's household",
+    windowEyebrow: "Mom's household",
+    title: "Mom's household",
+    sub: "3 members \u00b7 You're the trustee",
+    addMember: "+ Add member",
+    members: [
+      { initial: "M", name: "Maria (you)", text: "Sends payments, manages members", pill: "Trustee", tone: "ok" },
+      { initial: "J", name: "Jordan", text: "Approves payments over $1,000 \u00b7 can send up to $500", pill: "Co trustee", tone: "known" },
+      { initial: "A", name: "Alex", text: "Sees payments and records", pill: "View only", tone: "known" },
+    ],
+    ruleTitle: "Co trustee must approve changes",
+    ruleSub: "Rule changes need a second sign-off.",
+    aria:
+      "Sample data. Fidura Mom's household screen with three roles: Maria as trustee, Jordan as co trustee, and Alex with view only access.",
+    caption: "Trustee, co trustee, and view only roles: everyone sees what's shared.",
+  },
+  accountability: {
+    placeholder: "Caregiver app screens coming (FE-180)",
+    placeholderAria: "Placeholder for Fidura caregiver app screens (FE-180). Sample data will be labeled.",
+    caption: "Every payment is saved with who sent it, who approved it, and when it was paid.",
+  },
   closing: {
     // TODO(product): confirm mailed-check fee (Epic 05) before keeping "$0"
     price: "$0 to send from your bank. No monthly fees.",
