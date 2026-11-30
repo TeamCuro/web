@@ -1,18 +1,42 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import TrustRow from "@/components/TrustRow";
+import LiveLink from "@/components/LiveLink";
+import QrPicture from "@/components/QrPicture";
+import { findApprovedStat, formatSourceDate } from "@/lib/claimsLibrary";
 import { FiduraCheck } from "@/components/home/HeroCheck";
 import { SENIORS } from "@/content/audience";
 import { SUPPORT_PHONE } from "@/lib/contact";
-import { PRIVACY_LINE } from "@/lib/messaging";
 
 export const metadata: Metadata = {
   title: "A Safer Way to Mail a Check | Fidura",
   description:
     "Keep mailing checks the way you always have, now much harder to cash if stolen, with verified identity and a real person to call.",
 };
+
+// Statistics render only when Approved in compliance/claims-library.md (both are Pending counsel today).
+const fincen = findApprovedStat("S03");
+// The large numeral is the part of the SSA wording matched here, so it cannot drift from the approved text.
+const SSA_FIGURE = /\d+ times\b/;
+const ssa = (() => {
+  const stat = findApprovedStat("S01");
+  if (!stat) return null;
+  const m = SSA_FIGURE.exec(stat.wording);
+  if (!m) throw new Error(`Statistic S01 wording no longer matches ${SSA_FIGURE} in app/seniors/page.tsx. Update the pattern to the new wording.`);
+  return { stat, numeral: m[0].replace(/\s*times$/, "\u00d7"), before: stat.wording.slice(0, m.index), figure: m[0], after: stat.wording.slice(m.index + m[0].length) };
+})();
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 12.3l2.8 2.8L16.2 9.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function SeniorsPage() {
   return (
@@ -57,76 +81,132 @@ export default function SeniorsPage() {
           </div>
         </section>
 
-        {/* HOW IT WORKS (simplified, larger) */}
-        <section className="sec">
+        {/* MAIL THEFT AND CHECK WASHING */}
+        <section className="sec bg-tint" aria-labelledby="mail-theft-h">
           <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 56 }}>
-              <h2>Three simple steps.</h2>
+            <div className="sec-head center" style={{ marginBottom: 48 }}>
+              <span className="eyebrow" style={{ justifyContent: "center" }}>
+                {SENIORS.mailTheft.eyebrow}
+              </span>
+              <h2 id="mail-theft-h">{SENIORS.mailTheft.h2}</h2>
             </div>
-            <div className="steps">
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Write your check</h3>
-                <p>Enter who it&rsquo;s for and the amount. {PRIVACY_LINE}</p>
+            <div className="au-two">
+              <div className="au-card au-card-gray">
+                <h3>{SENIORS.mailTheft.usedTitle}</h3>
+                <ol className="au-used">
+                  {SENIORS.mailTheft.usedSteps.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ol>
+                <p className="au-src">
+                  <a href={SENIORS.mailTheft.sourceHref} target="_blank" rel="noopener noreferrer">
+                    {SENIORS.mailTheft.sourceLabel}
+                  </a>
+                </p>
+                {/* COUNSEL: C15-adjacent placement; FinCEN statistic S03 renders only once Approved in the claims library */}
+                {fincen && (
+                  <p className="au-fact" data-stat-id="S03">
+                    {fincen.wording}{" "}
+                    <a href={fincen.url} target="_blank" rel="noopener noreferrer">
+                      {fincen.publisher}, {formatSourceDate(fincen.sourceDate)}
+                    </a>
+                  </p>
+                )}
               </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Print or mail it</h3>
-                <p>Print it at home and mail it, or hand it over in person. Each check has a QR mark that proves it&rsquo;s real.</p>
+              <div className="au-card au-card-green">
+                <h3>{SENIORS.mailTheft.changesTitle}</h3>
+                <ul className="au-checklist" role="list">
+                  <li>
+                    <CheckIcon />
+                    <span>{SENIORS.mailTheft.changesPrivacy}</span>
+                  </li>
+                  <li>
+                    <CheckIcon />
+                    <span>
+                      {SENIORS.mailTheft.changesCodeBefore} <QrPicture size={40} className="au-qr-inline" />
+                    </span>
+                  </li>
+                  <li>
+                    <CheckIcon />
+                    <span>{SENIORS.mailTheft.changesVerified}</span>
+                  </li>
+                </ul>
               </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>Know it arrived</h3>
-                <p>You&rsquo;ll get a confirmation when it&rsquo;s claimed. No more wondering whether it was paid.</p>
+            </div>
+            <p className="au-links">
+              <Link href="/pricing">{SENIORS.mailTheft.costLink}</Link>
+              <span aria-hidden="true"> &middot; </span>
+              <Link href="/compare">{SENIORS.mailTheft.compareLink}</Link>
+            </p>
+            {/* COUNSEL: C15. SSA statistic S01 renders only once Approved in the claims library. */}
+            {ssa && (
+              <div className="au-ssa" data-stat-id="S01">
+                <span className="au-ssa-fig" aria-hidden="true">
+                  {ssa.numeral}
+                </span>
+                <div>
+                  <p className="au-ssa-lead">{SENIORS.mailTheft.ssaLead}</p>
+                  <p>
+                    {ssa.before}
+                    {ssa.figure}
+                    {ssa.after}
+                  </p>
+                  <a href={ssa.stat.url} target="_blank" rel="noopener noreferrer">
+                    {ssa.stat.publisher}, {formatSourceDate(ssa.stat.sourceDate)}
+                  </a>
+                </div>
               </div>
+            )}
+          </div>
+        </section>
+
+        {/* WHAT TO SCAN */}
+        <section className="sec" aria-labelledby="scan-h">
+          <div className="wrap">
+            <div className="sec-head center" style={{ marginBottom: 48 }}>
+              <h2 id="scan-h">{SENIORS.scan.h2}</h2>
+            </div>
+            <div className="au-scan">
+              <figure className="au-scan-fig">
+                <QrPicture size={200} label={SENIORS.scan.aria} className="au-qr-big" />
+                <figcaption>
+                  <strong>{SENIORS.scan.label}</strong>
+                  <span>{SENIORS.scan.sub}</span>
+                </figcaption>
+              </figure>
+              <blockquote className="au-quote">
+                <p className="au-quote-q">&ldquo;{SENIORS.scan.question}&rdquo;</p>
+                <p>{SENIORS.scan.answer}</p>
+                <p className="au-quote-link">
+                  <LiveLink href="/receive">{SENIORS.scan.receiveLink}</LiveLink>
+                </p>
+              </blockquote>
             </div>
           </div>
         </section>
 
-        {/* PROOF POINTS */}
+        {/* HOW IT WORKS (simplified, larger) */}
         <section className="sec bg-tint">
           <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 48 }}>
-              <span className="eyebrow" style={{ justifyContent: "center" }}>
-                Why it&rsquo;s safer
-              </span>
-              <h2>What every Fidura check gives you.</h2>
+            <div className="sec-head center" style={{ marginBottom: 56 }}>
+              <h2>{SENIORS.steps.h2}</h2>
             </div>
-            <div className="proof-grid">
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h3>A printable, QR-backed check</h3>
-                <p>The familiar paper check you already trust, now with a secure code that proves it&rsquo;s genuine.</p>
+            <div className="steps">
+              <div className="step">
+                <span className="step-n"></span>
+                <h3>{SENIORS.steps.one.title}</h3>
+                <p>{SENIORS.steps.one.body}</p>
               </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M4 20c0-3.3 3.6-5 8-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    <path d="M16.5 18.5l1.8 1.8 3.2-3.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <h3>Verified identity</h3>
-                <p>Every check is tied to a verified identity, so a stolen check can&rsquo;t simply be cashed by someone else.</p>
+              <div className="step">
+                <span className="step-n"></span>
+                <h3>{SENIORS.steps.two.title}</h3>
+                <p>{SENIORS.steps.two.body}</p>
+                <QrPicture size={64} className="au-qr-step" />
               </div>
-              <div className="proof">
-                <span className="p-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M4 6.5A2.5 2.5 0 016.5 4h1.7c.5 0 .9.3 1 .8l.7 2.4c.1.5-.1 1-.5 1.2l-1.2.8a11 11 0 004.6 4.6l.8-1.2c.3-.4.8-.6 1.2-.5l2.4.7c.5.1.8.5.8 1v1.7a2.5 2.5 0 01-2.5 2.5A13.5 13.5 0 014 6.5z"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <h3>A real person to call</h3>
-                <p>Not sure about something? Call and talk to a person. We&rsquo;ll walk you through it, step by step.</p>
+              <div className="step">
+                <span className="step-n"></span>
+                <h3>{SENIORS.steps.three.title}</h3>
+                <p>{SENIORS.steps.three.body}</p>
               </div>
             </div>
           </div>

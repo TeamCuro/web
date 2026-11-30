@@ -29,7 +29,7 @@ function qrPath(): string {
   }
   return d;
 }
-const QR_D = qrPath();
+export const QR_D = qrPath();
 
 export function FiduraCheck({ className }: { className?: string }) {
   return (

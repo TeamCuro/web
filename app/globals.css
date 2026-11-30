@@ -1380,3 +1380,48 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .senior .hero .call-line a { display: inline; min-height: 0; padding: 12px 0; }
   .senior .hero .hero-trust { margin-top: 8px; gap: 8px; }
 }
+
+/* Seniors: mail theft, what to scan (FE-152) */
+.au-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+.au-card { border-radius: var(--radius-xl); padding: 36px; border: 1px solid var(--border-default); }
+.au-card h3 { font-size: 1.4rem; color: var(--color-primary); margin: 0 0 20px; }
+.au-card-gray { background: var(--color-white); }
+.au-card-green { background: var(--color-action-50); border-color: var(--color-accent-200); }
+.au-used { list-style: none; margin: 0; padding: 0; counter-reset: used; display: grid; gap: 18px; }
+.au-used li { counter-increment: used; display: flex; gap: 14px; align-items: flex-start; font-size: 1.125rem; line-height: 1.6; color: var(--fg-2); }
+.au-used li::before { content: counter(used); flex: none; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--color-primary-50); color: var(--color-primary); font: 800 16px/32px var(--font-heading); text-align: center; }
+.au-src { margin: 22px 0 0; font-size: 1rem; }
+.au-src a, .au-fact a, .au-ssa a, .au-links a, .au-quote-link a { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.au-fact { margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--fg-2); }
+.au-qr { display: inline-block; vertical-align: middle; border: 1px solid var(--border-default); border-radius: 6px; background: var(--color-white); }
+.au-qr-inline { margin-left: 8px; }
+.au-qr-step { margin-top: 18px; display: block; }
+.au-links { margin: 28px 0 0; text-align: center; font-size: 1.125rem; }
+.au-ssa { margin: 48px auto 0; max-width: 820px; border-top: 4px solid var(--color-primary); padding-top: 24px; display: flex; gap: 28px; align-items: flex-start; }
+.au-ssa-fig { font: 800 64px/1 var(--font-heading); color: var(--color-primary); flex: none; }
+.au-ssa p { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.6; color: var(--fg-2); }
+.au-ssa .au-ssa-lead { font: 700 1.25rem/1.4 var(--font-heading); color: var(--color-primary); }
+.au-scan { display: flex; gap: 56px; align-items: center; justify-content: center; max-width: 920px; margin: 0 auto; }
+.au-scan-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; flex: none; }
+.au-scan-fig figcaption { display: grid; gap: 4px; font-size: 1.125rem; color: var(--fg-3); }
+.au-scan-fig strong { font: 700 1.5rem/1.3 var(--font-heading); color: var(--color-primary); }
+.au-qr-big { width: 200px; height: 200px; padding: 8px; border-width: 2px; border-radius: var(--radius-lg); }
+.au-quote { margin: 0; flex: 1 1 0; min-width: 0; border-left: 4px solid var(--color-action); padding: 8px 0 8px 28px; }
+.au-quote p { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.6; color: var(--fg-2); }
+.au-quote .au-quote-q { font: 700 1.6rem/1.35 var(--font-heading); color: var(--color-primary); }
+.senior .au-card { padding: 44px 40px; }
+.senior .au-used li, .senior .au-checklist li, .senior .au-quote p { font-size: 1.2rem; }
+.senior .au-ssa-fig { font-size: 64px; }
+@media (max-width: 900px) {
+  .au-two { grid-template-columns: 1fr; }
+  .au-scan { flex-direction: column; gap: 32px; align-items: stretch; }
+  .au-scan-fig { align-self: center; }
+}
+@media (max-width: 600px) {
+  .au-card, .senior .au-card { padding: 28px 22px; }
+  .au-qr-big { width: 160px; height: 160px; }
+  .au-ssa { flex-direction: column; gap: 12px; }
+  .au-ssa-fig, .senior .au-ssa-fig { font-size: 48px; }
+  .au-quote { padding-left: 20px; }
+  .au-quote .au-quote-q { font-size: 1.35rem; }
+}

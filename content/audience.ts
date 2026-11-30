@@ -174,6 +174,45 @@ export const SENIORS = {
     checkAria:
       "Sample data. A Fidura check with a square code the person you pay scans to deposit it, and no account or routing numbers printed on it.",
   },
+  mailTheft: {
+    eyebrow: "Why it matters",
+    h2: "Mail theft and check washing, in plain words",
+    usedTitle: "How a stolen check is used",
+    usedSteps: [
+      "Someone takes a check from a mailbox.",
+      "They wash the ink off and write in a new name and amount, or copy your account number.",
+      "They cash it, or print fake checks with your account number.",
+    ],
+    sourceLabel: "Source: FinCEN, September 2024",
+    // Ruling 12: FinCEN's release on check fraud related to mail theft
+    sourceHref: "https://www.fincen.gov/news/news-releases/fincen-issues-depth-analysis-check-fraud-related-mail-theft",
+    changesTitle: "What Fidura changes",
+    // COUNSEL: C02 (account number never appears on the check)
+    changesPrivacy: "Your account number never appears on the check, so it can't be copied.",
+    changesCodeBefore: "A secure code on every check shows it's real.",
+    // COUNSEL: C04 (sender confirmed; "much harder to cash", never "can't be cashed")
+    changesVerified: "We confirm who sent it, and a stolen check is much harder to cash.",
+    costLink: "See what it costs",
+    compareLink: "Compare it with money orders and payment apps",
+    // COUNSEL: C15 (SSA fact lead-in; the figure and wording come from the claims library, S01)
+    ssaLead: "Social Security stopped mailing paper checks.",
+  },
+  scan: {
+    h2: "What to scan",
+    label: "This is the code",
+    sub: "It's printed on every Fidura check.",
+    aria: "The square code printed on every Fidura check.",
+    question: "What does my grandson do with it?",
+    // COUNSEL: matches the recipient FAQ answer (faqRecipient)
+    answer: "He scans the code with his phone and picks how to get paid. He doesn't need a Fidura account.",
+    receiveLink: "See what the person you pay sees",
+  },
+  steps: {
+    h2: "Three simple steps",
+    one: { title: "Write your check", body: `Enter who it's for and the amount. ${PRIVACY_LINE}` },
+    two: { title: "Print or mail it", body: "Print it at home and mail it, or hand it over. The code on it shows it's real." },
+    three: { title: "Know it arrived", body: "You'll get a confirmation when it's claimed. No more wondering whether it was paid." },
+  },
   band: {
     // TODO(product): confirm $0 for mailed checks paid from a bank (Epic 05 fee dependency)
     price: "$0 when you pay from your bank.",
