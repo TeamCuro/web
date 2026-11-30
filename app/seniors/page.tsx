@@ -91,9 +91,9 @@ export default function SeniorsPage() {
               <h2 id="mail-theft-h">{SENIORS.mailTheft.h2}</h2>
             </div>
             <div className="au-two">
-              <div className="au-card au-card-gray">
+              <div className="au-card au-card-white">
                 <h3>{SENIORS.mailTheft.usedTitle}</h3>
-                <ol className="au-used">
+                <ol className="au-used" role="list">
                   {SENIORS.mailTheft.usedSteps.map((t) => (
                     <li key={t}>{t}</li>
                   ))}

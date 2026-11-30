@@ -1340,7 +1340,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .cta-band .au-price { color: var(--color-white); font-weight: 700; margin-bottom: 12px; }
 .au-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .au-checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.125rem; line-height: 1.6; color: var(--fg-2); }
-.au-checklist svg { flex: none; width: 22px; height: 22px; margin-top: 3px; color: var(--color-action); }
+.au-checklist li > svg { flex: none; width: 22px; height: 22px; margin-top: 3px; color: var(--color-action); }
 .au-checklist a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; display: inline-block; min-height: 24px; }
 .au-faq .hm-faq-ans p + p { margin-top: 12px; }
 
@@ -1385,7 +1385,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .au-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
 .au-card { border-radius: var(--radius-xl); padding: 36px; border: 1px solid var(--border-default); }
 .au-card h3 { font-size: 1.4rem; color: var(--color-primary); margin: 0 0 20px; }
-.au-card-gray { background: var(--color-white); }
+.au-card-white { background: var(--color-white); }
 .au-card-green { background: var(--color-action-50); border-color: var(--color-accent-200); }
 .au-used { list-style: none; margin: 0; padding: 0; counter-reset: used; display: grid; gap: 18px; }
 .au-used li { counter-increment: used; display: flex; gap: 14px; align-items: flex-start; font-size: 1.125rem; line-height: 1.6; color: var(--fg-2); }
@@ -1411,7 +1411,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .au-quote .au-quote-q { font: 700 1.6rem/1.35 var(--font-heading); color: var(--color-primary); }
 .senior .au-card { padding: 44px 40px; }
 .senior .au-used li, .senior .au-checklist li, .senior .au-quote p { font-size: 1.2rem; }
-.senior .au-ssa-fig { font-size: 64px; }
 @media (max-width: 900px) {
   .au-two { grid-template-columns: 1fr; }
   .au-scan { flex-direction: column; gap: 32px; align-items: stretch; }
