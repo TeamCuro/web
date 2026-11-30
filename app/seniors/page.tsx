@@ -168,7 +168,7 @@ export default function SeniorsPage() {
               <div className="cta-row">
                 <RegisterLink className="btn btn-white btn-lg" persona="senior" />
               </div>
-              <p className="call-line au-call-navy">
+              <p className="call-line">
                 {SENIORS.hero.callBefore}
                 <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
                 {SENIORS.hero.callAfter}

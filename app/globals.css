@@ -1366,7 +1366,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .senior .hero .eyebrow { font-size: 20px; }
 .senior .call-line { display: block; margin: 16px 0 0; font-size: 22px; line-height: 1.4; }
 .senior .call-line a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
-.senior .cta-band .call-line { color: var(--color-white); margin-top: 20px; }
+.senior .cta-band .call-line { color: var(--color-white); margin: 20px auto 0; text-align: center; }
 .senior .cta-band .call-line a { color: var(--color-white); }
 .senior .au-check-fig { padding-bottom: 24px; }
 @media (max-width: 600px) {
