@@ -119,15 +119,16 @@ export const CAREGIVERS = {
       "Set a limit for the whole household (here, $1,000) and a personal limit for each helper (Jordan can send up to $500 on their own). When you set an approval rule, payments over a limit wait until the right person signs off.",
     windowAria:
       "Sample data. Fidura Limits & Approvals screen: a rule requiring approval for any single payment over $1,000, a rule that a co trustee must approve changes, and a helper, Jordan, who can send up to $500 on their own.",
-    toggle1Title: "Require my approval for any single payment over a set amount",
-    toggle1Sub: "Applies to every helper, even within their own limit.",
+    toggle1Title: "Payments over this amount need approval",
+    toggle1Sub: "Applies to every helper.",
     toggle1Amount: "$1,000",
     toggle2Title: "Co trustee must approve changes",
     toggle2Sub: "Keeps rule changes from happening one-sided.",
     memberName: "Jordan",
     memberText: "Can send up to $500 on their own",
     memberPill: "Co trustee",
-    caption: "Role-based approvals & thresholds: funds don't move without the right sign-off.",
+    // COUNSEL: approval described only as an approval rule (WEB 06.5)
+    caption: "Approvals and limits: when you set a rule, payments over it wait for the right sign-off.",
   },
   household: {
     eyebrow: "Everyone in the loop",
