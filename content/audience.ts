@@ -10,6 +10,7 @@ export const WALKTHROUGH_HREF = "/contact";
 export const ASSISTED_SETUP_STAFFED = false;
 
 export const CAREGIVERS = {
+  faq: { eyebrow: "Questions caregivers ask", h2: "Before you set it up" },
   hero: {
     eyebrow: "For caregivers and fiduciaries",
     h1: "Pay bills and move money for someone else, with proof and control.",
@@ -256,6 +257,7 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
       [
         // COUNSEL: Terms 6 (no independent verification of POA validity)
         "Fidura does not independently verify that a power of attorney is still valid. Every action you take is logged and visible to the account owner.",
+        // TODO(counsel): confirm POA answer
         { todo: "counsel", text: "counsel to confirm the POA answer" },
       ],
     ],
@@ -268,7 +270,7 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
       [
         "Yes, if you add them. Give a sibling the View only role and they see what was paid and when, but they can't send payments or change anything.",
       ],
-      [RECORD_CONTENTS, " Export format: ", RECORD_EXPORT, " ", RECORD_LIMITS],
+      [RECORD_CONTENTS, " Export format: ", RECORD_EXPORT, ". ", RECORD_LIMITS],
     ],
   },
   {
@@ -329,6 +331,7 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
       [
         // COUNSEL: Terms 3.2 (identity verification wording)
         "Before anyone can send or receive payments, Fidura verifies identity with a government-issued photo ID and a Social Security number or TIN, plus more documents if needed. What the person you manage for needs to provide, if anything, when you act for them is not settled yet.",
+        // TODO(product): confirm ID needed from the managed person
         { todo: "product", text: "ID needed from the managed person to confirm" },
       ],
       [
@@ -345,6 +348,7 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
     answer: [
       [
         "Whether you need a parent's bank login, and how funding works when the money is in someone else's account, is not settled yet.",
+        // TODO(product): confirm funding source and bank login
         { todo: "product", text: "funding source and bank login needs to confirm" },
       ],
       ["Questions before you start? Call ", { tel: true }, "."],

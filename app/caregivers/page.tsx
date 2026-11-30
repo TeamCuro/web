@@ -344,7 +344,7 @@ export default function CaregiversPage() {
         </section>
 
         {/* FAQ */}
-        <AudienceFaq items={CAREGIVER_FAQ} eyebrow="Questions caregivers ask" heading="Before you set it up" idPrefix="cg" />
+        <AudienceFaq items={CAREGIVER_FAQ} eyebrow={CAREGIVERS.faq.eyebrow} heading={CAREGIVERS.faq.h2} idPrefix="cg" />
 
         {/* FIDUCIARY QUOTE SLOT */}
         <section className="sec-sm bg-tint">
