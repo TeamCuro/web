@@ -5,7 +5,9 @@ import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
-import { CAREGIVERS } from "@/content/audience";
+import TodoMark from "@/components/TodoMark";
+import { CAREGIVERS, WALKTHROUGH_HREF } from "@/content/audience";
+import { SUPPORT_PHONE } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Pay a Parent's Bills as POA or Trustee | Fidura",
@@ -44,7 +46,11 @@ export default function CaregiversPage() {
                 </p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" persona="caregiver" />
+                  <Link className="btn btn-outline btn-lg" href={WALKTHROUGH_HREF}>
+                    {CAREGIVERS.hero.walkthroughLabel}
+                  </Link>
                 </div>
+                <TrustRow placement="caregivers_hero" />
               </div>
               <div className="au-hero-visual">
                 <div className="au-photo-ph" role="img" aria-label={CAREGIVERS.hero.photoAria}>
@@ -193,12 +199,33 @@ export default function CaregiversPage() {
                 </p>
               </div>
               <div className="a">
-                <p className="a-label">The answer</p>
-                <p>
-                  Money set aside first, verified identity, and an audit trail are built into <em>every</em> payment, not
-                  bolted on afterward. That means the money is accounted for before anyone has to ask, and
-                  there&rsquo;s a clean, exportable record whenever someone does.
-                </p>
+                <p className="a-label">{CAREGIVERS.safety.label}</p>
+                <ul className="au-checklist">
+                  <li>
+                    <CheckSvg />
+                    <span>{CAREGIVERS.safety.idItem}</span>
+                  </li>
+                  <li>
+                    <CheckSvg />
+                    <span>{CAREGIVERS.safety.stripeItem}</span>
+                  </li>
+                  <li>
+                    <CheckSvg />
+                    <span>
+                      {CAREGIVERS.safety.recordItem} <TodoMark owner="product">{CAREGIVERS.safety.recordTodo}</TodoMark>
+                    </span>
+                  </li>
+                  <li>
+                    <CheckSvg />
+                    <span>
+                      {CAREGIVERS.safety.phoneBefore}
+                      <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
+                      {CAREGIVERS.safety.phoneAfter}
+                      {SUPPORT_PHONE.hours}
+                      {CAREGIVERS.safety.phoneEnd}
+                    </span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -413,9 +440,13 @@ export default function CaregiversPage() {
           <div className="wrap">
             <div className="cta-band">
               <h2>Set up approvals for your family&rsquo;s money.</h2>
-              <p>Get the controls, the verification, and the record in one account you can share with the people who need to see it.</p>
+              <p className="au-price">{CAREGIVERS.closing.price}</p>
+              <p>{CAREGIVERS.closing.body}</p>
               <div className="cta-row">
                 <RegisterLink className="btn btn-white btn-lg" persona="caregiver" />
+                <Link className="btn btn-outline-light btn-lg" href={WALKTHROUGH_HREF}>
+                  {CAREGIVERS.hero.walkthroughLabel}
+                </Link>
               </div>
               <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
               <TrustRow tone="navy" placement="cta_band" />

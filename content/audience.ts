@@ -28,6 +28,27 @@ export const CAREGIVERS = {
     cardDecline: "Decline",
     cardAria:
       "Sample data. Approval needed for Mom's household: Maria wants to send $1,250 to Sunrise Home Care. Approve or decline?",
+    walkthroughLabel: "Book a 15 minute walkthrough",
+  },
+  safety: {
+    label: "What we do",
+    // COUNSEL: Terms 3.2 (sender identity verification wording)
+    idItem: "Every sender shows a photo ID and Social Security number before sending.",
+    // COUNSEL: C03 (Stripe processing wording)
+    stripeItem: "Payments are processed by Stripe.",
+    // COUNSEL: export record claim
+    // TODO(product): confirm export format and contents
+    recordItem: "Every payment has a record you can export for your attorney and CPA.",
+    recordTodo: "export format and contents to confirm",
+    // TODO(ops): staffed phone hours confirmation
+    phoneBefore: "A real person answers at ",
+    phoneAfter: ", ",
+    phoneEnd: ".",
+  },
+  closing: {
+    // TODO(product): confirm mailed-check fee (Epic 05) before keeping "$0"
+    price: "$0 to send from your bank. No monthly fees.",
+    body: "Get the controls and the record in one account you can share with the people who need to see it.",
   },
 } as const;
 
