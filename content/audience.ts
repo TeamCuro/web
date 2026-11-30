@@ -1,3 +1,5 @@
+import type { TodoOwner } from "@/components/TodoMark";
+
 // Copy for the /caregivers and /seniors pages. Edit strings here, not in page code.
 
 // TODO(scheduler): WEB 07.7-07.9, replace with the scheduler URL; staffing open (Billy)
@@ -55,10 +57,9 @@ export const CAREGIVERS = {
 export const SENIORS = {} as const;
 
 // FAQ shared types. An answer is a list of paragraphs; each paragraph is a list of parts.
-export type FaqOwner = "product" | "partner" | "ops" | "scheduler" | "counsel";
 export type FaqPart =
   | string
-  | { todo: FaqOwner; text: string }
+  | { todo: TodoOwner; text: string }
   | { tel: true }
   | { href: string; label: string; live: boolean };
 export interface AudienceFaqItem {
@@ -81,11 +82,14 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
     open: true,
     answer: [
       [
-        // COUNSEL: POA acceptance wording; no legal sufficiency claim
-        "Many people who pay bills for a parent hold a power of attorney, and Fidura is built for that kind of work: approval limits, shared visibility, and a record of every payment. Whether Fidura can accept your power of attorney, and what documents it would need, is not settled yet.",
-        { todo: "counsel", text: "POA acceptance and required documents to confirm" },
+        // COUNSEL: Terms 6 (delegated access); no legal sufficiency claim
+        "Your parent, as the account owner, can give you delegated access to send payments on their behalf. They can set your permissions, spending limits, and approval requirements. If you act under a power of attorney, Fidura does not currently require documents up front, but it may ask for a power of attorney or similar proof of authority at any time.",
       ],
-      ["Fidura does not give legal advice. Ask your attorney how your document applies to paying someone else's bills."],
+      [
+        // COUNSEL: Terms 6 (no independent verification of POA validity)
+        "Fidura does not independently verify that a power of attorney is still valid. Every action you take is logged and visible to the account owner.",
+        { todo: "counsel", text: "counsel to confirm the POA answer" },
+      ],
     ],
   },
   {
@@ -137,7 +141,7 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
     open: false,
     answer: [
       [
-        "A Sender writes and sends payments up to their own limit, and sees every payment and record. An Approver signs off on payments over the limit and on rule changes. View only sees what was paid and when, and can't send or change anything.",
+        "Senders and approvers see the payments they're part of. View-only members see payments and records but can't send or change anything.",
       ],
       [
         "For example, a helper might have a $500 personal limit, with anything over $1,000 needing approval. ",
