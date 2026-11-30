@@ -343,6 +343,9 @@ export default function CaregiversPage() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <AudienceFaq items={CAREGIVER_FAQ} eyebrow="Questions caregivers ask" heading="Before you set it up" idPrefix="cg" />
+
         {/* FIDUCIARY QUOTE SLOT */}
         <section className="sec-sm bg-tint">
           <div className="wrap wrap-narrow">
@@ -352,9 +355,6 @@ export default function CaregiversPage() {
             </div>
           </div>
         </section>
-
-        {/* FAQ */}
-        <AudienceFaq items={CAREGIVER_FAQ} eyebrow="Questions caregivers ask" heading="Before you set it up" idPrefix="cg" />
 
         {/* REFERRAL / PARTNER CROSSLINK */}
         <section className="sec-sm">
