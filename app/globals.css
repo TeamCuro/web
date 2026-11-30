@@ -1361,3 +1361,22 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 }
 .au-slot { border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--color-white); padding: 30px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .au-slot p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+
+/* FE-151: /seniors hero and closing band */
+.senior .hero .eyebrow { font-size: 20px; }
+.senior .call-line { display: block; margin: 16px 0 0; font-size: 22px; line-height: 1.4; }
+.senior .call-line a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.senior .cta-band .call-line { color: var(--color-white); margin-top: 20px; }
+.senior .cta-band .call-line a { color: var(--color-white); }
+.senior .au-check-fig { padding-bottom: 24px; }
+@media (max-width: 600px) {
+  .senior .hero .promise { font-size: 44px; }
+  .senior main .btn { min-height: 56px; padding: .75rem 2rem; }
+  /* keeps eyebrow, H1, lede, button, call line and both chips on the 390x844 first screen */
+  .senior .hero .eyebrow { margin-bottom: 10px; }
+  .senior .hero .promise { margin-bottom: 14px; }
+  .senior .hero .lede { font-size: 1.3rem; line-height: 1.5; margin-bottom: 22px; }
+  .senior .hero .call-line { font-size: 20px; margin-top: 10px; }
+  .senior .hero .call-line a { display: inline; min-height: 0; padding: 12px 0; }
+  .senior .hero .hero-trust { margin-top: 8px; gap: 8px; }
+}

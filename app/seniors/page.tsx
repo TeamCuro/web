@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
-import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
+import { FiduraCheck } from "@/components/home/HeroCheck";
+import { SENIORS } from "@/content/audience";
+import { SUPPORT_PHONE } from "@/lib/contact";
 import { PRIVACY_LINE } from "@/lib/messaging";
 
 export const metadata: Metadata = {
@@ -11,14 +13,6 @@ export const metadata: Metadata = {
   description:
     "Keep mailing checks the way you always have, now much harder to cash if stolen, with verified identity and a real person to call.",
 };
-
-function CheckSvg() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <path d="M5 12l4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function SeniorsPage() {
   return (
@@ -30,16 +24,17 @@ export default function SeniorsPage() {
           <div className="wrap">
             <div className="hero-grid hero-grid-even">
               <div>
-                <span className="eyebrow">For Seniors</span>
-                <h1 className="promise">The same check you trust, just safer.</h1>
-                <p className="lede">
-                  Keep sending checks exactly the way you always have. Print one, mail it, or hand it over. Every one now has
-                  a verified identity behind it, and there&rsquo;s a real person to call if anything is unclear.
-                </p>
+                <span className="eyebrow">{SENIORS.hero.eyebrow}</span>
+                <h1 className="promise">{SENIORS.hero.h1}</h1>
+                <p className="lede">{SENIORS.hero.lede}</p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" persona="senior" />
                 </div>
-                <div className="hero-phone"><PhoneLink placement="seniors_hero" size="lg" /></div>
+                <p className="call-line">
+                  {SENIORS.hero.callBefore}
+                  <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
+                  {SENIORS.hero.callAfter}
+                </p>
                 <ul className="hero-trust" role="list" aria-label="Why you can trust Fidura">
                   <li>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8.8 12l2.3 2.3 4.2-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -51,50 +46,13 @@ export default function SeniorsPage() {
                   </li>
                 </ul>
               </div>
-              <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label={`Sample data. Fidura 'Send a Check' screen: entering a $250.00 amount with a memo, ready to continue. ${PRIVACY_LINE}`}
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Send a Check</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-steps">
-                      <span className="on">Amount</span>
-                      <span>Delivery</span>
-                      <span>Payee</span>
-                      <span>Funding</span>
-                      <span>Review</span>
-                    </div>
-                    <div>
-                      <div className="aw-eyebrow">Step 1 of 5</div>
-                      <div className="aw-title">How much are you sending?</div>
-                      <div className="aw-sub">Enter the check amount and an optional memo.</div>
-                    </div>
-                    <div className="aw-amount">
-                      <span className="cur">$</span>
-                      <span className="amt">250.00</span>
-                    </div>
-                    <div className="aw-field">
-                      <span className="fl">Memo (optional)</span>Rent, October
-                    </div>
-                    <div className="aw-btns">
-                      <span className="aw-btn ghost">Cancel</span>
-                      <span className="aw-btn green">Next →</span>
-                    </div>
+              <figure className="hm-hero-visual au-check-fig">
+                <div className="hm-hv-box" role="img" aria-label={SENIORS.hero.checkAria}>
+                  <div aria-hidden="true" className="hm-hv-front">
+                    <FiduraCheck />
                   </div>
                 </div>
-                <p className="appshot-cap">
-                  <CheckSvg />
-                  Write your check in five steps: amount, delivery, payee, funding, and review. {PRIVACY_LINE}
-                </p>
-              </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -205,11 +163,16 @@ export default function SeniorsPage() {
           <div className="wrap">
             <div className="cta-band">
               <h2>Print your first verified check.</h2>
-              <p>Keep the check you trust. Add the protection it never had.</p>
+              <p className="au-price">{SENIORS.band.price}</p>
+              <p>{SENIORS.band.body}</p>
               <div className="cta-row">
                 <RegisterLink className="btn btn-white btn-lg" persona="senior" />
               </div>
-              <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
+              <p className="call-line au-call-navy">
+                {SENIORS.hero.callBefore}
+                <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
+                {SENIORS.hero.callAfter}
+              </p>
               <TrustRow tone="navy" placement="cta_band" />
             </div>
           </div>

@@ -31,7 +31,7 @@ function qrPath(): string {
 }
 const QR_D = qrPath();
 
-function FiduraCheck({ className }: { className?: string }) {
+export function FiduraCheck({ className }: { className?: string }) {
   return (
     <div className={["hm-chk", className].filter(Boolean).join(" ")}>
       <span className="hm-chk-tag">Sample check</span>

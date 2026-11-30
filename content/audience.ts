@@ -1,4 +1,5 @@
 import type { TodoOwner } from "@/components/TodoMark";
+import { PRIVACY_LINE } from "@/lib/messaging";
 
 // Copy for the /caregivers and /seniors pages. Edit strings here, not in page code.
 
@@ -162,7 +163,23 @@ export const CAREGIVERS = {
   },
 } as const;
 
-export const SENIORS = {} as const;
+export const SENIORS = {
+  hero: {
+    eyebrow: "Worried about checks stolen from the mail?",
+    h1: "The same check you trust. Just safer.",
+    // COUNSEL: C02 (privacy line, last sentence of the lede)
+    lede: `Keep sending checks the way you always have. Print one, mail it, or hand it over. ${PRIVACY_LINE}`,
+    callBefore: "Prefer to talk first? Call ",
+    callAfter: ".",
+    checkAria:
+      "Sample data. A Fidura check with a square code the person you pay scans to deposit it, and no account or routing numbers printed on it.",
+  },
+  band: {
+    // TODO(product): confirm $0 for mailed checks paid from a bank (Epic 05 fee dependency)
+    price: "$0 when you pay from your bank.",
+    body: "Keep the check you trust, and add the protection it never had.",
+  },
+} as const;
 
 // FAQ shared types. An answer is a list of paragraphs; each paragraph is a list of parts.
 export type FaqPart =
