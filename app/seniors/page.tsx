@@ -13,10 +13,8 @@ import { SENIORS, SENIOR_FAQ } from "@/content/audience";
 import { SUPPORT_PHONE } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Stop Mail Theft With a Safer Check | Fidura",
-  description:
-    // COUNSEL: C02 (account number off the check; no absolute claims)
-    "Keep mailing checks the way you always have, with your account number off the check, a verified sender, and a real person to call.",
+  title: SENIORS.meta.title,
+  description: SENIORS.meta.description,
 };
 
 // Statistics render only when Approved in compliance/claims-library.md (both are Pending counsel today).
@@ -215,7 +213,7 @@ export default function SeniorsPage() {
         </section>
 
         {/* FAQ */}
-        <AudienceFaq items={SENIOR_FAQ} eyebrow="Your questions" heading="Questions people ask before they start" idPrefix="sr" />
+        <AudienceFaq items={SENIOR_FAQ} eyebrow={SENIORS.faq.eyebrow} heading={SENIORS.faq.h2} idPrefix="sr" />
 
         {/* CTA BAND */}
         <section className="sec-sm">

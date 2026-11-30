@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LiveLink from "@/components/LiveLink";
+import QrPicture from "@/components/QrPicture";
 import TodoMark from "@/components/TodoMark";
 import FaqDisclosure from "@/components/home/FaqDisclosure";
 import { SUPPORT_PHONE } from "@/lib/contact";
@@ -19,6 +20,13 @@ function Part({ part, spaceBefore }: { part: FaqPart; spaceBefore?: boolean }) {
       <>
         {spaceBefore ? " " : null}
         <TodoMark owner={part.todo}>{part.text}</TodoMark>
+      </>
+    );
+  if ("qr" in part)
+    return (
+      <>
+        {spaceBefore ? " " : null}
+        <QrPicture size={48} />
       </>
     );
   if ("tel" in part) return <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>;

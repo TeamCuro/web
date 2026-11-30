@@ -166,6 +166,13 @@ export const CAREGIVERS = {
 } as const;
 
 export const SENIORS = {
+  meta: {
+    title: "Stop Mail Theft With a Safer Check | Fidura",
+    // COUNSEL: C02 (account number off the check; no absolute claims)
+    description:
+      "Keep mailing checks the way you always have, with your account number off the check, a verified sender, and a real person to call.",
+  },
+  faq: { eyebrow: "Your questions", h2: "Questions people ask before they start" },
   hero: {
     eyebrow: "Worried about checks stolen from the mail?",
     h1: "The same check you trust. Just safer.",
@@ -230,6 +237,7 @@ export type FaqPart =
   | string
   | { todo: TodoOwner; text: string }
   | { tel: true }
+  | { qr: true }
   | { href: string; label: string; live: boolean };
 export interface AudienceFaqItem {
   id: string;
@@ -381,6 +389,7 @@ export const SENIOR_FAQ: AudienceFaqItem[] = [
       [
         // COUNSEL: scoped mail-risk wording; no absolute claims
         "Mailing any paper check has some risk. A Fidura check leaves your account number off and carries a code that shows it's real, so it's much harder to misuse.",
+        { qr: true },
       ],
     ],
   },
@@ -392,6 +401,7 @@ export const SENIOR_FAQ: AudienceFaqItem[] = [
       [
         // TODO(product): confirm devices needed to send and to receive
         "You can write and print a check from a computer with a printer. The person you pay uses a phone to scan the code on the check.",
+        { qr: true },
         { todo: "product", text: "confirm devices needed to send and to receive" },
       ],
     ],
@@ -404,7 +414,7 @@ export const SENIOR_FAQ: AudienceFaqItem[] = [
       [
         // TODO(product): confirm mailed-check fees (Epic 05 dependency)
         // COUNSEL: faqCost
-        "$0 when you pay from your bank. No monthly fees.",
+        "$0 when you pay from your bank. No monthly fees. Paying by debit card costs 2.9% + $0.30.",
       ],
       [{ href: "/pricing", label: "See every fee", live: true }],
     ],
