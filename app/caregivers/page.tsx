@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import TodoMark from "@/components/TodoMark";
-import { CAREGIVERS, WALKTHROUGH_HREF } from "@/content/audience";
+import AudienceFaq from "@/components/AudienceFaq";
+import { CAREGIVERS, CAREGIVER_FAQ, WALKTHROUGH_HREF } from "@/content/audience";
 import { SUPPORT_PHONE } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -422,6 +423,9 @@ export default function CaregiversPage() {
             </div>
           </div>
         </section>
+
+        {/* FAQ */}
+        <AudienceFaq items={CAREGIVER_FAQ} eyebrow="Questions caregivers ask" heading="Before you set it up" idPrefix="cg" />
 
         {/* REFERRAL / PARTNER CROSSLINK */}
         <section className="sec-sm">
