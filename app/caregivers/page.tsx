@@ -5,6 +5,7 @@ import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
+import { CAREGIVERS } from "@/content/audience";
 
 export const metadata: Metadata = {
   title: "Pay a Parent's Bills as POA or Trustee | Fidura",
@@ -25,72 +26,100 @@ export default function CaregiversPage() {
     <div className="curopay-site">
       <Header active="/caregivers" persona="caregiver" />
       <main id="main" tabIndex={-1}>
-        {/* HERO, written for someone arriving via a trusted referral */}
+        {/* HERO */}
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
               <div>
-                <span className="eyebrow">For Caregivers &amp; Fiduciaries</span>
-                <h1 className="promise">Move money for someone else, with proof and control.</h1>
+                <span className="eyebrow">{CAREGIVERS.hero.eyebrow}</span>
+                <h1 className="promise">{CAREGIVERS.hero.h1}</h1>
+                <p className="lede au-trigger">{CAREGIVERS.hero.trigger}</p>
+                <p className="au-dignity">{CAREGIVERS.hero.dignity}</p>
                 <p className="lede">
-                  If your attorney, CPA, or bank pointed you here, you&rsquo;re in the right place. Fidura is built
-                  for trustees, POAs, and caregivers who move money on someone else&rsquo;s behalf and have to
-                  account for every dollar.
+                  {CAREGIVERS.hero.bodyBefore}
+                  <Link href="/compare">{CAREGIVERS.hero.compareLabel}</Link>
+                  {CAREGIVERS.hero.bodyMiddle}
+                  <Link href="/pricing">{CAREGIVERS.hero.pricingLabel}</Link>
+                  {CAREGIVERS.hero.bodyAfter}
                 </p>
                 <div className="cta-row" id="signup">
                   <RegisterLink className="btn btn-primary btn-lg" persona="caregiver" />
                 </div>
               </div>
-              <div className="appshot">
-                <div
-                  className="appwin"
-                  role="img"
-                  aria-label="Sample data. Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
-                >
-                  <div className="awtop" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <b>app.fidurapay.com / Limits &amp; Approvals</b>
-                    <span className="aw-sample">Sample data</span>
-                  </div>
-                  <div className="awbody" aria-hidden="true">
-                    <div className="aw-tabs">
-                      <span className="on">Limits</span>
-                      <span>Approvals</span>
-                    </div>
-                    <div className="aw-eyebrow">Approval rules for everyone</div>
-                    <div className="aw-toggle">
-                      <span className="aw-sw on"></span>
-                      <div>
-                        <div className="tt">Require my approval for any single payment over a set amount</div>
-                        <div className="td">Applies to every helper, even within their own limit.</div>
-                      </div>
-                      <span className="aw-over">$1,000</span>
-                    </div>
-                    <div className="aw-toggle">
-                      <span className="aw-sw on"></span>
-                      <div>
-                        <div className="tt">Co-payer must co-sign changes to shared splits</div>
-                        <div className="td">Keeps household changes from happening one-sided.</div>
-                      </div>
-                    </div>
-                    <div className="aw-mem" style={{ borderTop: "1px solid var(--awbord)", paddingTop: 13 }}>
-                      <span className="aw-ava">J</span>
-                      <div>
-                        <div className="mn">Jordan</div>
-                        <div className="mr">Can move up to $500 on their own</div>
-                      </div>
-                      <span className="aw-pill known">Delegate</span>
+              <div className="au-hero-visual">
+                <div className="au-photo-ph" role="img" aria-label={CAREGIVERS.hero.photoAria}>
+                  <span aria-hidden="true">{CAREGIVERS.hero.photoPlaceholder}</span>
+                </div>
+                <div className="au-sample-card" role="img" aria-label={CAREGIVERS.hero.cardAria}>
+                  <div aria-hidden="true">
+                    <span className="au-pill">{CAREGIVERS.hero.cardPill}</span>
+                    <p className="au-sc-title">{CAREGIVERS.hero.cardTitle}</p>
+                    <p className="au-sc-text">{CAREGIVERS.hero.cardText}</p>
+                    <div className="au-sc-btns">
+                      <span className="au-sc-btn on">{CAREGIVERS.hero.cardApprove}</span>
+                      <span className="au-sc-btn">{CAREGIVERS.hero.cardDecline}</span>
                     </div>
                   </div>
                 </div>
-                <p className="appshot-cap">
-                  <CheckSvg />
-                  Role-based approvals &amp; thresholds: funds don&rsquo;t move without the right sign-off.
-                </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* LIMITS & APPROVALS (moved out of the hero; Task 4 relabels) */}
+        <section className="sec-sm">
+          <div className="wrap">
+            <div className="au-limits">
+<div className="appshot">
+                  <div
+                    className="appwin"
+                    role="img"
+                    aria-label="Sample data. Fidura Limits & Approvals screen: a rule requiring the owner's approval for any single payment over $1,000, a co-sign rule for shared splits, and a delegate limited to $500."
+                  >
+                    <div className="awtop" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <b>app.fidurapay.com / Limits &amp; Approvals</b>
+                      <span className="aw-sample">Sample data</span>
+                    </div>
+                    <div className="awbody" aria-hidden="true">
+                      <div className="aw-tabs">
+                        <span className="on">Limits</span>
+                        <span>Approvals</span>
+                      </div>
+                      <div className="aw-eyebrow">Approval rules for everyone</div>
+                      <div className="aw-toggle">
+                        <span className="aw-sw on"></span>
+                        <div>
+                          <div className="tt">Require my approval for any single payment over a set amount</div>
+                          <div className="td">Applies to every helper, even within their own limit.</div>
+                        </div>
+                        <span className="aw-over">$1,000</span>
+                      </div>
+                      <div className="aw-toggle">
+                        <span className="aw-sw on"></span>
+                        <div>
+                          <div className="tt">Co-payer must co-sign changes to shared splits</div>
+                          <div className="td">Keeps household changes from happening one-sided.</div>
+                        </div>
+                      </div>
+                      <div className="aw-mem" style={{ borderTop: "1px solid var(--awbord)", paddingTop: 13 }}>
+                        <span className="aw-ava">J</span>
+                        <div>
+                          <div className="mn">Jordan</div>
+                          <div className="mr">Can move up to $500 on their own</div>
+                        </div>
+                        <span className="aw-pill known">Delegate</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="appshot-cap">
+                    <CheckSvg />
+                    Role-based approvals &amp; thresholds: funds don&rsquo;t move without the right sign-off.
+                  </p>
+                </div>
+              </div>
           </div>
         </section>
 
