@@ -747,9 +747,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .senior main .btn { font-size: 1.35rem; min-height: 64px; padding: 1.25rem 3rem; } /* main only: header keeps its standard size */
 .senior .steps { gap: 32px; }
 .senior .reassure { font-size: 1.6rem; line-height: 1.7; color: var(--fg-2); }
-.senior .objection .q p:not(.q-label) { font-size: 1.9rem; }
-.senior .objection .a p:not(.a-label) { font-size: 1.3rem; line-height: 1.7; }
-.senior .objection .q, .senior .objection .a { padding: 52px; }
 @media (max-width: 600px) { .objection .q, .objection .a, .senior .objection .q, .senior .objection .a { padding: 28px 24px; } }
 .senior .call-line { display:inline-flex; align-items:center; gap:12px; font-family: var(--font-heading); font-weight:700; font-size:1.5rem; color: var(--color-primary); }
 .senior .call-line svg { width: 30px; height: 30px; color: var(--color-action); }
@@ -1424,3 +1421,9 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .au-quote { padding-left: 20px; }
   .au-quote .au-quote-q { font-size: 1.35rem; }
 }
+
+/* Task 8: seniors FAQ scale (22px questions, 20px answers, rows at least 72px) */
+.senior .au-faq .hm-faq-open h3 { font-size: 22px; line-height: 1.35; }
+.senior .au-faq .hm-faq-q button { font-size: 22px; min-height: 72px; }
+.senior .au-faq p { font-size: 20px; line-height: 1.6; }
+.senior .au-faq .hm-faq-ans a { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: var(--color-primary); }

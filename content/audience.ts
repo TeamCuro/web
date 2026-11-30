@@ -190,7 +190,7 @@ export const SENIORS = {
     // COUNSEL: C02 (account number never appears on the check)
     changesPrivacy: "Your account number never appears on the check, so it can't be copied.",
     changesCodeBefore: "A secure code on every check shows it's real.",
-    // COUNSEL: C04 (sender confirmed; "much harder to cash", never "can't be cashed")
+    // COUNSEL: C04 (sender confirmed; scoped "much harder" wording only)
     changesVerified: "We confirm who sent it, and a stolen check is much harder to cash.",
     costLink: "See what it costs",
     compareLink: "Compare it with money orders and payment apps",
@@ -347,6 +347,71 @@ export const CAREGIVER_FAQ: AudienceFaqItem[] = [
         { todo: "product", text: "funding source and bank login needs to confirm" },
       ],
       ["Questions before you start? Call ", { tel: true }, "."],
+    ],
+  },
+];
+
+export const SENIOR_FAQ: AudienceFaqItem[] = [
+  {
+    id: "sr-safe",
+    question: "Is this still safe, the way a check is safe?",
+    open: true,
+    answer: [
+      [
+        // COUNSEL: C02 (account number never appears) and C04 (safety wording); no absolute claims
+        "Yes. It's the same check you know. Your account number never appears on it, we confirm who sent it, and a stolen check is much harder to cash. Questions? Call ",
+        { tel: true },
+        ".",
+      ],
+    ],
+  },
+  {
+    id: "sr-mail",
+    question: "Is it safe to mail a check?",
+    open: false,
+    answer: [
+      [
+        // COUNSEL: scoped mail-risk wording; no absolute claims
+        "Mailing any paper check has some risk. A Fidura check leaves your account number off and carries a code that shows it's real, so it's much harder to misuse.",
+      ],
+    ],
+  },
+  {
+    id: "sr-phone",
+    question: "Do I need a smartphone?",
+    open: false,
+    answer: [
+      [
+        // TODO(product): confirm devices needed to send and to receive
+        "You can write and print a check from a computer with a printer. The person you pay uses a phone to scan the code on the check.",
+        { todo: "product", text: "confirm devices needed to send and to receive" },
+      ],
+    ],
+  },
+  {
+    id: "sr-cost",
+    question: "Does it cost anything?",
+    open: false,
+    answer: [
+      [
+        // TODO(product): confirm mailed-check fees (Epic 05 dependency)
+        // COUNSEL: faqCost
+        "$0 when you pay from your bank. No monthly fees.",
+      ],
+      [{ href: "/pricing", label: "See every fee", live: true }],
+    ],
+  },
+  {
+    id: "sr-stuck",
+    question: "What if I get stuck?",
+    open: false,
+    answer: [
+      [
+        // TODO(ops): confirm staffed phone hours
+        "Call ",
+        { tel: true },
+        " and a real person will walk you through it, step by step.",
+      ],
     ],
   },
 ];

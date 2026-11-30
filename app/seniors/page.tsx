@@ -8,13 +8,15 @@ import LiveLink from "@/components/LiveLink";
 import QrPicture from "@/components/QrPicture";
 import { findApprovedStat, formatSourceDate } from "@/lib/claimsLibrary";
 import { FiduraCheck } from "@/components/home/HeroCheck";
-import { SENIORS } from "@/content/audience";
+import AudienceFaq from "@/components/AudienceFaq";
+import { SENIORS, SENIOR_FAQ } from "@/content/audience";
 import { SUPPORT_PHONE } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "A Safer Way to Mail a Check | Fidura",
+  title: "Stop Mail Theft With a Safer Check | Fidura",
   description:
-    "Keep mailing checks the way you always have, now much harder to cash if stolen, with verified identity and a real person to call.",
+    // COUNSEL: C02 (account number off the check; no absolute claims)
+    "Keep mailing checks the way you always have, with your account number off the check, a verified sender, and a real person to call.",
 };
 
 // Statistics render only when Approved in compliance/claims-library.md (both are Pending counsel today).
@@ -212,31 +214,8 @@ export default function SeniorsPage() {
           </div>
         </section>
 
-        {/* OBJECTION */}
-        <section className="sec">
-          <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 44 }}>
-              <h2>&ldquo;Is this still safe, the way a check is safe?&rdquo;</h2>
-            </div>
-            <div className="objection">
-              <div className="q">
-                <p className="q-label">A fair question</p>
-                <p>
-                  You&rsquo;ve trusted checks your whole life. You want to know this is the same thing, not a
-                  confusing new app that could go wrong.
-                </p>
-              </div>
-              <div className="a">
-                <p className="a-label">Yes, and safer</p>
-                <p>
-                  It&rsquo;s the same familiar check you already know how to use. The difference is that it&rsquo;s
-                  now fraud-protected and identity-verified, so it&rsquo;s far harder to steal or fake. And if you
-                  ever get stuck, a real person is one phone call away.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* FAQ */}
+        <AudienceFaq items={SENIOR_FAQ} eyebrow="Your questions" heading="Questions people ask before they start" idPrefix="sr" />
 
         {/* CTA BAND */}
         <section className="sec-sm">
