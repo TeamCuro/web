@@ -46,6 +46,40 @@ export const CAREGIVERS = {
     phoneBefore: "A real person answers at ",
     phoneAfter: ", ",
     phoneEnd: ".",
+    // COUNSEL: C07 (safe and legitimate question; no tax authority mention)
+    question:
+      "You're moving money that isn't yours, and you may have to explain it later. It has to be safe, and it has to be legitimate enough for a trust and an attorney. Payments are processed by Stripe. Your records export for your attorney and CPA.",
+  },
+  proof: {
+    eyebrow: "What you get",
+    h2: "Proof you can show your family, attorney, and CPA",
+    cards: [
+      {
+        title: "Approvals before money moves",
+        // COUNSEL: approval described as automatic only "when you set an approval rule" (WEB 06.5)
+        body: "When you set an approval rule, the payment waits until the right person signs off.",
+      },
+      {
+        title: "A record you can hand over",
+        // COUNSEL: export record claim; no promise of legal or tax sufficiency
+        // TODO(product): confirm export format and contents
+        body: "Every payment is saved with who sent it, who approved it, and when it was paid. Export it for your attorney and CPA.",
+      },
+      {
+        title: "Verified and set aside first",
+        // COUNSEL: C06 (verify and set aside wording), C10 (names Venmo as a competitor)
+        body: "We verify the sender and set the money aside before each payment moves. That's proof paper checks and payment apps like Venmo don't give you.",
+      },
+    ],
+  },
+  quoteSlot: {
+    text: "A quote from a named elder law attorney or CPA goes here once they agree to be quoted.",
+    // TODO(partner): real, named attorney or CPA quote with written consent
+    todo: "real, named attorney or CPA quote with written consent",
+  },
+  partnerLink: {
+    text: "Are you an elder law attorney, CPA, or community bank sending a client here?",
+    button: "See our partner program",
   },
   roles: {
     eyebrow: "Who does what",
@@ -53,9 +87,9 @@ export const CAREGIVERS = {
     cards: [
       {
         name: "Sender",
-        // COUNSEL: "Sees every payment and record" is design copy; confirm Sender visibility
         headline: "Writes and sends payments",
         who: "Usually the trustee or POA.",
+        // COUNSEL: "Sees every payment and record" is design copy; confirm Sender visibility
         bullets: ["Pays bills up to their own limit", "Sees every payment and record"],
       },
       {
@@ -96,7 +130,7 @@ export const CAREGIVERS = {
   },
   household: {
     eyebrow: "Everyone in the loop",
-    h2: "Keep siblings and co-trustees in the loop.",
+    h2: "Keep siblings and co trustees in the loop.",
     body: "Add the people who share the responsibility as a co trustee or view only. Each one sees what was paid and what's waiting, so nobody is left guessing and no rule changes one-sided.",
     windowPath: "app.fidurapay.com / Mom's household",
     windowEyebrow: "Mom's household",
@@ -117,6 +151,8 @@ export const CAREGIVERS = {
   accountability: {
     placeholder: "Caregiver app screens coming (FE-180)",
     placeholderAria: "Placeholder for Fidura caregiver app screens (FE-180). Sample data will be labeled.",
+    // COUNSEL: no absolute claims; approval described only as an approval rule
+    body: "Coordinate recurring bills (home care, rent, prescriptions) and one-off expenses, while staying accountable to siblings, attorneys, and CPAs. When you set an approval rule, the question of who approved what is answered before the money moves.",
     caption: "Every payment is saved with who sent it, who approved it, and when it was paid.",
   },
   closing: {

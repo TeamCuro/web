@@ -1359,3 +1359,5 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .au-flow { flex-direction: column; gap: 32px; }
   .au-flow li:not(:last-child)::after { top: auto; bottom: -24px; right: auto; left: 50%; transform: translateX(-50%) rotate(135deg); }
 }
+.au-slot { border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--color-white); padding: 30px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.au-slot p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--fg-2); }

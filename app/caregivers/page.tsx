@@ -170,8 +170,8 @@ export default function CaregiversPage() {
         <section className="sec">
           <div className="wrap">
             <div className="sec-head" style={{ marginBottom: 48 }}>
-              <span className="eyebrow">The proof points</span>
-              <h2>Everything a fiduciary needs, built into the payment.</h2>
+              <span className="eyebrow">{CAREGIVERS.proof.eyebrow}</span>
+              <h2>{CAREGIVERS.proof.h2}</h2>
             </div>
             <div className="proof-grid">
               <div className="proof">
@@ -181,11 +181,8 @@ export default function CaregiversPage() {
                     <path d="M3 12a9 9 0 019-9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 </span>
-                <h3>Role-based approvals &amp; thresholds</h3>
-                <p>
-                  Set who can approve, who can only view, and the dollar amount that requires sign-off. Funds never
-                  move without the right approval. Siblings and co-trustees stay in the loop, not in the dark.
-                </p>
+                <h3>{CAREGIVERS.proof.cards[0].title}</h3>
+                <p>{CAREGIVERS.proof.cards[0].body}</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -195,11 +192,8 @@ export default function CaregiversPage() {
                     <path d="M11 9h6M11 13h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 </span>
-                <h3>Audit-ready receipts</h3>
-                <p>
-                  Every payment produces the record your attorney and CPA can act on. No more stitching together
-                  cashier&rsquo;s checks, email threads, and shared folders before the annual accounting.
-                </p>
+                <h3>{CAREGIVERS.proof.cards[1].title}</h3>
+                <p>{CAREGIVERS.proof.cards[1].body}</p>
               </div>
               <div className="proof">
                 <span className="p-icon">
@@ -208,11 +202,8 @@ export default function CaregiversPage() {
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Verified identity, money set aside first</h3>
-                <p>
-                  Every sender is verified and the money is set aside first, before a payment moves. That is a level of proof and
-                  recourse neither paper checks nor payment apps were built to provide.
-                </p>
+                <h3>{CAREGIVERS.proof.cards[2].title}</h3>
+                <p>{CAREGIVERS.proof.cards[2].body}</p>
               </div>
             </div>
           </div>
@@ -230,10 +221,7 @@ export default function CaregiversPage() {
             <div className="objection">
               <div className="q">
                 <p className="q-label">The concern</p>
-                <p>
-                  You&rsquo;re moving money that isn&rsquo;t yours, and you may have to defend the decision later. It
-                  has to be safe, and it has to be legitimate enough for a trust, an attorney, and the IRS.
-                </p>
+                <p>{CAREGIVERS.safety.question}</p>
               </div>
               <div className="a">
                 <p className="a-label">{CAREGIVERS.safety.label}</p>
@@ -285,9 +273,7 @@ export default function CaregiversPage() {
                 <span className="eyebrow">Built for the accountability problem</span>
                 <h2 style={{ marginBottom: 20 }}>Replace the cashier&rsquo;s checks, email threads, and shared folders.</h2>
                 <p className="lede" style={{ marginBottom: 24 }}>
-                  Coordinate recurring outflows (home care, rent, prescriptions) and one-off expenses, while
-                  staying accountable to siblings, attorneys, and CPAs. Disputes over &ldquo;who approved what&rdquo;
-                  don&rsquo;t happen after the money&rsquo;s gone, because approval happens before it moves.
+                  {CAREGIVERS.accountability.body}
                 </p>
                 <div className="cta-row">
                   <RegisterLink className="btn btn-primary btn-lg" persona="caregiver" />
@@ -357,47 +343,12 @@ export default function CaregiversPage() {
           </div>
         </section>
 
-        {/* TESTIMONIALS */}
-        <section className="sec bg-tint">
-          <div className="wrap">
-            <div className="sec-head center" style={{ margin: "0 auto 44px" }}>
-              <span className="eyebrow" style={{ justifyContent: "center" }}>
-                From the people who answer for the money
-              </span>
-              <h2>A recommendation they can stand behind.</h2>
-            </div>
-            <div className="tstack">
-              <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
-                <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;I can hand a client a clean, exportable record at the annual accounting instead of
-                  reconstructing it from cashier&rsquo;s checks and email threads.&rdquo;
-                </blockquote>
-                <figcaption className="t-who">
-                  <span className="t-avatar"></span>
-                  <span className="t-role">Elder-law attorney / Trustee</span>
-                </figcaption>
-              </figure>
-              <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
-                <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;Reconciling a client&rsquo;s trust used to mean chasing paper. Every payment already
-                  carries the record I need, so the review takes a fraction of the time.&rdquo;
-                </blockquote>
-                <figcaption className="t-who">
-                  <span className="t-avatar"></span>
-                  <span className="t-role">CPA</span>
-                </figcaption>
-              </figure>
-              <figure className="tcard" style={{ borderStyle: "solid", borderColor: "var(--border-default)", background: "var(--color-white)" }}>
-                <blockquote className="t-quote" style={{ fontFamily: "var(--font-body)", fontSize: 18, color: "var(--fg-2)", lineHeight: 1.62, margin: 0 }}>
-                  &ldquo;Before Fidura, every payment for my mom meant a text to my brother and a folder of
-                  receipts. Now the approval happens before the money moves, and my sister sees exactly what was paid.
-                  The arguments stopped.&rdquo;
-                </blockquote>
-                <figcaption className="t-who">
-                  <span className="t-avatar"></span>
-                  <span className="t-role">Family caregiver / POA</span>
-                </figcaption>
-              </figure>
+        {/* FIDUCIARY QUOTE SLOT */}
+        <section className="sec-sm bg-tint">
+          <div className="wrap wrap-narrow">
+            <div className="au-slot">
+              <p>{CAREGIVERS.quoteSlot.text}</p>
+              <TodoMark owner="partner">{CAREGIVERS.quoteSlot.todo}</TodoMark>
             </div>
           </div>
         </section>
@@ -409,10 +360,10 @@ export default function CaregiversPage() {
         <section className="sec-sm">
           <div className="wrap wrap-narrow center">
             <p className="lede" style={{ margin: "0 0 20px", color: "var(--fg-2)" }}>
-              Are you an elder-law attorney, POA, or community bank sending a client here?
+              {CAREGIVERS.partnerLink.text}
             </p>
             <Link className="btn btn-outline" href="/partners">
-              See our partner program
+              {CAREGIVERS.partnerLink.button}
             </Link>
           </div>
         </section>
