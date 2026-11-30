@@ -123,7 +123,7 @@ export default function SeniorsPage() {
                   <li>
                     <CheckIcon />
                     <span>
-                      {SENIORS.mailTheft.changesCodeBefore} <QrPicture size={40} className="au-qr-inline" />
+                      {SENIORS.mailTheft.changesCodeBefore} <QrPicture size={56} className="au-qr-inline" />
                     </span>
                   </li>
                   <li>

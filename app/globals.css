@@ -1394,7 +1394,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .au-src a, .au-fact a, .au-ssa a, .au-links a, .au-quote-link a { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 .au-fact { margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--fg-2); }
 .au-qr { display: inline-block; vertical-align: middle; border: 1px solid var(--border-default); border-radius: 6px; background: var(--color-white); }
-.au-qr-inline { margin-left: 8px; }
+.au-qr-inline { display: block; margin-top: 10px; }
 .au-qr-step { margin-top: 18px; display: block; }
 .au-links { margin: 28px 0 0; text-align: center; font-size: 1.125rem; }
 .au-ssa { margin: 48px auto 0; max-width: 820px; border-top: 4px solid var(--color-primary); padding-top: 24px; display: flex; gap: 28px; align-items: flex-start; }
