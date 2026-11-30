@@ -191,6 +191,7 @@ export const SENIORS = {
     changesTitle: "What Fidura changes",
     // COUNSEL: C02 (account number never appears on the check)
     changesPrivacy: "Your account number never appears on the check, so it can't be copied.",
+    // COUNSEL: "shows it's real" wording
     changesCodeBefore: "A secure code on every check shows it's real.",
     // COUNSEL: C04 (sender confirmed; scoped "much harder" wording only)
     changesVerified: "We confirm who sent it, and a stolen check is much harder to cash.",
@@ -211,7 +212,9 @@ export const SENIORS = {
   },
   steps: {
     h2: "Three simple steps",
+    // COUNSEL: C02 (privacy line)
     one: { title: "Write your check", body: `Enter who it's for and the amount. ${PRIVACY_LINE}` },
+    // COUNSEL: "shows it's real" wording
     two: { title: "Print or mail it", body: "Print it at home and mail it, or hand it over. The code on it shows it's real." },
     three: { title: "Know it arrived", body: "You'll get a confirmation when it's claimed. No more wondering whether it was paid." },
   },
