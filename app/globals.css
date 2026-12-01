@@ -770,7 +770,9 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .cred-list svg { width:20px; height:20px; flex:none; margin-top:1px; color: var(--color-action); }
 /* Hero with image */
 .partner-hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
-.partner-hero .cta-row { margin-top:4px; }
+.partner-hero .cta-row { margin-top:4px; align-items:center; gap:12px 28px; }
+.partner-hero-link { color:#fff; font-family:var(--font-heading); font-weight:700; font-size:18px; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; min-height:44px; display:inline-flex; align-items:center; }
+.partner-hero-link:hover { color:var(--color-accent-400); }
 .hero-media { position:relative; width:100%; aspect-ratio:4/3.3; border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-xl); border:1px solid rgba(255,255,255,.14); }
 /* Two partner tracks */
 .tracks { display:grid; grid-template-columns:1fr 1fr; gap:24px; }

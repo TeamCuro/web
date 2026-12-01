@@ -33,18 +33,14 @@ export default function PartnersPage() {
             <div className="partner-hero-grid">
               <div>
                 <span className="eyebrow">Partner with Fidura</span>
-                <h1>Protect the clients who trust you, and grow the relationship while you do it.</h1>
-                <p>
-                  Fidura is a way to write a check online, built for the caregivers, fiduciaries, and older clients
-                  you already serve. Recommend it with confidence, cut the fraud and paperwork that lands back on
-                  your desk, and stay the name your clients count on.
-                </p>
+                <h1>A referral program for elder law attorneys, CPAs, and community banks</h1>
+                <p>Protect the clients who trust you, and grow the relationship while you do it.</p>
                 <div className="cta-row">
-                  <a className="btn btn-action btn-lg" href="#tracks">
-                    Explore partnership
+                  <a className="btn btn-action btn-lg" href="#partner-form">
+                    Become a partner
                   </a>
-                  <a className="btn btn-outline-light btn-lg" href="#refer">
-                    Refer a client
+                  <a className="partner-hero-link" href="#partners-get">
+                    See what partners get
                   </a>
                 </div>
               </div>
@@ -52,11 +48,11 @@ export default function PartnersPage() {
                 <div
                   className="scene-check"
                   role="img"
-                  aria-label="A Fidura check made out to Riverside Home Care for $1,250.00, marked money set aside, with a QR code."
+                  aria-label="A Fidura check made out to Riverside Home Care for $1,250.00, marked verified, with a QR code."
                 >
                   <div className="sc-top" aria-hidden="true">
                     <span className="sc-brand">Fidura</span>
-                    <span className="sc-cert">MONEY SET ASIDE</span>
+                    <span className="sc-cert">Verified</span>
                   </div>
                   <div className="sc-line" aria-hidden="true">
                     <span className="sc-lbl">Pay to the order of</span>
@@ -78,7 +74,7 @@ export default function PartnersPage() {
                       <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                       <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    Identity verified
+                    Verified
                   </span>
                 </div>
               </div>
@@ -110,7 +106,7 @@ export default function PartnersPage() {
                 <ul className="tlist">
                   <li>
                     <CheckSvg />
-                    Every payment arrives audit-ready, so the annual accounting takes a fraction of the time.
+                    Every transfer comes with an exportable record for the annual accounting.
                   </li>
                   <li>
                     <CheckSvg />
@@ -120,12 +116,8 @@ export default function PartnersPage() {
                     <CheckSvg />
                     Concierge onboarding handles the client&rsquo;s first payment, so support calls don&rsquo;t route to you.
                   </li>
-                  <li>
-                    <CheckSvg />
-                    Recommending a fraud-protected tool deepens the trusted-advisor relationship.
-                  </li>
                 </ul>
-                <a className="btn btn-outline" href="#refer">
+                <a className="btn btn-outline" href="#partner-form">
                   Become a referral partner
                 </a>
               </div>
@@ -148,7 +140,7 @@ export default function PartnersPage() {
                   </li>
                   <li>
                     <CheckSvg />
-                    Identity-verified, QR-backed checks cut mail-theft and forged-check losses.
+                    Your client&rsquo;s account number never appears on a Fidura check, which removes a common way checks are altered.
                   </li>
                   <li>
                     <CheckSvg />
@@ -156,10 +148,14 @@ export default function PartnersPage() {
                   </li>
                   <li>
                     <CheckSvg />
+                    Payouts settle by bank transfer to the account your member chooses.
+                  </li>
+                  <li>
+                    <CheckSvg />
                     Co-branded materials position your branch as the safe choice for families.
                   </li>
                 </ul>
-                <a className="btn btn-outline" href="#refer">
+                <a className="btn btn-outline" href="#partner-form">
                   Start a conversation
                 </a>
               </div>
@@ -305,6 +301,13 @@ export default function PartnersPage() {
                   <path d="M5 12l4 4 10-10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 Role-based approvals and spending thresholds.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M3 10h18" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+                Payments processed by Stripe
               </li>
             </ul>
           </div>
