@@ -8,6 +8,14 @@ import ResponsiveTable from "@/components/ResponsiveTable";
 import JsonLd from "@/components/JsonLd";
 import { faqPageSchema, type FaqItem } from "@/lib/schema";
 import { PRIVACY_LINE } from "@/lib/messaging";
+import {
+  CARD_FUNDING_LABEL,
+  INSTANT_PAYOUT_LABEL,
+  SHOW_WALLET_PAYOUT,
+  STANDARD_PAYOUT_CENTS,
+  bankFundingFeeCents,
+  formatUsd,
+} from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Fidura Pricing: Free Bank Funded Checks, No Monthly Fee",
@@ -88,37 +96,29 @@ export default function PricingPage() {
                   rows: [
                     {
                       key: "bank-check",
-                      title: "Bank-funded check",
-                      sub: "Fund a check from a linked bank account",
-                      cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },
+                      title: "Pay from your bank account",
+                      sub: "The way most people send",
+                      cells: { fee: <span className="rt-strong rt-free">{formatUsd(bankFundingFeeCents())}</span>, who: "Free for both" },
                     },
                     {
                       key: "card-check",
-                      title: "Card-funded check",
-                      sub: "Fund a check with a debit or prepaid card",
-                      cells: {
-                        fee: (
-                          <>
-                            <span className="rt-strong">2.9% + $0.30</span>
-                            <small>per transaction</small>
-                          </>
-                        ),
-                        who: "Sender, when funding by card",
-                      },
+                      title: "Pay with a debit or prepaid card",
+                      sub: "For speed, or when you can\u2019t link a bank",
+                      cells: { fee: <span className="rt-strong">{CARD_FUNDING_LABEL}</span>, who: "You, the sender" },
                     },
                     {
                       key: "standard-payout",
                       title: "Standard bank deposit",
-                      sub: "Recipient receives funds as a bank deposit",
-                      cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },
+                      sub: "The person you pay picks this",
+                      cells: { fee: <span className="rt-strong rt-free">{formatUsd(STANDARD_PAYOUT_CENTS)}</span>, who: "Free for both" },
                     },
                     {
                       key: "instant-payout",
-                      title: "Instant pay to a debit card",
-                      sub: "Recipient chooses instant delivery to a debit card",
+                      title: "Instant payout to a debit card",
+                      sub: "Lands right away",
                       cells: {
-                        fee: <span className="rt-strong">1.5%</span>,
-                        who: "Recipient, deducted from their payment",
+                        fee: <span className="rt-strong">{INSTANT_PAYOUT_LABEL}</span>,
+                        who: "The person you pay, from their payment",
                       },
                     },
                   ],
@@ -127,22 +127,23 @@ export default function PricingPage() {
                   label: "Coming later",
                   rows: [
                     {
-                      key: "wallet-payout",
-                      title: "Fidura Wallet",
-                      badge: "Coming later",
-                      sub: "Recipient keeps funds in a Fidura Wallet",
-                      cells: { fee: <span className="rt-strong rt-free">$0</span>, who: "Free for both" },
-                    },
-                    {
                       key: "physical-check",
                       title: "Physical check delivery",
-                      badge: "Coming later",
-                      sub: "We print and mail a check on your behalf",
-                      cells: {
-                        fee: "Not yet published",
-                        who: "You\u2019ll see the exact fee before you confirm",
-                      },
+                      badge: "Coming soon",
+                      sub: "We print and mail it for you",
+                      cells: { fee: "Price not set yet", who: "Not available yet" },
                     },
+                    ...(SHOW_WALLET_PAYOUT
+                      ? [
+                          {
+                            key: "wallet-payout",
+                            title: "Fidura Wallet payout",
+                            badge: "Coming soon",
+                            sub: "We print and mail it for you",
+                            cells: { fee: "Price not set yet", who: "Not available yet" },
+                          },
+                        ]
+                      : []),
                   ],
                 },
               ]}
