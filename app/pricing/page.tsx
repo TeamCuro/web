@@ -86,6 +86,7 @@ export default function PricingPage() {
                     {ex.amount}
                     {ex.amountSuffix && <span className="pr-amt-sfx"> {ex.amountSuffix}</span>}
                   </p>{" "}
+                  {/* The space keeps the amount and note from merging into stat-shaped text for the claims checker. */}
                   <p className="pr-note">{ex.note}</p>
                 </li>
               ))}
@@ -147,7 +148,7 @@ export default function PricingPage() {
                             key: "wallet-payout",
                             title: "Fidura Wallet payout",
                             badge: "Coming soon",
-                            sub: "We print and mail it for you",
+                            sub: "The person you pay keeps it in a Fidura Wallet",
                             cells: { fee: "Price not set yet", who: "Not available yet" },
                           },
                         ]
