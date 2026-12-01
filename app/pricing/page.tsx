@@ -52,11 +52,8 @@ export default function PricingPage() {
         {/* HERO */}
         <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="wrap wrap-narrow center" style={{ margin: "0 auto" }}>
-            <span className="eyebrow" style={{ justifyContent: "center" }}>
-              Fees
-            </span>
             <h1 className="promise" style={{ maxWidth: "none" }}>
-              Simple, transparent fees.
+              Pricing
             </h1>
             <p className="lede" style={{ margin: "0 auto" }}>
               Send by bank for free. Pay only when using card-based or faster payment options. {PRIVACY_LINE}
@@ -67,7 +64,7 @@ export default function PricingPage() {
         {/* HIGHLIGHTS + TABLE */}
         <section className="sec-sm" style={{ paddingTop: 8 }}>
           <div className="wrap">
-            <h2 className="rt-sr">Fees at a glance</h2>
+            <h2 className="rt-sr">Pricing at a glance</h2>
             <div className="hl-row">
               <div className="hl">
                 <div className="big">$0 to send by bank</div>
@@ -159,7 +156,7 @@ export default function PricingPage() {
           <div className="wrap">
             <div className="sec-head center" style={{ margin: "0 auto 44px" }}>
               <span className="eyebrow" style={{ justifyContent: "center" }}>
-                Questions about fees
+                Pricing questions
               </span>
               <h2>No signup, monthly, or hidden fees.</h2>
             </div>
