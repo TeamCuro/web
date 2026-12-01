@@ -1,4 +1,5 @@
 // Founder note, photo and video come from Billy. Keep them out of code until supplied (WEB 11.1, 11.3).
+// The Home founder block stays hidden until `note` is set; photo and video render only when set.
 export interface FounderPhoto {
   src: string;
   width: number;

@@ -3,19 +3,8 @@ import LiveLink from "@/components/LiveLink";
 import FaqDisclosure from "@/components/home/FaqDisclosure";
 import { HOME_FAQ, type HomeFaqItem } from "@/content/home-faq";
 import { gatedText } from "@/content/gated";
-import FeaturePhone from "@/components/home/FeaturePhone";
 
-function Answer({ item }: { item: HomeFaqItem }) {
-  const text = gatedText(item.answerGate);
-  if (!text) {
-    return (
-      <p>
-        We&rsquo;re finishing this answer. Call{" "}
-        <FeaturePhone placement="home_faq" className="hm-link" />{" "}
-        and a real person will walk you through it.
-      </p>
-    );
-  }
+function Answer({ item, text }: { item: HomeFaqItem; text: string }) {
   const l = item.link;
   return (
     <p>
@@ -38,7 +27,13 @@ function Answer({ item }: { item: HomeFaqItem }) {
   );
 }
 
+// Only approved answers render; the whole section stays hidden until at least one is approved.
 export default function HomeFaq() {
+  const shown = HOME_FAQ.flatMap((item) => {
+    const text = gatedText(item.answerGate);
+    return text ? [{ item, text }] : [];
+  });
+  if (shown.length === 0) return null;
   return (
     <section className="sec" id="s-faq" aria-labelledby="hm-faq-h">
       <div className="wrap">
@@ -52,17 +47,17 @@ export default function HomeFaq() {
           <style>{"@layer base{.hm-faq-ans[hidden]{display:block!important}}"}</style>
         </noscript>
         <div className="hm-faq">
-          {HOME_FAQ.map((item) =>
+          {shown.map(({ item, text }) =>
             item.key ? (
               <div className="hm-faq-open" key={item.id}>
                 <h3>{item.question}</h3>
                 <div className="hm-faq-ans">
-                  <Answer item={item} />
+                  <Answer item={item} text={text} />
                 </div>
               </div>
             ) : (
               <FaqDisclosure key={item.id} id={item.id} question={item.question}>
-                <Answer item={item} />
+                <Answer item={item} text={text} />
               </FaqDisclosure>
             ),
           )}

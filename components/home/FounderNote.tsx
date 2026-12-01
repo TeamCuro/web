@@ -3,24 +3,19 @@ import LiveLink from "@/components/LiveLink";
 import VideoSlot from "@/components/home/VideoSlot";
 import { FOUNDER } from "@/content/founder";
 
+// Hidden until the founder note is supplied; photo and video render only when set.
 export default function FounderNote() {
   const { name, role, note, photo, video } = FOUNDER;
+  if (!note) return null;
   return (
-    <div className="hm-fnd">
-      <div className="hm-fnote">
-        {photo ? (
+    <div className={video ? "hm-fnd" : "hm-fnd hm-fnd-solo"}>
+      <div className={photo ? "hm-fnote" : "hm-fnote hm-fnote-solo"}>
+        {photo && (
           <Image className="hm-fphoto" src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="96px" />
-        ) : (
-          <span className="hm-fphoto hm-fphoto-ph" aria-hidden="true">
-            <span>Photo coming</span>
-            <span>(WEB 11.1)</span>
-          </span>
         )}
         <div>
           <h3>Why I built Fidura</h3>
-          <p className={note ? undefined : "hm-ph-text"}>
-            {note ?? "[Founder note from Billy: 3 to 5 sentences. Copy coming from Billy.]"}
-          </p>
+          <p>{note}</p>
           <p className="hm-fwho">
             {`${name}, ${role.toLowerCase()}`}
           </p>
@@ -29,7 +24,7 @@ export default function FounderNote() {
           </LiveLink>
         </div>
       </div>
-      {video ? (
+      {video && (
         <VideoSlot
           src={video.src}
           poster={video.poster}
@@ -37,8 +32,6 @@ export default function FounderNote() {
           transcriptHref={video.transcriptHref}
           title={video.title}
         />
-      ) : (
-        <VideoSlot title="Founder video" />
       )}
     </div>
   );

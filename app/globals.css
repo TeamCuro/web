@@ -1157,7 +1157,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .hm-personas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .hm-pcard { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--border-ui); border-radius: 24px; padding: 28px; text-decoration: none; color: inherit; transition: transform var(--dur-normal) var(--ease-default), box-shadow var(--dur-normal) var(--ease-default), border-color var(--dur-normal) var(--ease-default); }
 .hm-pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--color-primary); color: inherit; }
-.hm-pcard-ph { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: linear-gradient(135deg, #E8EEF3, #D1DDE7); font: 600 14px/1.3 var(--font-body); color: var(--fg-3); padding: 8px; }
 .hm-pcard h3 { font-size: 1.375rem; line-height: 1.3; margin: 0; color: var(--color-primary); }
 .hm-pcard p { font-size: 18px; line-height: 1.5; color: var(--fg-3); margin: 0; flex: 1; }
 .hm-pcard-go { display: inline-flex; align-items: center; gap: 8px; font: 700 18px/1 var(--font-heading); color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
@@ -1303,7 +1302,6 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .hm-appr-bt span { flex: 1; text-align: center; padding: 11px; border-radius: 6px; font: 600 15px/1 var(--font-body); }
 .hm-appr-ok { background: var(--color-primary); color: #fff; }
 .hm-appr-no { background: #F3F6F9; color: #333; }
-.hm-ui-src { margin: 10px 0 0; font: 500 13px/1.4 ui-monospace, Menlo, monospace; color: var(--fg-3); }
 @media (max-width: 900px) {
   .hm-rows { gap: 48px; }
   .hm-row { grid-template-columns: 1fr; gap: 20px; }
@@ -1342,11 +1340,11 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 /* FE-145 founder note and video slot */
 .hm-fnd { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: stretch; margin-bottom: 28px; }
 .hm-fnote { border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 32px; background: #fff; display: grid; grid-template-columns: 96px 1fr; gap: 24px; }
+.hm-fnd.hm-fnd-solo { grid-template-columns: 1fr; }
+.hm-fnote.hm-fnote-solo { grid-template-columns: 1fr; }
 .hm-fphoto { width: 96px; height: 96px; border-radius: 999px; object-fit: cover; }
-.hm-fphoto-ph { flex-direction: column; display: flex; align-items: center; justify-content: center; background: #D1DDE7; color: var(--fg-3); font: 600 12px/1.3 var(--font-body); text-align: center; padding: 4px; }
 .hm-fnote h3 { font: 700 24px/30px var(--font-heading); margin: 0 0 10px; }
 .hm-fnote p { font-size: 18px; line-height: 28px; color: var(--fg-2); margin: 0; }
-.hm-fnote .hm-ph-text { font-style: italic; color: var(--fg-3); }
 .hm-fnote .hm-fwho { margin-top: 14px; font: 700 16px/1.4 var(--font-heading); color: var(--color-primary); }
 .hm-flink { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: var(--color-action); text-decoration: underline; }
 .hm-tsub { font: 700 20px/1.3 var(--font-heading); color: var(--color-primary); margin: 0 0 16px; }

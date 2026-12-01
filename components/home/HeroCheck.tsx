@@ -113,7 +113,7 @@ export default function HeroCheck({ visual = ACTIVE_HERO_VISUAL }: { visual?: He
           <FiduraCheck />
         </div>
       </div>
-      <figcaption className="hm-hv-cap">Sample check. Final render coming (WEB 11.2).</figcaption>
+      <figcaption className="hm-hv-cap">Sample check.</figcaption>
     </figure>
   );
 }

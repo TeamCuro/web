@@ -54,11 +54,11 @@ const RISK_REVERSAL: string[] = [
   gatedText("uncashedRefund"),
 ].filter((t): t is string => Boolean(t));
 
+// Persona portraits (WEB 11.1) go at the top of each card when delivered.
 const PERSONAS = [
   {
     id: "caregiver",
     href: "/caregivers",
-    slot: "Portrait coming: adult child",
     title: "I pay bills for a parent or relative",
     body: "You pay bills for a parent or relative as a caregiver, trustee, or power of attorney (POA). You need sign off from family and a record you can show.",
     label: "For caregivers",
@@ -66,7 +66,6 @@ const PERSONAS = [
   {
     id: "senior",
     href: "/seniors",
-    slot: "Portrait coming: older adult",
     title: "I mail my own checks",
     body: "Keep the check you trust. We add a secure code that shows it\u2019s real and leave your account number off.",
     label: "For seniors",
@@ -74,7 +73,6 @@ const PERSONAS = [
   {
     id: "pro",
     href: "/partners",
-    slot: "Portrait coming: advisor with a client",
     title: "I advise clients",
     body: "You\u2019re an elder law attorney, CPA, fiduciary, bank, or credit union. Refer clients and get a record you can review.",
     label: "For partners",
@@ -143,11 +141,6 @@ export default function Home() {
                   href={c.href}
                   aria-labelledby={`pc-${c.id}-h pc-${c.id}-go`}
                 >
-                  <span className="hm-pcard-ph" aria-hidden="true">
-                    {c.slot}
-                    <br />
-                    (WEB 11.1)
-                  </span>
                   <h3 id={`pc-${c.id}-h`}>{c.title}</h3>
                   <p>{c.body}</p>
                   <span className="hm-pcard-go" id={`pc-${c.id}-go`}>
@@ -319,7 +312,6 @@ export default function Home() {
                       <span className="hm-bdg hm-bdg-wn">Not verified yet</span>
                     </div>
                   </div>
-                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
                 </div>
                 <div className="hm-row-text">
                   <p className="eyebrow">Send to the right person</p>
@@ -345,7 +337,6 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
                 </div>
                 <div className="hm-row-text">
                   <p className="eyebrow">Approvals for families</p>
@@ -378,7 +369,6 @@ export default function Home() {
                       <span className="hm-ui-m">Sent by Dan</span>
                     </div>
                   </div>
-                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
                 </div>
                 <div className="hm-row-text">
                   <p className="eyebrow">A record you can hand over</p>
@@ -408,7 +398,6 @@ export default function Home() {
                       <span className="hm-ui-fee">2.9% + $0.30</span>
                     </div>
                   </div>
-                  <p className="hm-ui-src">Placeholder: real crop from WEB 11.2</p>
                 </div>
                 <div className="hm-row-text">
                   <p className="eyebrow">Paying is your choice</p>
