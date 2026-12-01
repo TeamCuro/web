@@ -6,7 +6,7 @@ import { submitLead } from "@/lib/formsubmit";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import { emailOk, phoneOk, FieldError, FormNote, Opt, Req, ErrorSummary, useFormErrors, type FormErrors } from "./formA11y";
 
-const TOPICS = ["General question", "Billing & payments", "Accessibility help", "Media & press", "Something else"];
+const TOPICS = ["General question", "Billing and payments", "Accessibility help", "Media and press", "Something else"];
 
 const ORDER = ["name", "email", "phone", "topic", "message", "consent"] as const;
 
@@ -121,11 +121,12 @@ export default function ContactForm() {
         <label htmlFor={id("message")}>
           How can we help? <Req />
         </label>
-        <p className="f-help" id={helpId("message")}>At least 10 characters.</p>
+        <p className="f-help" id={helpId("message")}>At least 10 characters. The more detail, the faster we can help.</p>
         <textarea
           {...fieldProps("message", { help: true })}
           rows={4}
-          placeholder="Tell us what you need. The more detail, the faster we can help."
+          minLength={10}
+          placeholder="Tell us what you need."
         />
         <FieldError id={errId("message")}>{errors.message}</FieldError>
       </div>
