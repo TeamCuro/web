@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type Column = { key: string; label: string };
+type Column = { key: string; label: string; emphasis?: boolean };
 type Row = { key: string; title: ReactNode; sub?: ReactNode; badge?: string; cells: Record<string, ReactNode> };
 type Group = { label?: string; rows: Row[] };
 
@@ -12,6 +12,10 @@ type Props = {
   groups: Group[];
   cardHeading?: "h3" | "h4";
   flush?: boolean;
+  /** "column" (opt-in): phone cards are one per column, each listing every row. Default "row". */
+  cardAxis?: "row" | "column";
+  /** "wide" (opt-in): switch to cards below 1100px instead of 640px, for tables with many columns. */
+  breakpoint?: "default" | "wide";
 };
 
 export default function ResponsiveTable({
@@ -22,12 +26,14 @@ export default function ResponsiveTable({
   groups,
   cardHeading = "h3",
   flush = false,
+  cardAxis = "row",
+  breakpoint = "default",
 }: Props) {
   const Heading = cardHeading;
   const span = columns.length + 1;
 
   return (
-    <div className={flush ? "rt rt--flush" : "rt"}>
+    <div className={["rt", flush && "rt--flush", breakpoint === "wide" && "rt--wide"].filter(Boolean).join(" ")}>
       <div className="rt-tw">
         <table className="rt-table">
           <caption className={captionHidden ? "rt-sr" : undefined}>{caption}</caption>
@@ -35,7 +41,7 @@ export default function ResponsiveTable({
             <tr>
               <th scope="col">{rowHeader}</th>
               {columns.map((c) => (
-                <th scope="col" key={c.key}>
+                <th scope="col" key={c.key} className={c.emphasis ? "rt-us" : undefined}>
                   {c.label}
                 </th>
               ))}
@@ -58,7 +64,9 @@ export default function ResponsiveTable({
                     {r.sub && <small>{r.sub}</small>}
                   </th>
                   {columns.map((c) => (
-                    <td key={c.key}>{r.cells[c.key]}</td>
+                    <td key={c.key} className={c.emphasis ? "rt-us" : undefined}>
+                      {r.cells[c.key]}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -73,36 +81,52 @@ export default function ResponsiveTable({
             {caption}
           </p>
         )}
-        <ul className="rt-cards" aria-label={caption}>
-          {groups.map((g, gi) => [
-            g.label && (
-              <li className="rt-group-label" key={`l${gi}`}>
-                {g.label}
-              </li>
-            ),
-            ...g.rows.map((r) => (
-              <li className={g.label ? "rt-card rt-card--later" : "rt-card"} key={r.key}>
-                <Heading>{r.title}</Heading>
-                {r.badge && <p className="rt-badge">{r.badge}</p>}
-                {r.sub && <p className="rt-sub">{r.sub}</p>}
-                <dl>
-                  {columns.map((c) => (
-                    <div className="rt-pair" key={c.key}>
-                      <dt>{c.label}</dt>
-                      <dd>{r.cells[c.key]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </li>
-            )),
-          ])}
+        <ul className={cardAxis === "column" ? "rt-cards rt-cards--col" : "rt-cards"} aria-label={caption}>
+          {cardAxis === "column"
+            ? columns.map((c) => (
+                <li className={c.emphasis ? "rt-card rt-card--us" : "rt-card"} key={c.key}>
+                  <Heading>{c.label}</Heading>
+                  <dl>
+                    {groups.flatMap((g) =>
+                      g.rows.map((r) => (
+                        <div className="rt-pair" key={r.key}>
+                          <dt>{r.title}</dt>
+                          <dd>{r.cells[c.key]}</dd>
+                        </div>
+                      )),
+                    )}
+                  </dl>
+                </li>
+              ))
+            : groups.map((g, gi) => [
+                g.label && (
+                  <li className="rt-group-label" key={`l${gi}`}>
+                    {g.label}
+                  </li>
+                ),
+                ...g.rows.map((r) => (
+                  <li className={g.label ? "rt-card rt-card--later" : "rt-card"} key={r.key}>
+                    <Heading>{r.title}</Heading>
+                    {r.badge && <p className="rt-badge">{r.badge}</p>}
+                    {r.sub && <p className="rt-sub">{r.sub}</p>}
+                    <dl>
+                      {columns.map((c) => (
+                        <div className="rt-pair" key={c.key}>
+                          <dt>{c.label}</dt>
+                          <dd>{r.cells[c.key]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </li>
+                )),
+              ])}
         </ul>
       </div>
     </div>
   );
 }
 
-export function Verdict({ value, children }: { value: "yes" | "no"; children?: ReactNode }) {
+export function Verdict({ value, children, sep = "." }: { value: "yes" | "no"; children?: ReactNode; sep?: string }) {
   const yes = value === "yes";
   return (
     <span className="rt-verdict">
@@ -119,7 +143,7 @@ export function Verdict({ value, children }: { value: "yes" | "no"; children?: R
         </svg>
         <b>{yes ? "Yes" : "No"}</b>
       </span>
-      {children ? <>. {children}</> : null}
+      {children ? <>{sep} {children}</> : null}
     </span>
   );
 }

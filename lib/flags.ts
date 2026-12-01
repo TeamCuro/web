@@ -8,4 +8,6 @@ export const FLAGS = {
   identityChecksLive: false,
   /** Approval step available to senders? While false, the Approved stage is hidden in the check timeline. */
   approvalsEnabled: false,
+  /** /compare: four placeholder slots for artifact images (WEB 11.2) above the table. */
+  compareArtifactSlots: true,
 } as const;
