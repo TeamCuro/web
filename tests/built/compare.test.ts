@@ -38,3 +38,24 @@ test("cost row has a link in every competitor cell", () => {
 test("page says when it was last reviewed", () => {
   assert.match(text(html), /Last reviewed November 2026\./);
 });
+
+test("one h1 with the exact heading", () => {
+  const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1]).replace(/’/g, "'"));
+  assert.deepEqual(h1s, ["Fidura vs cashier's checks, money orders, Zelle, and True Link"]);
+});
+
+test("the three comparison headings are h2", () => {
+  const h2s = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).replace(/’/g, "'"));
+  for (const h of [
+    "Fidura vs. cashier's checks and money orders",
+    "Fidura vs. Venmo and Zelle",
+    "Fidura vs. True Link",
+  ]) {
+    assert.ok(h2s.includes(h), h);
+  }
+});
+
+test("removed phrases are gone", () => {
+  const lower = html.toLowerCase();
+  for (const bad of ["only one built", "p2p", "no recourse", "certified"]) assert.ok(!lower.includes(bad), bad);
+});

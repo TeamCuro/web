@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
@@ -7,11 +8,12 @@ import TrustRow from "@/components/TrustRow";
 import Link from "next/link";
 import ResponsiveTable, { Verdict } from "@/components/ResponsiveTable";
 import TodoMark from "@/components/TodoMark";
+import { PRIVACY_LINE } from "@/lib/messaging";
 import { FLAGS } from "@/lib/flags";
-import { LAST_REVIEWED, OPTIONS, ROWS, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
+import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDERS, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
 
 export const metadata: Metadata = {
-  title: "Fidura vs Cashier's Checks, Zelle, and True Link",
+  title: "Fidura vs Cashier's Checks, Money Orders, Zelle, and True Link",
   description:
     "Compare Fidura with cashier's checks, money orders, Venmo and Zelle, and True Link on cost, verification, approvals, and records.",
 };
@@ -27,6 +29,54 @@ function Sources({ list }: { list?: Source[] }) {
         </a>
       ))}
     </>
+  );
+}
+
+function Compare({
+  id,
+  title,
+  intro,
+  theirsLabel,
+  theirs,
+  ours,
+  cta,
+}: {
+  id: string;
+  title: string;
+  intro: string;
+  theirsLabel: string;
+  theirs: ReactNode[];
+  ours: ReactNode[];
+  cta: ReactNode;
+}) {
+  return (
+    <section className="sec-sm" aria-labelledby={id}>
+      <div className="wrap">
+        <div className="cmpx-sec">
+          <h2 id={id}>{title}</h2>
+          <p className="cmpx-intro">{intro}</p>
+          <div className="cmpx-cols">
+            <div className="cmpx-col">
+              <h3>{theirsLabel}</h3>
+              <ul>
+                {theirs.map((x, i) => (
+                  <li key={i}>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="cmpx-col cmpx-col--us">
+              <h3>Fidura</h3>
+              <ul>
+                {ours.map((x, i) => (
+                  <li key={i}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="cmpx-cta">{cta}</div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -65,7 +115,7 @@ export default function ComparePage() {
               Fidura vs. the alternatives
             </span>
             <h1 className="promise" style={{ maxWidth: "none" }}>
-              How Fidura compares to what you use today.
+              Fidura vs cashier&rsquo;s checks, money orders, Zelle, and True Link
             </h1>
             <p className="lede" style={{ margin: "0 auto" }}>
               The same familiar check, but identity-verified and built with the proof and control the alternatives
@@ -118,13 +168,69 @@ export default function ComparePage() {
           </div>
         </section>
 
+        <Compare
+          id="vs-cashiers"
+          title="Fidura vs. cashier&rsquo;s checks and money orders"
+          intro="The same familiar piece of paper, without the trip or your account details on it."
+          theirsLabel="Cashier&rsquo;s checks and money orders"
+          theirs={[
+            "A trip and a fee every time.",
+            <>
+              Fake cashier&rsquo;s checks are a common scam. <Sources list={[FTC_FAKE_CHECKS]} />
+            </>,
+            <>
+              Lost in the mail means a long wait. <Sources list={[USPS_MONEY_ORDERS]} />
+            </>,
+          ]}
+          ours={[
+            "Print at home. $0 from your bank.",
+            "A code on every check shows it\u2019s real.",
+            PRIVACY_LINE,
+          ]}
+          cta={<RegisterLink persona="general" className="btn btn-action btn-lg">Print your first check free</RegisterLink>}
+        />
+
+        <Compare
+          id="vs-apps"
+          title="Fidura vs. Venmo and Zelle"
+          intro="Payment apps are fine between friends."
+          theirsLabel="Venmo and Zelle"
+          theirs={[
+            "Built for paying people you already know. No co signing or approval rules for money you manage for someone else.",
+            "Payment apps leave approvals, limits, and records for someone else\u2019s money up to you.",
+            "The person you pay needs the same app.",
+          ]}
+          ours={[
+            "Approval rules for money you manage for someone else.",
+            "A record of every payment, and you can export it.",
+            "The person you pay does not need an app. They scan the code.",
+          ]}
+          cta={<Link href="/seniors" className="btn btn-outline btn-lg">See how Fidura works for seniors</Link>}
+        />
+
+        <Compare
+          id="vs-truelink"
+          title="Fidura vs. True Link"
+          intro="The closest option built for this job, but a different tool. True Link is a prepaid card. Fidura sends checks and bank payments."
+          theirsLabel="True Link (prepaid card)"
+          theirs={[
+            <>
+              $12 per month. <Sources list={[TRUE_LINK_FEES]} />
+            </>,
+            <>
+              Not designed for recurring bill pay, rent, or reimbursement.{" "}
+              <TodoMark owner="counsel">verify against True Link&rsquo;s pages</TodoMark>
+            </>,
+          ]}
+          ours={["No monthly fee. $0 from your bank.", "Pays bills, rent, and people by check or bank deposit."]}
+          cta={<Link href="/caregivers" className="btn btn-outline btn-lg">See how approvals work for families</Link>}
+        />
+
         {/* ONE-LINE FRAME */}
         <section className="sec bg-navy">
           <div className="wrap wrap-narrow center" style={{ margin: "0 auto" }}>
             <p className="lede" style={{ color: "var(--fg-on-navy-strong)", margin: 0 }}>
-              Paper checks and money orders mean fraud, delays, and exposed account numbers. Payment apps offer no
-              verification and no recourse. Fidura is the only one built to move the money itself,{" "}
-              <strong style={{ color: "var(--color-white)" }}>verified and controlled.</strong>
+              Fidura moves the money and keeps the proof: verified sender, money set aside first, approvals on record.
             </p>
           </div>
         </section>

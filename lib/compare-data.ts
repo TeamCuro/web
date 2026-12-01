@@ -24,7 +24,7 @@ export type CompareRow = { key: string; label: string; cells: Record<OptionKey, 
 /** Shown near the table title as "Last reviewed <LAST_REVIEWED>." Update when the sourced figures are rechecked. */
 export const LAST_REVIEWED = "November 2026";
 
-const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
+export const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
 // TODO(source): USPS extra-services page not fetched; $5.55 not confirmed against it.
 const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
 // TODO(source): Wells Fargo shows $10 (cashier's check) and $30 (outgoing domestic wire) in search results; the page itself was not fetched and the spec ranges ($10-$15, $25-$40) are not confirmed.
@@ -33,7 +33,9 @@ const VENMO_FEES: Source = { label: "Source: Venmo", href: "https://venmo.com/ab
 // TODO(source): zelle.com returned 403 to the fetch tool; URL is the redirect target of the old zellepay.com FAQ.
 const ZELLE_FEES: Source = { label: "Source: Zelle", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
 // Seen in search results as True Link's own help page showing $12 (other True Link pages show $10).
-const TRUE_LINK_FEES: Source = { label: "Source: True Link", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
+export const TRUE_LINK_FEES: Source = { label: "Source: True Link", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
+
+export const FTC_FAKE_CHECKS: Source = { label: "Source: FTC", href: "https://consumer.ftc.gov/fake-check-scams", verified: true };
 
 /** Bank wire, not a column: shown in the "Other ways people pay" note under the table. */
 export const WIRE_NOTE = { text: "$25\u2013$40", sources: [WELLS_FEES] };
