@@ -8,7 +8,7 @@ import Link from "next/link";
 import ResponsiveTable, { Verdict } from "@/components/ResponsiveTable";
 import TodoMark from "@/components/TodoMark";
 import { FLAGS } from "@/lib/flags";
-import { OPTIONS, ROWS, type Cell } from "@/lib/compare-data";
+import { LAST_REVIEWED, OPTIONS, ROWS, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
 
 export const metadata: Metadata = {
   title: "Fidura vs Cashier's Checks, Zelle, and True Link",
@@ -17,6 +17,18 @@ export const metadata: Metadata = {
 };
 
 const SLOTS = ["Personal check", "Payment app screen", "Money order", "Fidura check"];
+
+function Sources({ list }: { list?: Source[] }) {
+  return (
+    <>
+      {list?.map((src) => (
+        <a className="cmpx-src" key={src.href} href={src.href} target="_blank" rel="noopener noreferrer">
+          {src.label}
+        </a>
+      ))}
+    </>
+  );
+}
 
 function renderCell(c: Cell) {
   const body = c.link && c.text ? <Link href={c.link}>{c.text}</Link> : c.text;
@@ -29,8 +41,14 @@ function renderCell(c: Cell) {
       ) : (
         body
       )}
+      <Sources list={c.sources} />
       {c.todo && <TodoMark owner="product">{c.todo}</TodoMark>}
-      {c.extra && <span className="cmpx-extra">{c.extra.text}</span>}
+      {c.extra && (
+        <span className="cmpx-extra">
+          {c.extra.text}
+          <Sources list={c.extra.sources} />
+        </span>
+      )}
     </>
   );
 }
@@ -71,6 +89,7 @@ export default function ComparePage() {
 
             <div className="cmpx-head">
               <h2 id="compare-table">How Fidura compares, side by side</h2>
+              <p>{`Last reviewed ${LAST_REVIEWED}.`}</p>
             </div>
             <div className="cmpx-table">
               <ResponsiveTable
@@ -92,6 +111,10 @@ export default function ComparePage() {
                 ]}
               />
             </div>
+            <p className="cmpx-note">
+              Other ways people pay: a bank wire is {WIRE_NOTE.text} <Sources list={WIRE_NOTE.sources} />. See every Fidura
+              fee on the <Link href="/pricing">pricing page</Link>.
+            </p>
           </div>
         </section>
 

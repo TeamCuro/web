@@ -26,3 +26,15 @@ test("no empty cells", () => {
   assert.equal(cells.length, 54);
   for (const c of cells) assert.notEqual(text(c[1]), "", "empty td");
 });
+
+test("cost row has a link in every competitor cell", () => {
+  const row = table.match(/<tbody[\s\S]*?<tr>([\s\S]*?)<\/tr>/)?.[1] ?? "";
+  const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+  assert.equal(cells.length, 6);
+  for (const c of cells.slice(1)) assert.match(c, /<a [^>]*href="https:\/\//);
+  assert.match(cells[0], /href="\/pricing"/);
+});
+
+test("page says when it was last reviewed", () => {
+  assert.match(text(html), /Last reviewed November 2026\./);
+});

@@ -21,6 +21,23 @@ export type Cell = {
 export type CompareOption = { key: OptionKey; label: string };
 export type CompareRow = { key: string; label: string; cells: Record<OptionKey, Cell> };
 
+/** Shown near the table title as "Last reviewed <LAST_REVIEWED>." Update when the sourced figures are rechecked. */
+export const LAST_REVIEWED = "November 2026";
+
+const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
+// TODO(source): USPS extra-services page not fetched; $5.55 not confirmed against it.
+const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
+// TODO(source): Wells Fargo shows $10 (cashier's check) and $30 (outgoing domestic wire) in search results; the page itself was not fetched and the spec ranges ($10-$15, $25-$40) are not confirmed.
+const WELLS_FEES: Source = { label: "Source: Wells Fargo fee schedule", href: "https://www.wellsfargo.com/online-banking/service-fees", verified: false };
+const VENMO_FEES: Source = { label: "Source: Venmo", href: "https://venmo.com/about/fees", verified: true };
+// TODO(source): zelle.com returned 403 to the fetch tool; URL is the redirect target of the old zellepay.com FAQ.
+const ZELLE_FEES: Source = { label: "Source: Zelle", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
+// Seen in search results as True Link's own help page showing $12 (other True Link pages show $10).
+const TRUE_LINK_FEES: Source = { label: "Source: True Link", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
+
+/** Bank wire, not a column: shown in the "Other ways people pay" note under the table. */
+export const WIRE_NOTE = { text: "$25\u2013$40", sources: [WELLS_FEES] };
+
 export type OptionKey = "fidura" | "check" | "moneyOrder" | "cashier" | "apps" | "trueLink";
 
 export const OPTIONS: CompareOption[] = [
@@ -44,12 +61,12 @@ export const ROWS: CompareRow[] = [
       fidura: { text: `${formatUsd(BANK_FUNDING_CENTS)} from your bank`, link: "/pricing" },
       check: {
         text: "A check and a stamp",
-        extra: { text: "Mail with proof of delivery, about $5.55 plus a stamp" },
+        extra: { text: "Mail with proof of delivery, about $5.55 plus a stamp", sources: [USPS_EXTRA_SERVICES] },
       },
-      moneyOrder: t("About $2.65"),
-      cashier: t("$10–$15"),
-      apps: t("Free from a bank account"),
-      trueLink: t("$12 per month"),
+      moneyOrder: { text: "About $2.65", sources: [USPS_MONEY_ORDERS] },
+      cashier: { text: "$10–$15", sources: [WELLS_FEES] },
+      apps: { text: "Free from a bank account", sources: [VENMO_FEES, ZELLE_FEES] },
+      trueLink: { text: "$12 per month", sources: [TRUE_LINK_FEES] },
     },
   },
   {

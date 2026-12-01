@@ -1456,6 +1456,7 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .cmpx-slot .todo-mark { font-size: 14px; }
 .cmpx-note { margin: 20px 0 0; font-size: 16px; line-height: 1.5; color: var(--fg-muted); }
 .cmpx-note a, .cmpx-src { color: var(--fg-link); text-decoration: underline; text-underline-offset: 2px; }
+.cmpx-note .cmpx-src { display: inline; margin: 0; font-size: inherit; }
 .cmpx-src { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
 .cmpx-extra { display: block; margin-top: 8px; }
 .cmpx-table .rt-tw { border: 1px solid var(--border-default); border-radius: var(--radius-lg); }
