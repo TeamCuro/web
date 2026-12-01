@@ -59,7 +59,10 @@ test("three support promises appear", () => {
 
 test("home and seniors say A real person answers", () => {
   for (const f of ["index", "seniors"]) {
-    const t = text(readFileSync(`.next/server/app/${f}.html`, "utf8"));
+    const page = readFileSync(`.next/server/app/${f}.html`, "utf8");
+    const main = page.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+    assert.ok(main, `${f} main present`);
+    const t = text(main);
     assert.match(t, /A real person answers/, f);
   }
 });

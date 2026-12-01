@@ -9,6 +9,8 @@ import Link from "next/link";
 import ResponsiveTable, { Verdict } from "@/components/ResponsiveTable";
 import TodoMark from "@/components/TodoMark";
 import { PRIVACY_LINE } from "@/lib/messaging";
+import { SUPPORT_PHONE } from "@/lib/contact";
+import { BANK_FUNDING_CENTS, formatUsd } from "@/lib/pricing";
 import { FLAGS } from "@/lib/flags";
 import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDER_REPLACEMENT, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
 
@@ -83,12 +85,12 @@ function Compare({
   );
 }
 
-function renderCell(c: Cell) {
-  const body = c.link && c.text ? <Link href={c.link}>{c.text}</Link> : c.text;
+function renderCell(c: Cell, good: "yes" | "no", phone?: boolean) {
+  const body = c.link && c.text ? <Link href={c.link}>{c.text}</Link> : phone && c.text ? <a href={SUPPORT_PHONE.href}>{c.text}</a> : c.text;
   return (
     <>
       {c.verdict ? (
-        <Verdict value={c.verdict} sep={c.sep}>
+        <Verdict value={c.verdict} tone={c.verdict === good ? "good" : "bad"} sep={c.sep}>
           {body}
         </Verdict>
       ) : (
@@ -158,7 +160,7 @@ export default function ComparePage() {
                     rows: ROWS.map((r) => ({
                       key: r.key,
                       title: r.label,
-                      cells: Object.fromEntries(OPTIONS.map((o) => [o.key, renderCell(r.cells[o.key])])),
+                      cells: Object.fromEntries(OPTIONS.map((o) => [o.key, renderCell(r.cells[o.key], r.good, r.key === "phone" && o.key === "fidura")])),
                     })),
                   },
                 ]}
@@ -186,7 +188,7 @@ export default function ComparePage() {
             </>,
           ]}
           ours={[
-            "Print at home. $0 from your bank.",
+            `Print at home. ${formatUsd(BANK_FUNDING_CENTS)} from your bank.`,
             "A code on every check shows it\u2019s real.",
             PRIVACY_LINE,
           ]}
@@ -225,7 +227,7 @@ export default function ComparePage() {
               <TodoMark owner="counsel">verify against True Link&rsquo;s pages</TodoMark>
             </>,
           ]}
-          ours={["No monthly fee. $0 from your bank.", "Pays bills, rent, and people by check or bank deposit."]}
+          ours={[`No monthly fee. ${formatUsd(BANK_FUNDING_CENTS)} from your bank.`, "Pays bills, rent, and people by check or bank deposit."]}
           cta={<Link href="/caregivers" className="btn btn-outline btn-lg">See how approvals work for families</Link>}
         />
 

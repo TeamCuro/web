@@ -79,3 +79,20 @@ test("source link names are unique per target and say they open a new tab", () =
   const hrefs = new Set(links.map((l) => l.href));
   assert.ok(byName.size >= hrefs.size);
 });
+
+test("verdict icon and colour follow good or bad, not the word", () => {
+  const rows = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]).filter((r) => /scope="row"/.test(r));
+  for (const r of rows) {
+    const first = [...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)][0][1];
+    if (/rt-verdict/.test(first)) assert.match(first, /class="rt-yes"/, text(r).slice(0, 40));
+  }
+  const acct = rows.find((r) => /account number on it/.test(r)) ?? "";
+  const check = [...acct.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)][1][1];
+  assert.match(check, /class="rt-no"/);
+});
+
+test("Fidura phone support cell links the number with tel:", () => {
+  const row = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]).find((r) => /Phone support/.test(r)) ?? "";
+  const first = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)][0][1];
+  assert.match(first, /<a [^>]*href="tel:\+12562131733"/);
+});

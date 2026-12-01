@@ -20,7 +20,8 @@ export type Cell = {
 };
 
 export type CompareOption = { key: OptionKey; label: string };
-export type CompareRow = { key: string; label: string; cells: Record<OptionKey, Cell> };
+/** `good` is the verdict word that is the good answer for this row (icon and colour follow it, not the word). */
+export type CompareRow = { key: string; label: string; good: "yes" | "no"; cells: Record<OptionKey, Cell> };
 
 /** Shown near the table title as "Last reviewed <LAST_REVIEWED>." Update when the sourced figures are rechecked. */
 export const LAST_REVIEWED = "November 2026";
@@ -30,9 +31,9 @@ export const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", what: "money o
 const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", what: "mail with proof of delivery price", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
 // TODO(source): Wells Fargo shows $10 (cashier's check) and $30 (outgoing domestic wire) in search results; the page itself was not fetched and the spec ranges ($10-$15, $25-$40) are not confirmed.
 const WELLS_FEES: Source = { label: "Source: Wells Fargo fee schedule", what: "cashier’s check fee", href: "https://www.wellsfargo.com/online-banking/service-fees", verified: false };
-const VENMO_FEES: Source = { label: "Source: Venmo", what: "Venmo fees", href: "https://venmo.com/about/fees", verified: true };
+const VENMO_FEES: Source = { label: "Source: Venmo", what: "fees page", href: "https://venmo.com/about/fees", verified: true };
 // TODO(source): zelle.com returned 403 to the fetch tool; URL is the redirect target of the old zellepay.com FAQ.
-const ZELLE_FEES: Source = { label: "Source: Zelle", what: "Zelle fees", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
+const ZELLE_FEES: Source = { label: "Source: Zelle", what: "fees page", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
 // Seen in search results as True Link's own help page showing $12 (other True Link pages show $10).
 export const TRUE_LINK_FEES: Source = { label: "Source: True Link", what: "True Link monthly fee", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
 
@@ -63,6 +64,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "cost",
     label: "What you pay today",
+    good: "yes",
     cells: {
       fidura: { text: `${formatUsd(BANK_FUNDING_CENTS)} from your bank`, link: "/pricing" },
       check: {
@@ -78,6 +80,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "trip",
     label: "Trip to the bank or post office",
+    good: "no",
     cells: {
       fidura: no("Print at home"),
       check: no("Mail it"),
@@ -90,6 +93,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "account",
     label: "Your account number on it",
+    good: "no",
     cells: {
       fidura: no("Never printed"),
       check: yes("on every check", ","),
@@ -102,6 +106,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "sender",
     label: "Sender confirmed",
+    good: "yes",
     cells: {
       fidura: yes("Photo ID and SSN"),
       check: no(),
@@ -114,6 +119,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "approvals",
     label: "Approvals for someone else’s money",
+    good: "yes",
     cells: {
       fidura: yes("Set approval rules"),
       check: no(),
@@ -126,6 +132,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "record",
     label: "Record of every payment",
+    good: "yes",
     cells: {
       fidura: yes("Export it"),
       check: t("Bank statement"),
@@ -138,6 +145,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "account-needed",
     label: "Does the person you pay need an account?",
+    good: "no",
     cells: {
       fidura: no("They scan the code"),
       check: t("A bank, or a cashing fee"),
@@ -150,6 +158,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "lost",
     label: "If it’s lost or stolen",
+    good: "yes",
     cells: {
       fidura: { todo: "confirm lost or stolen handling" },
       check: t("Stop payment, often a fee"),
@@ -162,6 +171,7 @@ export const ROWS: CompareRow[] = [
   {
     key: "phone",
     label: "Phone support",
+    good: "yes",
     cells: {
       fidura: yes(SUPPORT_PHONE.display),
       check: t("Your bank"),

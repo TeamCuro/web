@@ -12,7 +12,7 @@ type Props = {
   groups: Group[];
   cardHeading?: "h3" | "h4";
   flush?: boolean;
-  /** "column" (opt-in): phone cards are one per column, each listing every row. Default "row". */
+  /** "column" (opt-in): phone cards are one per column, each listing every row. Does not render group labels, badges, or sub lines. Default "row". */
   cardAxis?: "row" | "column";
   /** "wide" (opt-in): switch to cards below 1100px instead of 640px, for tables with many columns. */
   breakpoint?: "default" | "wide";
@@ -126,8 +126,19 @@ export default function ResponsiveTable({
   );
 }
 
-export function Verdict({ value, children, sep = "." }: { value: "yes" | "no"; children?: ReactNode; sep?: string }) {
-  const yes = value === "yes";
+/** `value` is the word shown; `tone` picks icon and colour (good = green check, bad = navy X) and defaults to the word. */
+export function Verdict({
+  value,
+  tone,
+  children,
+  sep = ".",
+}: {
+  value: "yes" | "no";
+  tone?: "good" | "bad";
+  children?: ReactNode;
+  sep?: string;
+}) {
+  const yes = (tone ?? (value === "yes" ? "good" : "bad")) === "good";
   return (
     <span className="rt-verdict">
       <span className={yes ? "rt-yes" : "rt-no"}>
@@ -141,7 +152,7 @@ export function Verdict({ value, children, sep = "." }: { value: "yes" | "no"; c
             </>
           )}
         </svg>
-        <b>{yes ? "Yes" : "No"}</b>
+        <b>{value === "yes" ? "Yes" : "No"}</b>
       </span>
       {children ? <>{sep} {children}</> : null}
     </span>
