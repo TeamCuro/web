@@ -3,11 +3,9 @@ import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
-import TrustRow from "@/components/TrustRow";
 import ResponsiveTable from "@/components/ResponsiveTable";
 import JsonLd from "@/components/JsonLd";
 import { faqPageSchema, type FaqItem } from "@/lib/schema";
-import { PRIVACY_LINE } from "@/lib/messaging";
 import {
   CARD_FUNDING_LABEL,
   INSTANT_PAYOUT_LABEL,
@@ -15,41 +13,41 @@ import {
   STANDARD_PAYOUT_CENTS,
   bankFundingFeeCents,
   formatUsd,
+  pricingExamples,
 } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Fidura Pricing: Free Bank Funded Checks, No Monthly Fee",
   description:
-    "Fidura pricing: $0 for bank funded checks and standard bank deposits, 2.9% + $0.30 to fund by debit card, 1.5% for instant pay to a debit card. No monthly fees.",
+    "Fidura pricing: $0 for checks paid from your bank account and standard bank deposits, 2.9% + $0.30 to pay by debit card, instant payout to a debit card (1.5% fee). No monthly fees.",
 };
 
 // Single source for the visible FAQ and the FAQPage JSON-LD; keep them identical.
 const PRICING_FAQ: readonly FaqItem[] = [
   {
     question: "Is there a signup or monthly fee?",
-    answer:
-      "No. There’s no signup fee, no monthly fee, and no subscription. You only pay the per-transaction fees listed above, and only when you choose a card-based or instant option.",
+    answer: "No. There are no subscriptions, monthly fees, or signup fees.",
   },
   {
     question: "Are there any hidden fees?",
-    answer: "No. Every fee is shown before you confirm a payment, so you always see the exact cost up front.",
+    answer: "No. Every fee is shown before you confirm a payment, so you see the exact cost up front.",
   },
   {
-    question: "What’s the cheapest way to send?",
-    answer:
-      "Fund the check from a linked bank account and let the recipient take a standard bank deposit. Both are free, start to finish.",
+    question: "What\u2019s the cheapest way to send?",
+    answer: "Pay from your bank account. Checks paid from your bank account and standard bank deposits are free.",
   },
   {
-    question: "Who pays the instant pay fee?",
-    answer:
-      "The recipient. The 1.5% is deducted from their payment only if they choose instant delivery to a debit card. The standard bank deposit is always free.",
+    question: "Who pays the instant payout fee?",
+    answer: `The person you pay, only if they choose instant payout to a debit card (${INSTANT_PAYOUT_LABEL} fee). It comes out of their payment.`,
   },
   {
     question: "What about physical check delivery?",
     answer:
-      "We’re not publishing that fee yet. When it’s available, you’ll see the exact cost before you confirm the payment.",
+      "We\u2019re not publishing that fee yet. When it\u2019s available, you\u2019ll see the exact cost before you confirm the payment.",
   },
 ];
+
+const EXAMPLES = pricingExamples();
 
 export default function PricingPage() {
   return (
@@ -60,11 +58,17 @@ export default function PricingPage() {
         {/* HERO */}
         <section className="hero" style={{ paddingBottom: 40 }}>
           <div className="wrap wrap-narrow center" style={{ margin: "0 auto" }}>
-            <h1 className="promise" style={{ maxWidth: "none" }}>
+            <h1 className="promise" style={{ maxWidth: "none", marginBottom: 8 }}>
               Pricing
             </h1>
+            <p className="pr-zero" aria-hidden="true">
+              {formatUsd(bankFundingFeeCents())}
+            </p>
+            <p className="pr-zero-line">
+              <span className="rt-sr">{formatUsd(bankFundingFeeCents())} </span>to send a check from your bank.
+            </p>
             <p className="lede" style={{ margin: "0 auto" }}>
-              Send by bank for free. Pay only when using card-based or faster payment options. {PRIVACY_LINE}
+              No subscriptions, no monthly fee, no signup fee. You pay only if you choose a card or an instant option, and you see the exact fee before you confirm.
             </p>
           </div>
         </section>
@@ -73,16 +77,20 @@ export default function PricingPage() {
         <section className="sec-sm" style={{ paddingTop: 8 }}>
           <div className="wrap">
             <h2 className="rt-sr">Pricing at a glance</h2>
-            <div className="hl-row">
-              <div className="hl">
-                <div className="big">$0 to send by bank</div>
-                <p>Bank-funded checks and standard bank deposits are always free.</p>
-              </div>
-              <div className="hl">
-                <div className="big">No subscriptions</div>
-                <p>No monthly plans and no signup fee. You only pay per transaction when you choose a card or instant option.</p>
-              </div>
-            </div>
+            <ul className="pr-ex">
+              {EXAMPLES.map((ex) => (
+                <li className={ex.cheapest ? "pr-card pr-card--best" : "pr-card"} key={ex.key}>
+                  {ex.cheapest && <span className="pr-flag">Cheapest</span>}
+                  <p className="pr-label">{ex.label}</p>
+                  <p className="pr-amt">
+                    {ex.amount}
+                    {ex.amountSuffix && <span className="pr-amt-sfx"> {ex.amountSuffix}</span>}
+                  </p>{" "}
+                  <p className="pr-note">{ex.note}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="pr-advice">Pay from your bank whenever you can. Use a card for speed, or when you can&rsquo;t link a bank.</p>
 
             <ResponsiveTable
               caption="What each way of paying costs"
@@ -177,12 +185,12 @@ export default function PricingPage() {
           <div className="wrap">
             <div className="cta-band">
               <h2>Start sending for free.</h2>
-              <p>Send by bank at no cost, and pay only when you choose a card or instant option.</p>
+              <p>Send from your bank at no cost. Pay only if you choose a card or instant option.</p>
               <div className="cta-row" style={{ justifyContent: "center" }}>
                 <RegisterLink className="btn btn-white btn-lg" />
               </div>
               <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
-              <TrustRow tone="navy" placement="cta_band" />
+              <p className="pr-stripe">Payments processed by Stripe. Fees shown before you confirm.</p>
             </div>
           </div>
         </section>

@@ -14,6 +14,8 @@
     "check:claims:built": "node scripts/check-claims.mjs --built",
     "check:claims:launch": "node scripts/check-claims.mjs --built --launch",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "test": "node --test \"tests/unit/**/*.test.ts\"",
+    "test:built": "node --test \"tests/built/**/*.test.ts\"",
     "start": "next start",
     "lint": "next lint",
     "indexnow": "node scripts/indexnow.mjs"

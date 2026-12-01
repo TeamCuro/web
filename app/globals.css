@@ -907,6 +907,22 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .faq-item { background:#fff; border:1px solid var(--border-default); border-radius:var(--radius-lg); padding:24px 28px; }
 .faq-item h3 { font-size:1.15rem; margin:0 0 8px; color:var(--color-primary); }
 .faq-item p { margin:0; color:var(--fg-3); font-size:18px; line-height:1.6; }
+/* Pricing page: big $0 hero numeral and worked-example cards */
+.pr-zero { font-family:var(--font-heading); font-weight:800; font-size:clamp(5.5rem, 18vw, 9rem); line-height:1; letter-spacing:-.04em; color:var(--color-action); margin:0; }
+.pr-zero-line { font-family:var(--font-heading); font-weight:700; font-size:clamp(1.35rem, 3vw, 1.75rem); line-height:1.25; color:var(--color-primary); margin:8px 0 20px; text-wrap:balance; }
+.pr-ex { list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; }
+.pr-card { position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--border-default); border-radius:var(--radius-lg); padding:26px 24px; box-shadow:var(--shadow-sm); min-width:0; }
+.pr-card--best { border:2px solid var(--color-action); background:var(--color-action-50); padding:25px 23px; }
+.pr-flag { align-self:flex-start; font-family:var(--font-heading); font-weight:700; font-size:14px; line-height:1.3; color:var(--color-action); background:#fff; border:1px solid var(--color-action); border-radius:var(--radius-pill); padding:3px 12px; margin:0 0 12px; }
+.pr-label { font-size:16px; font-weight:600; line-height:1.4; color:var(--fg-3); margin:0 0 12px; min-height:2.8em; }
+.pr-card--best .pr-label { min-height:0; }
+.pr-amt { font-family:var(--font-heading); font-weight:800; font-size:clamp(2.4rem, 4vw, 3rem); line-height:1.05; letter-spacing:-.02em; color:var(--color-primary); margin:0 0 12px; overflow-wrap:anywhere; }
+.pr-amt-sfx { display:block; font-family:var(--font-body); font-weight:600; font-size:16px; letter-spacing:0; line-height:1.4; color:var(--fg-3); margin-top:6px; }
+.pr-note { font-size:16px; line-height:1.5; color:var(--fg-3); margin:auto 0 0; padding-top:4px; }
+.pr-advice { text-align:center; font-family:var(--font-heading); font-weight:600; font-size:1.15rem; line-height:1.4; color:var(--color-primary); margin:0 auto 44px; max-width:640px; text-wrap:balance; }
+.pr-stripe { margin:14px auto 0; font-size:16px; line-height:1.5; color:var(--fg-on-navy); }
+@media (max-width:1100px){ .pr-ex { grid-template-columns:repeat(2, minmax(0, 1fr)); } .pr-label { min-height:0; } }
+@media (max-width:560px){ .pr-ex { grid-template-columns:1fr; } }
 .fees-note { text-align:center; color:var(--fg-muted); font-size:16px; margin-top:24px; font-family:var(--font-body); }
 @media (max-width:760px){ .hl-row { grid-template-columns:1fr; } }
 
