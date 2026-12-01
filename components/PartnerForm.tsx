@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitPartnerLead } from "@/lib/formsubmit";
 import { CLIENT_RANGES, PARTNER_BOOKING_URL, PARTNER_ROLES, US_STATES } from "@/lib/partners";
 import TodoMark from "./TodoMark";
 import { emailOk, phoneOk, FieldError, FormNote, Opt, Req, ErrorSummary, useFormErrors, type FormErrors } from "./formA11y";
 
-const ORDER = ["name", "company", "role", "state", "clients", "email", "phone", "tos"] as const;
+const ORDER = ["name", "company", "role", "state", "email", "phone", "tos"] as const;
 
 function validate(data: FormData): FormErrors {
   const errs: FormErrors = {};
@@ -29,7 +29,12 @@ export default function PartnerForm() {
   const uid = useId();
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [formError, setFormError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
   const { errors, summary, attempt, check, onChange, fieldProps, id, helpId, errId } = useFormErrors(uid, ORDER, validate);
+
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,7 +67,7 @@ export default function PartnerForm() {
 
   if (status === "sent") {
     return (
-      <div className="pf-success" role="status" style={{ display: "block" }}>
+      <div className="pf-success" role="status" ref={successRef} tabIndex={-1} style={{ display: "block" }}>
         <strong>Thanks, we&rsquo;ll be in touch.</strong>
         <p>Your details are on their way to our partnerships team. Expect a call or email within one business day.</p>
         <div className="pf-book">
@@ -86,7 +91,7 @@ export default function PartnerForm() {
         <FormNote />
         <ErrorSummary errors={summary} order={ORDER} attempt={attempt} uid={uid} />
       </div>
-      <div className="pf-two">
+      <div className="pf-two pf-two--align">
         <div className="pf-row">
           <label htmlFor={id("name")}>
             Name <Req />

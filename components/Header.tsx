@@ -129,10 +129,9 @@ export default function Header({
   function ctaClick(after?: () => void) {
     return (event: MouseEvent<HTMLAnchorElement>) => {
       after?.();
-      if (!onCtaClick) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      onCtaClick();
+      onCtaClick?.();
     };
   }
 
