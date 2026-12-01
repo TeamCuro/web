@@ -838,7 +838,11 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .pf-row > label { font-family:var(--font-heading); font-weight:700; font-size:16px; color:#fff; }
 .pf-row input[type=text], .pf-row input[type=email], .pf-row input[type=tel] { min-height:52px; border-radius:8px; border:1px solid #A3BBCF; background:rgba(255,255,255,.06); color:#fff; padding:0 14px; font-family:var(--font-body); font-size:18px; }
 .pf-row input::placeholder { color:#7f95a9; }
-.pf-row input:focus { border-color:#4ade80; }
+.pf-row select { min-height:52px; width:100%; border-radius:8px; border:1px solid #A3BBCF; background-color:#0d3558; color:#fff; padding:0 14px; font-family:var(--font-body); font-size:18px; }
+.pf-row select option { color:var(--fg-1); background:#fff; }
+.partner-form .opt { color:#b8c6d4; }
+.pf-row input:focus, .pf-row select:focus { border-color:#4ade80; }
+.pf-row select[aria-invalid="true"] { border:2px solid #ffb3b3; background-color:#3a2a3d; }
 .pf-row input[aria-invalid="true"] { border:2px solid #ffb3b3; background:rgba(235,87,87,.10); }
 .pf-check { display:flex; gap:10px; align-items:flex-start; }
 .pf-check, .cf-check { min-height: 44px; }
@@ -851,6 +855,8 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .pf-success { display:none; max-width:540px; margin:0 auto; background:rgba(39,174,96,.12); border:1px solid rgba(39,174,96,.5); border-radius:14px; padding:28px; text-align:center; }
 .pf-success strong { display:block; font-family:var(--font-heading); font-size:1.35rem; color:#fff; margin-bottom:8px; }
 .pf-success p { color:#cdeada; font-family:var(--font-body); margin:0; }
+.pf-book { margin-top:20px; }
+.pf-success .todo-mark { color:#fff; border-color:#A3BBCF; }
 @media (max-width:600px){ .pf-two { grid-template-columns:1fr; } .partner-form .btn { justify-self:stretch; white-space:normal; } }
 /* Referral modal */
 .modal-overlay { position:fixed; inset:0; background:rgba(3,17,31,.66); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; padding:24px; z-index:200; }

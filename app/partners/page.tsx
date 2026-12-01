@@ -314,13 +314,13 @@ export default function PartnersPage() {
         </section>
 
         {/* CTA BAND */}
-        <section className="sec-sm">
+        <section className="sec-sm" id="partner-form">
           <div className="wrap">
             <div className="cta-band">
-              <h2>Let&rsquo;s build a referral relationship.</h2>
+              <h2>Start a partner conversation</h2>
               <p>
-                Elder-law / POA attorneys, CPAs, and community banks &amp; credit unions are our primary partner
-                channel. Tell us about your clients and we&rsquo;ll take it from there.
+                Tell us who you serve. We&rsquo;ll reply within one business day, and you can book a call right
+                after you send this.
               </p>
               <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
               <TrustRow tone="navy" placement="cta_band" />

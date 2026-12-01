@@ -2,6 +2,21 @@ const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/0419ebb025863ab88db0f5f6
 
 export type FormSubmitResult = { ok: true } | { ok: false; message: string };
 
+/** Partner lead with clearly named keys so each answer appears as its own line in the FormSubmit email. */
+export interface PartnerLead {
+  name: string;
+  company: string;
+  role: string;
+  state: string;
+  approximate_clients: string;
+  email: string;
+  phone: string;
+}
+
+export function submitPartnerLead(lead: PartnerLead): Promise<FormSubmitResult> {
+  return submitLead({ ...lead, _subject: "New Fidura Partner Inquiry" });
+}
+
 /**
  * Shared FormSubmit.co integration used by every lead form on the site
  * (waitlist, contact, partner). FormSubmit's ajax endpoint returns

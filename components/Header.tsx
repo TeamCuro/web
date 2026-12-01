@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { MenuIcon, CloseIcon } from "./icons";
 import PhoneLink from "./PhoneLink";
@@ -125,12 +125,19 @@ export default function Header({
     };
   }, [open]);
 
-  const cta = onCtaClick ? (
-    <button type="button" className="btn btn-primary btn-sm" onClick={onCtaClick}>
-      {ctaLabel}
-    </button>
-  ) : (
-    <a className="btn btn-primary btn-sm" href={ctaHref}>
+  // With onCtaClick the CTA stays a real link (works without JS); a plain click is intercepted to run the handler.
+  function ctaClick(after?: () => void) {
+    return (event: MouseEvent<HTMLAnchorElement>) => {
+      after?.();
+      if (!onCtaClick) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      onCtaClick();
+    };
+  }
+
+  const cta = (
+    <a className="btn btn-primary btn-sm" href={ctaHref} onClick={onCtaClick ? ctaClick() : undefined}>
       {ctaLabel}
     </a>
   );
@@ -201,22 +208,9 @@ export default function Header({
           </ul>
           <div className="nav-right">
             <PhoneLink placement="mobile_menu" block />
-            {onCtaClick ? (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setOpen(false);
-                  onCtaClick();
-                }}
-              >
-                {ctaLabel}
-              </button>
-            ) : (
-              <a className="btn btn-primary" href={ctaHref} onClick={() => setOpen(false)}>
-                {ctaLabel}
-              </a>
-            )}
+            <a className="btn btn-primary" href={ctaHref} onClick={onCtaClick ? ctaClick(() => setOpen(false)) : () => setOpen(false)}>
+              {ctaLabel}
+            </a>
             <a className="btn btn-outline" href={SIGN_IN_URL} onClick={() => setOpen(false)}>
               Sign in
             </a>
