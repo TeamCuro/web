@@ -14,6 +14,7 @@ import { FLAGS } from "@/lib/flags";
 import type { Metadata } from "next";
 import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import { SUPPORT_PHONE } from "@/lib/contact";
+import { SUPPORT_PROMISES } from "@/lib/support";
 import FeaturePhone from "@/components/home/FeaturePhone";
 import HomeFaq from "@/components/home/HomeFaq";
 import FounderNote from "@/components/home/FounderNote";
@@ -279,7 +280,7 @@ export default function Home() {
                 </span>
                 <h3>A real person to call<span className="sr-only">:</span></h3>
                 <p>
-                  <FeaturePhone />, {SUPPORT_PHONE.hours}. A real person answers.
+                  <FeaturePhone />, {SUPPORT_PHONE.hours}. {SUPPORT_PROMISES.realPerson}.
                 </p>
               </div>
             </div>
@@ -474,7 +475,7 @@ export default function Home() {
               <h2>Ready to send your first check?</h2>
               <p>
                 Send your first check free from your bank account. Questions first? Call{" "}
-                <FeaturePhone placement="cta_band" className="hm-close-phone" />. A real person answers.
+                <FeaturePhone placement="cta_band" className="hm-close-phone" />. {SUPPORT_PROMISES.realPerson}.
               </p>
               <div className="hm-close-row">
                 <RegisterLink className="btn btn-white btn-lg" />

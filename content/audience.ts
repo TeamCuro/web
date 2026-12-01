@@ -1,5 +1,6 @@
 import type { TodoOwner } from "@/components/TodoMark";
 import { PRIVACY_LINE } from "@/lib/messaging";
+import { SUPPORT_PROMISES } from "@/lib/support";
 
 // Copy for the /caregivers and /seniors pages. Edit strings here, not in page code.
 
@@ -45,7 +46,7 @@ export const CAREGIVERS = {
     recordItem: "Every payment has a record you can export for your attorney and CPA.",
     recordTodo: "export format and contents to confirm",
     // TODO(ops): staffed phone hours confirmation
-    phoneBefore: "A real person answers at ",
+    phoneBefore: `${SUPPORT_PROMISES.realPerson} at `,
     phoneAfter: ", ",
     phoneEnd: ".",
     // COUNSEL: C07 (safe and legitimate question; no tax authority mention)

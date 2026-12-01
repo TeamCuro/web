@@ -11,6 +11,7 @@ import { FiduraCheck } from "@/components/home/HeroCheck";
 import AudienceFaq from "@/components/AudienceFaq";
 import { SENIORS, SENIOR_FAQ } from "@/content/audience";
 import { SUPPORT_PHONE } from "@/lib/contact";
+import { SUPPORT_PROMISES } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: SENIORS.meta.title,
@@ -57,7 +58,7 @@ export default function SeniorsPage() {
                 <p className="call-line">
                   {SENIORS.hero.callBefore}
                   <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
-                  {SENIORS.hero.callAfter}
+                  {SENIORS.hero.callAfter} {SUPPORT_PROMISES.realPerson}.
                 </p>
                 <ul className="hero-trust" role="list" aria-label="Why you can trust Fidura">
                   <li>

@@ -6,11 +6,12 @@ import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
 import { SIGN_IN_URL } from "@/lib/register";
+import { SUPPORT_PROMISES } from "@/lib/support";
 import { contactPageSchema } from "@/lib/schema";
 
 const TITLE = "Contact Fidura: Call (256) 213-1733 or Email Support";
 const DESCRIPTION =
-  `Contact Fidura by phone at (256) 213-1733, Mon-Fri 8am-8pm ET, or email ${SUPPORT_EMAIL.address}. A real person answers.`;
+  `Contact Fidura by phone at (256) 213-1733, Mon-Fri 8am-8pm ET, or email ${SUPPORT_EMAIL.address}. ${SUPPORT_PROMISES.realPerson}.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -59,7 +60,7 @@ export default function ContactPage() {
                         {SUPPORT_EMAIL.address}
                       </a>
                       <br />
-                      We reply within one business day.
+                      {SUPPORT_PROMISES.replyTime}.
                     </p>
                   </div>
                 </div>
@@ -81,7 +82,7 @@ export default function ContactPage() {
                         {SUPPORT_PHONE.display}
                       </a>
                       <br />
-                      A real person answers, {SUPPORT_PHONE.hours}.
+                      {SUPPORT_PROMISES.realPerson}, {SUPPORT_PHONE.hours}.
                     </p>
                   </div>
                 </div>
@@ -122,6 +123,17 @@ export default function ContactPage() {
 
               {/* RIGHT: general inquiry form */}
               <div className="form-card">
+                <div className="cf-verify">
+                  <p>
+                    Not sure a message is really from Fidura? <Link href="/security">Here&rsquo;s how to check</Link>.
+                    We will never ask for your password or verification code.
+                  </p>
+                  <ul className="cf-promises" role="list">
+                    <li>{SUPPORT_PROMISES.realPerson}.</li>
+                    <li>{SUPPORT_PROMISES.replyTime}.</li>
+                    <li>{SUPPORT_PROMISES.accessibility} (choose it as your topic)</li>
+                  </ul>
+                </div>
                 <ContactForm />
               </div>
             </div>

@@ -45,3 +45,21 @@ test("topic options use 'and'", () => {
   const sel = html.match(/<select\b[\s\S]*?<\/select>/)?.[0] ?? "";
   assert.ok(sel && !sel.includes("&amp;"), "no ampersand in options");
 });
+
+test("verification line links to /security", () => {
+  assert.match(html, /<a [^>]*href="\/security"[^>]*>Here(?:&#x27;|&#39;|'|’)s how to check<\/a>/);
+  assert.match(plain, /We will never ask for your password or verification code\./);
+});
+
+test("three support promises appear", () => {
+  assert.match(plain, /A real person answers\./);
+  assert.match(plain, /We reply within one business day\./);
+  assert.match(plain, /Accessibility help \(choose it as your topic\)/);
+});
+
+test("home and seniors say A real person answers", () => {
+  for (const f of ["index", "seniors"]) {
+    const t = text(readFileSync(`.next/server/app/${f}.html`, "utf8"));
+    assert.match(t, /A real person answers/, f);
+  }
+});

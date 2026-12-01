@@ -4,9 +4,9 @@
 // Value = last significant content change (ISO 8601). Bump it only when the page's visible
 // content changes meaningfully, not for metadata or refactor edits.
 export const ROUTE_LAST_MODIFIED = {
-  "": "2026-11-29T12:00:00+05:00",
-  "/caregivers": "2026-11-30T12:00:00+05:00",
-  "/seniors": "2026-11-30T12:00:00+05:00",
+  "": "2026-12-01T12:00:00+05:00",
+  "/caregivers": "2026-12-01T12:00:00+05:00",
+  "/seniors": "2026-12-01T12:00:00+05:00",
   "/compare": "2026-12-01T12:00:00+05:00",
   "/partners": "2026-12-01T12:00:00+05:00",
   "/pricing": "2026-12-01T12:00:00+05:00",

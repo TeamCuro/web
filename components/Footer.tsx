@@ -2,6 +2,7 @@ import Link from "next/link";
 import PhoneLink from "./PhoneLink";
 import { SECURITY_LINE } from "@/lib/trust";
 import { SUPPORT_EMAIL } from "@/lib/contact";
+import { SUPPORT_PROMISES } from "@/lib/support";
 import { FACT_BLOCK } from "@/lib/factBlock";
 import { isLive } from "@/lib/routes";
 import { POSITIONING_LINE_SHORT } from "@/lib/messaging";
@@ -83,7 +84,7 @@ export default function Footer() {
                 <a href={SUPPORT_EMAIL.href}>{SUPPORT_EMAIL.address}</a>
               </li>
             </ul>
-            <p className="footer-note">A real person answers. We reply within one business day.</p>
+            <p className="footer-note">{SUPPORT_PROMISES.realPerson}. {SUPPORT_PROMISES.replyTime}.</p>
             <ul>
               <li>
                 <Link href="/contact">Contact page</Link>

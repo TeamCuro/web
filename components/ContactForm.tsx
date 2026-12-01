@@ -4,9 +4,10 @@ import { useId, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitLead } from "@/lib/formsubmit";
 import { SUPPORT_PHONE } from "@/lib/contact";
+import { SUPPORT_PROMISES } from "@/lib/support";
 import { emailOk, phoneOk, FieldError, FormNote, Opt, Req, ErrorSummary, useFormErrors, type FormErrors } from "./formA11y";
 
-const TOPICS = ["General question", "Billing and payments", "Accessibility help", "Media and press", "Something else"];
+const TOPICS = ["General question", "Billing and payments", SUPPORT_PROMISES.accessibility, "Media and press", "Something else"];
 
 const ORDER = ["name", "email", "phone", "topic", "message", "consent"] as const;
 
