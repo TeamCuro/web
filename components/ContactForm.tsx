@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitLead } from "@/lib/formsubmit";
 import { SUPPORT_PHONE } from "@/lib/contact";
@@ -36,7 +36,12 @@ export default function ContactForm() {
   const uid = useId();
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [formError, setFormError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
   const { errors, summary, attempt, check, onChange, fieldProps, id, helpId, errId } = useFormErrors(uid, ORDER, validate);
+
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +72,7 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="cf-success" role="status" style={{ display: "block" }}>
+      <div className="cf-success" role="status" ref={successRef} tabIndex={-1} style={{ display: "block" }}>
         <strong>Thanks! Your message is on its way.</strong>
         <p>We&rsquo;ll get back to you within one business day. For anything urgent, call {SUPPORT_PHONE.display}.</p>
       </div>
