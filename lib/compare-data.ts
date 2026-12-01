@@ -2,7 +2,8 @@
 import { SUPPORT_PHONE } from "./contact";
 import { BANK_FUNDING_CENTS, formatUsd } from "./pricing";
 
-export type Source = { label: string; href: string; verified: boolean };
+/** `what` is read by screen readers after the visible label so every source link has a distinct name. */
+export type Source = { label: string; what: string; href: string; verified: boolean };
 
 export type Cell = {
   /** Leading Yes/No shown with an icon and the word (never color alone). */
@@ -24,21 +25,24 @@ export type CompareRow = { key: string; label: string; cells: Record<OptionKey, 
 /** Shown near the table title as "Last reviewed <LAST_REVIEWED>." Update when the sourced figures are rechecked. */
 export const LAST_REVIEWED = "November 2026";
 
-export const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
+export const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", what: "money order price", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
 // TODO(source): USPS extra-services page not fetched; $5.55 not confirmed against it.
-const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
+const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", what: "mail with proof of delivery price", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
 // TODO(source): Wells Fargo shows $10 (cashier's check) and $30 (outgoing domestic wire) in search results; the page itself was not fetched and the spec ranges ($10-$15, $25-$40) are not confirmed.
-const WELLS_FEES: Source = { label: "Source: Wells Fargo fee schedule", href: "https://www.wellsfargo.com/online-banking/service-fees", verified: false };
-const VENMO_FEES: Source = { label: "Source: Venmo", href: "https://venmo.com/about/fees", verified: true };
+const WELLS_FEES: Source = { label: "Source: Wells Fargo fee schedule", what: "cashier’s check fee", href: "https://www.wellsfargo.com/online-banking/service-fees", verified: false };
+const VENMO_FEES: Source = { label: "Source: Venmo", what: "Venmo fees", href: "https://venmo.com/about/fees", verified: true };
 // TODO(source): zelle.com returned 403 to the fetch tool; URL is the redirect target of the old zellepay.com FAQ.
-const ZELLE_FEES: Source = { label: "Source: Zelle", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
+const ZELLE_FEES: Source = { label: "Source: Zelle", what: "Zelle fees", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
 // Seen in search results as True Link's own help page showing $12 (other True Link pages show $10).
-export const TRUE_LINK_FEES: Source = { label: "Source: True Link", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
+export const TRUE_LINK_FEES: Source = { label: "Source: True Link", what: "True Link monthly fee", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
 
-export const FTC_FAKE_CHECKS: Source = { label: "Source: FTC", href: "https://consumer.ftc.gov/fake-check-scams", verified: true };
+export const FTC_FAKE_CHECKS: Source = { label: "Source: FTC", what: "fake cashier’s check scams", href: "https://consumer.ftc.gov/fake-check-scams", verified: true };
+
+export const USPS_MONEY_ORDER_REPLACEMENT: Source = { ...USPS_MONEY_ORDERS, what: "money order replacement" };
+const WELLS_WIRE: Source = { ...WELLS_FEES, what: "bank wire fee" };
 
 /** Bank wire, not a column: shown in the "Other ways people pay" note under the table. */
-export const WIRE_NOTE = { text: "$25\u2013$40", sources: [WELLS_FEES] };
+export const WIRE_NOTE = { text: "$25\u2013$40", sources: [WELLS_WIRE] };
 
 export type OptionKey = "fidura" | "check" | "moneyOrder" | "cashier" | "apps" | "trueLink";
 

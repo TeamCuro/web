@@ -10,7 +10,7 @@ import ResponsiveTable, { Verdict } from "@/components/ResponsiveTable";
 import TodoMark from "@/components/TodoMark";
 import { PRIVACY_LINE } from "@/lib/messaging";
 import { FLAGS } from "@/lib/flags";
-import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDERS, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
+import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDER_REPLACEMENT, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
 
 export const metadata: Metadata = {
   title: "Fidura vs Cashier's Checks, Money Orders, Zelle, and True Link",
@@ -26,6 +26,9 @@ function Sources({ list }: { list?: Source[] }) {
       {list?.map((src) => (
         <a className="cmpx-src" key={src.href} href={src.href} target="_blank" rel="noopener noreferrer">
           {src.label}
+          <span className="rt-sr">
+            , {src.what} (opens in new tab)
+          </span>
         </a>
       ))}
     </>
@@ -147,7 +150,7 @@ export default function ComparePage() {
                 cardHeading="h3"
                 cardAxis="column"
                 breakpoint="wide"
-                caption="Fidura compared with a personal check, money order, cashier\u2019s check, Venmo and Zelle, and True Link"
+                caption="Fidura compared with a personal check, money order, cashier’s check, Venmo and Zelle, and True Link"
                 rowHeader="Feature"
                 columns={OPTIONS.map((o) => ({ key: o.key, label: o.label, emphasis: o.key === "fidura" }))}
                 groups={[
@@ -179,7 +182,7 @@ export default function ComparePage() {
               Fake cashier&rsquo;s checks are a common scam. <Sources list={[FTC_FAKE_CHECKS]} />
             </>,
             <>
-              Lost in the mail means a long wait. <Sources list={[USPS_MONEY_ORDERS]} />
+              Lost in the mail means a long wait. <Sources list={[USPS_MONEY_ORDER_REPLACEMENT]} />
             </>,
           ]}
           ours={[

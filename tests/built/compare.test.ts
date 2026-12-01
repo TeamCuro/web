@@ -59,3 +59,23 @@ test("removed phrases are gone", () => {
   const lower = html.toLowerCase();
   for (const bad of ["only one built", "p2p", "no recourse", "certified"]) assert.ok(!lower.includes(bad), bad);
 });
+
+test("no literal unicode escapes leak into the page", () => {
+  assert.ok(!html.includes("\\u20"), "literal \\u20 found");
+});
+
+test("source link names are unique per target and say they open a new tab", () => {
+  const links = [...html.matchAll(/<a [^>]*class="cmpx-src"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
+    href: m[1],
+    name: text(m[2]),
+  }));
+  assert.ok(links.length >= 8);
+  const byName = new Map<string, string>();
+  for (const l of links) {
+    assert.match(l.name, /\(opens in new tab\)$/);
+    assert.equal(byName.get(l.name) ?? l.href, l.href, `name reused for different targets: ${l.name}`);
+    byName.set(l.name, l.href);
+  }
+  const hrefs = new Set(links.map((l) => l.href));
+  assert.ok(byName.size >= hrefs.size);
+});
