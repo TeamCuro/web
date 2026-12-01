@@ -5,7 +5,11 @@ import TrustRow from "@/components/TrustRow";
 import PartnerForm from "@/components/PartnerForm";
 import PartnerNav from "@/components/PartnerNav";
 import { PARTNERS_OG_IMAGE, socialImage } from "@/lib/seo";
+import Link from "next/link";
+import TodoMark from "@/components/TodoMark";
 import { PRIVACY_LINE } from "@/lib/messaging";
+import { PARTNER_CONTACT, REFERRAL_TERMS } from "@/lib/partners";
+import { PARTNER_RESOURCES } from "@/lib/partner-resources";
 
 export const metadata: Metadata = {
   title: "Partner Program for Attorneys, CPAs, and Banks | Fidura",
@@ -110,7 +114,7 @@ export default function PartnersPage() {
                   </li>
                   <li>
                     <CheckSvg />
-                    Role-based approvals and thresholds give you a defensible trail for the file.
+                    Configurable, multi-level approvals and an audit trail give you a defensible record for the file.
                   </li>
                   <li>
                     <CheckSvg />
@@ -205,6 +209,83 @@ export default function PartnersPage() {
           </div>
         </section>
 
+        {/* WHAT PARTNERS GET */}
+        <section className="sec" id="partners-get">
+          <div className="wrap">
+            <div className="sec-head" style={{ marginBottom: 44 }}>
+              <span className="eyebrow">For referral partners</span>
+              <h2>What partners get</h2>
+              <p>Everything you need to refer a client</p>
+            </div>
+            <ul className="pg-grid">
+              <li className="pg-card">
+                <span className="pg-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    <path d="M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <h3>A co-branded link</h3>
+                <p>Clients you send land on a page with your name and go straight to sign-up.</p>
+              </li>
+              <li className="pg-card">
+                <span className="pg-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                    <path d="M7 11h6M7 14h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <h3>A printed hand-off card</h3>
+                <p>A card you can hand a client at the end of a meeting.</p>
+                <div className="pg-art">
+                  <TodoMark owner="product">hand-off card art from WEB 11.2</TodoMark>
+                </div>
+              </li>
+              <li className="pg-card">
+                <span className="pg-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                    <path d="M3 8l9 6 9-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <h3>A co-marketing kit</h3>
+                <p>Email copy, a one-page explainer and a newsletter blurb, as web pages.</p>
+              </li>
+              <li className="pg-card">
+                <span className="pg-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M7 3h8l4 4v14H7z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    <path d="M10 12h6M10 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <h3>Clear referral terms</h3>
+                {REFERRAL_TERMS ? (
+                  <p>{REFERRAL_TERMS}</p>
+                ) : (
+                  <p>
+                    <TodoMark owner="partner">referral terms, Billy to confirm</TodoMark>
+                  </p>
+                )}
+              </li>
+            </ul>
+            <div className="pg-contact">
+              {PARTNER_CONTACT ? (
+                <>
+                  <p className="pg-contact-name">{PARTNER_CONTACT.name}, partnerships</p>
+                  <p className="pg-contact-role">{PARTNER_CONTACT.role}</p>
+                  <p className="pg-contact-lines">
+                    <a href={`tel:${PARTNER_CONTACT.phone.replace(/[^0-9+]/g, "")}`}>{PARTNER_CONTACT.phone}</a>
+                    <span aria-hidden="true"> &middot; </span>
+                    <a href={`mailto:${PARTNER_CONTACT.email}`}>{PARTNER_CONTACT.email}</a>
+                  </p>
+                </>
+              ) : (
+                <TodoMark owner="partner">named partner contact and phone, shown only once the line is staffed</TodoMark>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* HOW THE PARTNERSHIP WORKS */}
         <section className="sec" id="refer">
           <div className="wrap">
@@ -257,12 +338,33 @@ export default function PartnersPage() {
               <div className="script-card">
                 <p className="s-label">Suggested language</p>
                 <blockquote>
-                  &ldquo;Fidura lets you move money on someone else&rsquo;s behalf with approvals, verified
-                  identity, and an audit-ready record on every payment, so there&rsquo;s a clean trail for me and
-                  for the CPA when we review it.&rdquo;
+                  &ldquo;For paying your mother&rsquo;s bills, I recommend Fidura. You set approval rules, every
+                  payment has a record I can review, and her account number never appears on the check.&rdquo;
                 </blockquote>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* PARTNER RESOURCES */}
+        <section className="sec">
+          <div className="wrap">
+            <div className="sec-head" style={{ marginBottom: 32 }}>
+              <span className="eyebrow">Partner resources</span>
+              <h2>Read before you refer.</h2>
+            </div>
+            <ul className="pg-res">
+              {PARTNER_RESOURCES.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href}>
+                    <span>{r.title}</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
