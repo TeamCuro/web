@@ -14,6 +14,8 @@ type Props = {
   flush?: boolean;
   /** "column" (opt-in): phone cards are one per column, each listing every row. Does not render group labels, badges, or sub lines. Default "row". */
   cardAxis?: "row" | "column";
+  /** Optional prefix for links that move focus to a column card heading. */
+  cardIdPrefix?: string;
   /** "wide" (opt-in): switch to cards below 1100px instead of 640px, for tables with many columns. */
   breakpoint?: "default" | "wide";
 };
@@ -27,6 +29,7 @@ export default function ResponsiveTable({
   cardHeading = "h3",
   flush = false,
   cardAxis = "row",
+  cardIdPrefix,
   breakpoint = "default",
 }: Props) {
   const Heading = cardHeading;
@@ -85,7 +88,9 @@ export default function ResponsiveTable({
           {cardAxis === "column"
             ? columns.map((c) => (
                 <li className={c.emphasis ? "rt-card rt-card--us" : "rt-card"} key={c.key}>
-                  <Heading>{c.label}</Heading>
+                  <Heading id={cardIdPrefix ? `${cardIdPrefix}-${c.key}` : undefined} tabIndex={cardIdPrefix ? -1 : undefined}>
+                    {c.label}
+                  </Heading>
                   <dl>
                     {groups.flatMap((g) =>
                       g.rows.map((r) => (

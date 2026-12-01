@@ -1,6 +1,8 @@
 // /compare table data (FE-154). The page renders from this file; change copy here only.
 import { SUPPORT_PHONE } from "./contact";
 import { BANK_FUNDING_CENTS, formatUsd } from "./pricing";
+import { FLAGS } from "./flags";
+import { isApproved } from "@/content/gated";
 
 /** `what` is read by screen readers after the visible label so every source link has a distinct name. */
 export type Source = { label: string; what: string; href: string; verified: boolean };
@@ -13,10 +15,7 @@ export type Cell = {
   text?: string;
   /** Internal link on the cell text. */
   link?: string;
-  /** Product still has to confirm this cell; the page shows a visible TODO marker. */
-  todo?: string;
   sources?: Source[];
-  extra?: { text: string; sources?: Source[] };
 };
 
 export type CompareOption = { key: OptionKey; label: string };
@@ -26,24 +25,18 @@ export type CompareRow = { key: string; label: string; good: "yes" | "no"; cells
 /** Shown near the table title as "Last reviewed <LAST_REVIEWED>." Update when the sourced figures are rechecked. */
 export const LAST_REVIEWED = "November 2026";
 
-export const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", what: "money order price", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
-// TODO(source): USPS extra-services page not fetched; $5.55 not confirmed against it.
-const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", what: "mail with proof of delivery price", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: false };
-// TODO(source): Wells Fargo shows $10 (cashier's check) and $30 (outgoing domestic wire) in search results; the page itself was not fetched and the spec ranges ($10-$15, $25-$40) are not confirmed.
-const WELLS_FEES: Source = { label: "Source: Wells Fargo fee schedule", what: "cashier’s check fee", href: "https://www.wellsfargo.com/online-banking/service-fees", verified: false };
-const VENMO_FEES: Source = { label: "Source: Venmo", what: "fees page", href: "https://venmo.com/about/fees", verified: true };
-// TODO(source): zelle.com returned 403 to the fetch tool; URL is the redirect target of the old zellepay.com FAQ.
-const ZELLE_FEES: Source = { label: "Source: Zelle", what: "fees page", href: "https://www.zelle.com/faq/are-there-fees-using-zelle", verified: false };
-// Seen in search results as True Link's own help page showing $12 (other True Link pages show $10).
-export const TRUE_LINK_FEES: Source = { label: "Source: True Link", what: "True Link monthly fee", href: "https://help.truelinkfinancial.com/article/27-true-link-card-fees", verified: true };
+const USPS_MONEY_ORDERS: Source = { label: "Source: USPS", what: "money order pricing and replacement", href: "https://www.usps.com/shop/money-orders.htm", verified: true };
+const USPS_EXTRA_SERVICES: Source = { label: "Source: USPS", what: "mailing services and fees", href: "https://www.usps.com/ship/insurance-extra-services.htm", verified: true };
+const WELLS_FEES: Source = { label: "Source: Wells Fargo", what: "cashier’s check fees and ordering", href: "https://www.wellsfargo.com/online-banking/service-fees/", verified: true };
+const VENMO_FEES: Source = { label: "Source: Venmo", what: "fees page", href: "https://venmo.com/resources/our-fees", verified: true };
+const ZELLE_FEES: Source = { label: "Source: Zelle", what: "fees page", href: "https://www.zelle.com/faq/are-there-any-fees-send-money-using-zelle", verified: true };
+export const TRUE_LINK_FEES: Source = { label: "Source: True Link", what: "prepaid card fees by plan", href: "https://www.truelinkfinancial.com/prepaid-card/schedule-of-fees-and-charges", verified: true };
 
 export const FTC_FAKE_CHECKS: Source = { label: "Source: FTC", what: "fake cashier’s check scams", href: "https://consumer.ftc.gov/fake-check-scams", verified: true };
 
-export const USPS_MONEY_ORDER_REPLACEMENT: Source = { ...USPS_MONEY_ORDERS, what: "money order replacement" };
-const WELLS_WIRE: Source = { ...WELLS_FEES, what: "bank wire fee" };
-
-/** Bank wire, not a column: shown in the "Other ways people pay" note under the table. */
-export const WIRE_NOTE = { text: "$25\u2013$40", sources: [WELLS_WIRE] };
+export const USPS_MONEY_ORDER_REPLACEMENT = USPS_MONEY_ORDERS;
+export const ZELLE_ENROLLMENT: Source = { label: "Source: Zelle", what: "recipient enrollment", href: "https://www.zelle.com/faq/what-if-person-i-am-sending-money-hasnt-enrolled-zelle", verified: true };
+const ZELLE_SUPPORT: Source = { label: "Source: Zelle", what: "help with payments", href: "https://www.zelle.com/support/contact-support", verified: true };
 
 export type OptionKey = "fidura" | "check" | "moneyOrder" | "cashier" | "apps" | "trueLink";
 
@@ -66,15 +59,12 @@ export const ROWS: CompareRow[] = [
     label: "What you pay today",
     good: "yes",
     cells: {
-      fidura: { text: `${formatUsd(BANK_FUNDING_CENTS)} from your bank`, link: "/pricing" },
-      check: {
-        text: "A check and a stamp",
-        extra: { text: "Mail with proof of delivery, about $5.55 plus a stamp", sources: [USPS_EXTRA_SERVICES] },
-      },
-      moneyOrder: { text: "About $2.65", sources: [USPS_MONEY_ORDERS] },
-      cashier: { text: "$10–$15", sources: [WELLS_FEES] },
-      apps: { text: "Free from a bank account", sources: [VENMO_FEES, ZELLE_FEES] },
-      trueLink: { text: "$12 per month", sources: [TRUE_LINK_FEES] },
+      fidura: { text: `${formatUsd(BANK_FUNDING_CENTS)} with bank funding`, link: "/pricing" },
+      check: { text: "Cost of the check and any postage", sources: [USPS_EXTRA_SERVICES] },
+      moneyOrder: { text: "USPS charges $2.65 up to $500", sources: [USPS_MONEY_ORDERS] },
+      cashier: { text: "Varies by bank. Wells Fargo charges $10 per check", sources: [WELLS_FEES] },
+      apps: { text: "Fees depend on the app and how you pay", sources: [VENMO_FEES, ZELLE_FEES] },
+      trueLink: { text: "Monthly fee varies by card", sources: [TRUE_LINK_FEES] },
     },
   },
   {
@@ -84,8 +74,8 @@ export const ROWS: CompareRow[] = [
     cells: {
       fidura: no("Print at home"),
       check: no("Mail it"),
-      moneyOrder: yes(),
-      cashier: yes(),
+      moneyOrder: t("Usually bought in person"),
+      cashier: t("Depends on the bank"),
       apps: no(),
       trueLink: no(),
     },
@@ -95,8 +85,8 @@ export const ROWS: CompareRow[] = [
     label: "Your account number on it",
     good: "no",
     cells: {
-      fidura: no("Never printed"),
-      check: yes("on every check", ","),
+      fidura: isApproved("privacyLine") ? no("Never printed") : { text: "Ask Fidura", link: "/contact" },
+      check: yes("typically printed along the bottom", ","),
       moneyOrder: no(),
       cashier: no(),
       apps: t("Not a check"),
@@ -108,12 +98,12 @@ export const ROWS: CompareRow[] = [
     label: "Sender confirmed",
     good: "yes",
     cells: {
-      fidura: yes("Photo ID and SSN"),
-      check: no(),
-      moneyOrder: no(),
-      cashier: yes("at the bank", ","),
-      apps: yes("by the app", ","),
-      trueLink: yes("by True Link", ","),
+      fidura: FLAGS.identityChecksLive ? yes("Identity verified") : t("Planned at launch"),
+      check: t("Bank account holder"),
+      moneyOrder: t("Rules vary by seller"),
+      cashier: t("Bank issues the check"),
+      apps: t("Rules vary by provider"),
+      trueLink: t("Ask True Link"),
     },
   },
   {
@@ -121,11 +111,11 @@ export const ROWS: CompareRow[] = [
     label: "Approvals for someone else’s money",
     good: "yes",
     cells: {
-      fidura: yes("Set approval rules"),
-      check: no(),
-      moneyOrder: no(),
-      cashier: no(),
-      apps: no(),
+      fidura: FLAGS.approvalsEnabled ? yes("Set approval rules") : t("Not available yet"),
+      check: t("Depends on the account"),
+      moneyOrder: t("Handled separately"),
+      cashier: t("Handled separately"),
+      apps: t("Check with the provider"),
       trueLink: t("Spending controls on the card"),
     },
   },
@@ -148,10 +138,10 @@ export const ROWS: CompareRow[] = [
     good: "no",
     cells: {
       fidura: no("They scan the code"),
-      check: t("A bank, or a cashing fee"),
-      moneyOrder: t("A bank, or a cashing fee"),
-      cashier: t("A bank, or a cashing fee"),
-      apps: yes("the same app", ","),
+      check: t("Deposit or cash it"),
+      moneyOrder: t("Deposit or cash it"),
+      cashier: t("Deposit or cash it"),
+      apps: { ...yes("Venmo account or Zelle enrollment"), sources: [ZELLE_ENROLLMENT] },
       trueLink: t("Paid by card at stores"),
     },
   },
@@ -160,12 +150,12 @@ export const ROWS: CompareRow[] = [
     label: "If it’s lost or stolen",
     good: "yes",
     cells: {
-      fidura: { todo: "confirm lost or stolen handling" },
-      check: t("Stop payment, often a fee"),
-      moneyOrder: t("Refund claim, can take weeks"),
-      cashier: t("A long wait for a replacement"),
-      apps: t("Hard to reverse once sent"),
-      trueLink: t("Freeze the card"),
+      fidura: t(`Call Fidura at ${SUPPORT_PHONE.display}`),
+      check: t("Ask your bank about stop payment"),
+      moneyOrder: { text: "Contact the seller about a replacement", sources: [USPS_MONEY_ORDERS] },
+      cashier: t("Contact the issuing bank"),
+      apps: t("Contact the app or your bank"),
+      trueLink: t("Contact True Link about the card"),
     },
   },
   {
@@ -177,8 +167,8 @@ export const ROWS: CompareRow[] = [
       check: t("Your bank"),
       moneyOrder: t("Post office or seller"),
       cashier: t("Your bank"),
-      apps: t("In-app help"),
-      trueLink: yes(),
+      apps: { text: "Venmo support or your bank for Zelle", sources: [ZELLE_SUPPORT] },
+      trueLink: t("Contact True Link"),
     },
   },
 ];

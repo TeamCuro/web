@@ -1,26 +1,36 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Header from "@/components/Header";
-import RegisterLink from "@/components/RegisterLink";
-import Footer from "@/components/Footer";
-import PhoneLink from "@/components/PhoneLink";
-import TrustRow from "@/components/TrustRow";
+import Image from "next/image";
 import Link from "next/link";
+import Header from "@/components/Header";
+import { ClosingCallout, ClosingSignupActions } from "@/components/ClosingCallout";
+import Footer from "@/components/Footer";
 import ResponsiveTable, { Verdict } from "@/components/ResponsiveTable";
-import TodoMark from "@/components/TodoMark";
-import { PRIVACY_LINE } from "@/lib/messaging";
+import { gatedText } from "@/content/gated";
 import { SUPPORT_PHONE } from "@/lib/contact";
-import { BANK_FUNDING_CENTS, formatUsd } from "@/lib/pricing";
 import { FLAGS } from "@/lib/flags";
-import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDER_REPLACEMENT, WIRE_NOTE, type Cell, type Source } from "@/lib/compare-data";
+import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
+import { FTC_FAKE_CHECKS, LAST_REVIEWED, OPTIONS, ROWS, TRUE_LINK_FEES, USPS_MONEY_ORDER_REPLACEMENT, ZELLE_ENROLLMENT, type Cell, type Source } from "@/lib/compare-data";
+import personalCheck from "@/public/illustrations/compare-personal-check.webp";
+import paymentApp from "@/public/illustrations/compare-payment-app.webp";
+import moneyOrder from "@/public/illustrations/compare-money-order.webp";
+import fiduraCheck from "@/public/illustrations/compare-fidura-check.webp";
 
 export const metadata: Metadata = {
   title: "Fidura vs Cashier's Checks, Money Orders, Zelle, and True Link",
   description:
-    "Compare Fidura with cashier's checks, money orders, Venmo and Zelle, and True Link on cost, verification, approvals, and records.",
+    "Compare how much different ways to pay cost, what the recipient needs, and what records you can keep.",
+  openGraph: { ...defaultOpenGraph, images: [] },
+  twitter: { ...defaultTwitter, card: "summary", images: [] },
 };
 
-const SLOTS = ["Personal check", "Payment app screen", "Money order", "Fidura check"];
+const CARD_ID_PREFIX = "payment-option";
+const EXAMPLES = [
+  { label: "Personal check", src: personalCheck },
+  { label: "Payment app screen", src: paymentApp },
+  { label: "Money order", src: moneyOrder },
+  { label: "Fidura check", src: fiduraCheck },
+];
 
 function Sources({ list }: { list?: Source[] }) {
   return (
@@ -97,60 +107,51 @@ function renderCell(c: Cell, good: "yes" | "no", phone?: boolean) {
         body
       )}
       <Sources list={c.sources} />
-      {c.todo && <TodoMark owner="product">{c.todo}</TodoMark>}
-      {c.extra && (
-        <span className="cmpx-extra">
-          {c.extra.text}
-          <Sources list={c.extra.sources} />
-        </span>
-      )}
     </>
   );
 }
 
 export default function ComparePage() {
+  const privacy = gatedText("privacyLine");
+
   return (
     <div className="curopay-site">
       <Header active="/compare" />
       <main id="main" tabIndex={-1}>
-        {/* HERO */}
-        <section className="hero" style={{ paddingBottom: 48 }}>
-          <div className="wrap wrap-narrow center" style={{ margin: "0 auto" }}>
-            <span className="eyebrow" style={{ justifyContent: "center" }}>
-              Fidura vs. the alternatives
-            </span>
-            <h1 className="promise" style={{ maxWidth: "none" }}>
+        <section className="hero cmpx-hero">
+          <div className="wrap">
+            <h1 className="promise">
               Fidura vs cashier&rsquo;s checks, money orders, Zelle, and True Link
             </h1>
-            <p className="lede" style={{ margin: "0 auto" }}>
-              The same familiar check, but identity-verified and built with the proof and control the alternatives
-              leave out.
+            <p className="lede">
+              Compare costs, what the person you pay needs, and the record each option leaves behind.
             </p>
+            <a className="hero-link" href="#compare-table">Jump to comparison</a>
           </div>
         </section>
 
-        <section className="sec-tight" style={{ paddingTop: 8 }}>
+        <section className="sec-tight cmpx-matrix" aria-labelledby="compare-table">
           <div className="wrap">
-            {FLAGS.compareArtifactSlots && (
-              <ul className="cmpx-slots" aria-label="Examples of each payment type">
-                {SLOTS.map((label) => (
-                  <li className="cmpx-slot" key={label}>
-                    <b>{label}</b>
-                    <TodoMark owner="product">image comes from WEB 11.2</TodoMark>
+            <div className="cmpx-head">
+              <h2 id="compare-table" tabIndex={-1}>How the payment options compare</h2>
+              <p>{`Last reviewed ${LAST_REVIEWED}.`}</p>
+            </div>
+            <nav className="cmpx-jumps" aria-labelledby="cmpx-jump-label">
+              <p id="cmpx-jump-label">Jump to a payment option</p>
+              <ul role="list">
+                {OPTIONS.map((option) => (
+                  <li key={option.key}>
+                    <a href={`#${CARD_ID_PREFIX}-${option.key}`}>{option.label}</a>
                   </li>
                 ))}
               </ul>
-            )}
-
-            <div className="cmpx-head">
-              <h2 id="compare-table">How Fidura compares, side by side</h2>
-              <p>{`Last reviewed ${LAST_REVIEWED}.`}</p>
-            </div>
+            </nav>
             <div className="cmpx-table">
               <ResponsiveTable
                 captionHidden
                 cardHeading="h3"
                 cardAxis="column"
+                cardIdPrefix={CARD_ID_PREFIX}
                 breakpoint="wide"
                 caption="Fidura compared with a personal check, money order, cashier’s check, Venmo and Zelle, and True Link"
                 rowHeader="Feature"
@@ -160,100 +161,108 @@ export default function ComparePage() {
                     rows: ROWS.map((r) => ({
                       key: r.key,
                       title: r.label,
-                      cells: Object.fromEntries(OPTIONS.map((o) => [o.key, renderCell(r.cells[o.key], r.good, r.key === "phone" && o.key === "fidura")])),
+                      cells: Object.fromEntries(OPTIONS.map((o) => [
+                        o.key,
+                        renderCell(r.cells[o.key], r.good, o.key === "fidura" && (r.key === "phone" || r.key === "lost")),
+                      ])),
                     })),
                   },
                 ]}
               />
             </div>
             <p className="cmpx-note">
-              Other ways people pay: a bank wire is {WIRE_NOTE.text} <Sources list={WIRE_NOTE.sources} />. See every Fidura
-              fee on the <Link href="/pricing">pricing page</Link>.
+              Check your provider&rsquo;s current fees before you pay. <Link href="/pricing">See all Fidura fees</Link>.
             </p>
           </div>
         </section>
 
+        {FLAGS.compareArtifactSlots && (
+          <section className="sec-sm bg-tint" aria-labelledby="cmpx-examples">
+            <div className="wrap">
+              <div className="cmpx-head">
+                <h2 id="cmpx-examples">Illustrated payment examples</h2>
+                <p>The documents and screen show sample details.</p>
+              </div>
+              <ul className="cmpx-slots" role="list">
+                {EXAMPLES.map(({ label, src }) => (
+                  <li key={label}>
+                    <figure className="cmpx-slot">
+                      <Image
+                        src={src}
+                        alt=""
+                        sizes="(max-width: 900px) calc(50vw - 32px), (max-width: 1120px) calc(25vw - 24px), 256px"
+                      />
+                      <figcaption>{label}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         <Compare
           id="vs-cashiers"
           title="Fidura vs. cashier&rsquo;s checks and money orders"
-          intro="The same familiar piece of paper, without the trip or your account details on it."
+          intro="Choose the kind of check or money order your recipient accepts."
           theirsLabel="Cashier&rsquo;s checks and money orders"
           theirs={[
-            "A trip and a fee every time.",
+            "Ask the issuer how to buy one and what it charges.",
             <>
-              Fake cashier&rsquo;s checks are a common scam. <Sources list={[FTC_FAKE_CHECKS]} />
+              Verify an unfamiliar cashier&rsquo;s check with the issuing bank. <Sources list={[FTC_FAKE_CHECKS]} />
             </>,
             <>
-              Lost in the mail means a long wait. <Sources list={[USPS_MONEY_ORDER_REPLACEMENT]} />
+              USPS explains how to report a lost postal money order. <Sources list={[USPS_MONEY_ORDER_REPLACEMENT]} />
             </>,
           ]}
           ours={[
-            `Print at home. ${formatUsd(BANK_FUNDING_CENTS)} from your bank.`,
-            "A code on every check shows it\u2019s real.",
-            PRIVACY_LINE,
+            "Write a check online, then print and mail it yourself.",
+            "The person you pay scans the code on the check to get paid.",
+            ...(privacy ? [privacy] : []),
           ]}
-          cta={<RegisterLink persona="general" className="btn btn-action btn-lg">Print your first check free</RegisterLink>}
+          cta={<Link href="/seniors" className="hero-link">See how to send a printed check</Link>}
         />
 
         <Compare
           id="vs-apps"
           title="Fidura vs. Venmo and Zelle"
-          intro="Payment apps are fine between friends."
+          intro="Check what the recipient needs before you send."
           theirsLabel="Venmo and Zelle"
           theirs={[
-            "Built for paying people you already know. No co signing or approval rules for money you manage for someone else.",
-            "Payment apps leave approvals, limits, and records for someone else\u2019s money up to you.",
-            "The person you pay needs the same app.",
+            <>
+              Recipients use Venmo or enroll in Zelle, depending on how you send. <Sources list={[ZELLE_ENROLLMENT]} />
+            </>,
+            "Use the provider&rsquo;s payment history to check what you sent.",
           ]}
           ours={[
-            "Approval rules for money you manage for someone else.",
-            "A record of every payment, and you can export it.",
-            "The person you pay does not need an app. They scan the code.",
+            "The person you pay scans a code and can get paid without a Fidura account.",
+            "Export your payment history when you need a copy.",
+            ...(FLAGS.approvalsEnabled ? ["Set approval rules for the payments you manage."] : []),
           ]}
-          cta={<Link href="/seniors" className="btn btn-outline btn-lg">See how Fidura works for seniors</Link>}
+          cta={<Link href="/#how" className="hero-link">See how sending and receiving work</Link>}
         />
 
         <Compare
           id="vs-truelink"
           title="Fidura vs. True Link"
-          intro="The closest option built for this job, but a different tool. True Link is a prepaid card. Fidura sends checks and bank payments."
+          intro="Compare a prepaid card for purchases with online checks for paying a person or a bill."
           theirsLabel="True Link (prepaid card)"
           theirs={[
             <>
-              $12 per month. <Sources list={[TRUE_LINK_FEES]} />
+              Monthly fees vary by card. <Sources list={[TRUE_LINK_FEES]} />
             </>,
-            <>
-              Not designed for recurring bill pay, rent, or reimbursement.{" "}
-              <TodoMark owner="counsel">verify against True Link&rsquo;s pages</TodoMark>
-            </>,
+            "The card offers spending controls.",
           ]}
-          ours={[`No monthly fee. ${formatUsd(BANK_FUNDING_CENTS)} from your bank.`, "Pays bills, rent, and people by check or bank deposit."]}
-          cta={<Link href="/caregivers" className="btn btn-outline btn-lg">See how approvals work for families</Link>}
+          ours={["No monthly fee.", "Write a check to pay a bill or a person."]}
+          cta={<Link href="/caregivers" className="hero-link">See how Fidura works for caregivers</Link>}
         />
 
-        {/* ONE-LINE FRAME */}
-        <section className="sec bg-navy">
-          <div className="wrap wrap-narrow center" style={{ margin: "0 auto" }}>
-            <p className="lede" style={{ color: "var(--fg-on-navy-strong)", margin: 0 }}>
-              Fidura moves the money and keeps the proof: verified sender, money set aside first, approvals on record.
-            </p>
-          </div>
-        </section>
-
-        {/* CTA BAND */}
-        <section className="sec-sm">
-          <div className="wrap">
-            <div className="cta-band">
-              <h2>See the difference on your next payment.</h2>
-              <p>Move money the way you already do, with proof and control the alternatives don&rsquo;t offer.</p>
-              <div className="cta-row" style={{ justifyContent: "center" }}>
-                <RegisterLink className="btn btn-white btn-lg" />
-              </div>
-              <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
-              <TrustRow tone="navy" placement="cta_band" />
-            </div>
-          </div>
-        </section>
+        <ClosingCallout
+          heading="Ready to write a check online?"
+          description="Send it online or print and mail it yourself."
+        >
+          <ClosingSignupActions />
+        </ClosingCallout>
       </main>
       <Footer />
     </div>

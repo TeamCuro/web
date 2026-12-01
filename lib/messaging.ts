@@ -4,7 +4,7 @@ export const POSITIONING_LINE =
 
 // FE-128, WEB 04: short positioning line (footer tagline).
 export const POSITIONING_LINE_SHORT =
-  "Fidura lets you write a check online and print, mail, or send it instantly.";
+  "Write a check online with Fidura. Send it online or print and mail it yourself.";
 
 // FE-128, WEB 04: the one privacy wording sitewide. Wording pending counsel sign-off (WEB 04.3-4).
 export const PRIVACY_LINE = "Your account number never appears on the check.";

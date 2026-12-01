@@ -3,238 +3,92 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import RegisterLink from "@/components/RegisterLink";
 import Footer from "@/components/Footer";
-import TrustRow from "@/components/TrustRow";
-import LiveLink from "@/components/LiveLink";
-import QrPicture from "@/components/QrPicture";
-import { findApprovedStat, formatSourceDate } from "@/lib/claimsLibrary";
-import { FiduraCheck } from "@/components/home/HeroCheck";
+import PhoneLink from "@/components/PhoneLink";
+import { ClosingCallout, ClosingSignupActions } from "@/components/ClosingCallout";
+import HeroCheck from "@/components/home/HeroCheck";
 import AudienceFaq from "@/components/AudienceFaq";
 import { SENIORS, SENIOR_FAQ } from "@/content/audience";
-import { SUPPORT_PHONE } from "@/lib/contact";
+import { findApprovedStat, formatSourceDate } from "@/lib/claimsLibrary";
+import { gatedText } from "@/content/gated";
+import { defaultOpenGraph, defaultTwitter } from "@/lib/seo";
 import { SUPPORT_PROMISES } from "@/lib/support";
 
 export const metadata: Metadata = {
-  title: SENIORS.meta.title,
-  description: SENIORS.meta.description,
+  ...SENIORS.meta,
+  openGraph: { ...defaultOpenGraph, images: [] },
+  twitter: { ...defaultTwitter, card: "summary", images: [] },
 };
 
-// Statistics render only when Approved in compliance/claims-library.md (both are Pending counsel today).
+// FinCEN's statistic stays off the page until approved in the claims library.
 const fincen = findApprovedStat("S03");
-// The large numeral is the part of the SSA wording matched here, so it cannot drift from the approved text.
-const SSA_FIGURE = /\d+ times\b/;
-const ssa = (() => {
-  const stat = findApprovedStat("S01");
-  if (!stat) return null;
-  const m = SSA_FIGURE.exec(stat.wording);
-  if (!m) throw new Error(`Statistic S01 wording no longer matches ${SSA_FIGURE} in app/seniors/page.tsx. Update the pattern to the new wording.`);
-  return { stat, numeral: m[0].replace(/\s*times$/, "\u00d7"), before: stat.wording.slice(0, m.index), figure: m[0], after: stat.wording.slice(m.index + m[0].length) };
-})();
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8 12.3l2.8 2.8L16.2 9.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function SeniorsPage() {
+  const privacy = gatedText("privacyLine");
+
   return (
     <div className="curopay-site senior">
       <Header active="/seniors" persona="senior" />
       <main id="main" tabIndex={-1}>
-        {/* HERO */}
-        <section className="hero">
-          <div className="wrap">
-            <div className="hero-grid hero-grid-even">
-              <div>
-                <span className="eyebrow">{SENIORS.hero.eyebrow}</span>
-                <h1 className="promise">{SENIORS.hero.h1}</h1>
-                <p className="lede">{SENIORS.hero.lede}</p>
-                <div className="cta-row" id="signup">
-                  <RegisterLink className="btn btn-primary btn-lg" persona="senior" />
-                </div>
-                <p className="call-line">
-                  {SENIORS.hero.callBefore}
-                  <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
-                  {SENIORS.hero.callAfter} {SUPPORT_PROMISES.realPerson}.
-                </p>
-                <ul className="hero-trust" role="list" aria-label="Why you can trust Fidura">
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8.8 12l2.3 2.3 4.2-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    <span>Verified identity</span>
-                  </li>
-                  <li>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8.8 12l2.3 2.3 4.2-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    <span>A real person to call</span>
-                  </li>
-                </ul>
+        <section className="hero senior-hero">
+          <div className="wrap hero-grid hero-grid-even">
+            <div>
+              <h1 className="promise">{SENIORS.hero.h1}</h1>
+              <p className="lede">{SENIORS.hero.lede}</p>
+              <div className="cta-row sr-actions" id="signup">
+                <RegisterLink className="btn btn-primary btn-lg" persona="senior" />
+                <PhoneLink placement="seniors_hero" block />
               </div>
-              <figure className="hm-hero-visual au-check-fig">
-                <div className="hm-hv-box" role="img" aria-label={SENIORS.hero.checkAria}>
-                  <div aria-hidden="true" className="hm-hv-front">
-                    <FiduraCheck />
-                  </div>
-                </div>
-              </figure>
+            </div>
+            <div className="sr-check">
+              <HeroCheck visual="fidura-check" />
+              <p>{SENIORS.hero.sampleNote}</p>
             </div>
           </div>
         </section>
 
-        {/* MAIL THEFT AND CHECK WASHING */}
-        <section className="sec bg-tint" aria-labelledby="mail-theft-h">
+        <section className="sec-sm bg-tint" aria-labelledby="sr-steps-h">
           <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 48 }}>
-              <span className="eyebrow" style={{ justifyContent: "center" }}>
-                {SENIORS.mailTheft.eyebrow}
-              </span>
-              <h2 id="mail-theft-h">{SENIORS.mailTheft.h2}</h2>
+            <div className="sec-head sr-section-heading">
+              <h2 id="sr-steps-h">{SENIORS.steps.h2}</h2>
             </div>
-            <div className="au-two">
-              <div className="au-card au-card-white">
-                <h3>{SENIORS.mailTheft.usedTitle}</h3>
-                <ol className="au-used" role="list">
-                  {SENIORS.mailTheft.usedSteps.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ol>
-                <p className="au-src">
-                  <a href={SENIORS.mailTheft.sourceHref} target="_blank" rel="noopener noreferrer">
-                    {SENIORS.mailTheft.sourceLabel}
-                  </a>
-                </p>
-                {/* COUNSEL: C15-adjacent placement; FinCEN statistic S03 renders only once Approved in the claims library */}
-                {fincen && (
-                  <p className="au-fact" data-stat-id="S03">
-                    {fincen.wording}{" "}
-                    <a href={fincen.url} target="_blank" rel="noopener noreferrer">
-                      {fincen.publisher}, {formatSourceDate(fincen.sourceDate)}
-                    </a>
-                  </p>
-                )}
-              </div>
-              <div className="au-card au-card-green">
-                <h3>{SENIORS.mailTheft.changesTitle}</h3>
-                <ul className="au-checklist" role="list">
-                  <li>
-                    <CheckIcon />
-                    <span>{SENIORS.mailTheft.changesPrivacy}</span>
-                  </li>
-                  <li>
-                    <CheckIcon />
-                    <span>
-                      {SENIORS.mailTheft.changesCodeBefore} <QrPicture size={56} className="au-qr-inline" />
-                    </span>
-                  </li>
-                  <li>
-                    <CheckIcon />
-                    <span>{SENIORS.mailTheft.changesVerified}</span>
-                  </li>
-                </ul>
-              </div>
+            <ol className="hm-steps" role="list">
+              {SENIORS.steps.items.map((step) => (
+                <li key={step.id} id={step.id}>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="sr-help">
+              <p>{SENIORS.steps.help} {SUPPORT_PROMISES.realPerson}.</p>
+              <PhoneLink placement="seniors_recipient_help" />
             </div>
-            <p className="au-links">
-              <Link href="/pricing">{SENIORS.mailTheft.costLink}</Link>
-              <span aria-hidden="true"> &middot; </span>
-              <Link href="/compare">{SENIORS.mailTheft.compareLink}</Link>
-            </p>
-            {/* COUNSEL: C15. SSA statistic S01 renders only once Approved in the claims library. */}
-            {ssa && (
-              <div className="au-ssa" data-stat-id="S01">
-                <span className="au-ssa-fig" aria-hidden="true">
-                  {ssa.numeral}
-                </span>
-                <div>
-                  <p className="au-ssa-lead">{SENIORS.mailTheft.ssaLead}</p>
-                  <p>
-                    {ssa.before}
-                    {ssa.figure}
-                    {ssa.after}
-                  </p>
-                  <a href={ssa.stat.url} target="_blank" rel="noopener noreferrer">
-                    {ssa.stat.publisher}, {formatSourceDate(ssa.stat.sourceDate)}
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* WHAT TO SCAN */}
-        <section className="sec" aria-labelledby="scan-h">
-          <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 48 }}>
-              <h2 id="scan-h">{SENIORS.scan.h2}</h2>
-            </div>
-            <div className="au-scan">
-              <figure className="au-scan-fig">
-                <QrPicture size={200} label={SENIORS.scan.aria} className="au-qr-big" />
-                <figcaption>
-                  <strong>{SENIORS.scan.label}</strong>
-                  <span>{SENIORS.scan.sub}</span>
-                </figcaption>
-              </figure>
-              <blockquote className="au-quote">
-                <p className="au-quote-q">&ldquo;{SENIORS.scan.question}&rdquo;</p>
-                <p>{SENIORS.scan.answer}</p>
-                <p className="au-quote-link">
-                  <LiveLink href="/receive">{SENIORS.scan.receiveLink}</LiveLink>
-                </p>
-              </blockquote>
+            <div className="sr-links">
+              <Link className="hero-link" href="/pricing">{SENIORS.steps.pricingLabel}</Link>
+              <Link className="hero-link" href="/compare">{SENIORS.steps.compareLabel}</Link>
             </div>
           </div>
         </section>
 
-        {/* HOW IT WORKS (simplified, larger) */}
-        <section className="sec bg-tint">
-          <div className="wrap">
-            <div className="sec-head center" style={{ marginBottom: 56 }}>
-              <h2>{SENIORS.steps.h2}</h2>
-            </div>
-            <div className="steps">
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>{SENIORS.steps.one.title}</h3>
-                <p>{SENIORS.steps.one.body}</p>
-              </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>{SENIORS.steps.two.title}</h3>
-                <p>{SENIORS.steps.two.body}</p>
-                <QrPicture size={64} className="au-qr-step" />
-              </div>
-              <div className="step">
-                <span className="step-n"></span>
-                <h3>{SENIORS.steps.three.title}</h3>
-                <p>{SENIORS.steps.three.body}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <AudienceFaq items={SENIOR_FAQ} eyebrow={SENIORS.faq.eyebrow} heading={SENIORS.faq.h2} idPrefix="sr" />
-
-        {/* CTA BAND */}
-        <section className="sec-sm">
-          <div className="wrap">
-            <div className="cta-band">
-              <h2>Print your first verified check.</h2>
-              <p className="au-price">{SENIORS.band.price}</p>
-              <p>{SENIORS.band.body}</p>
-              <div className="cta-row">
-                <RegisterLink className="btn btn-white btn-lg" persona="senior" />
-              </div>
-              <p className="call-line">
-                {SENIORS.hero.callBefore}
-                <a href={SUPPORT_PHONE.href}>{SUPPORT_PHONE.display}</a>
-                {SENIORS.hero.callAfter}
+        <section className="sec-sm" aria-labelledby="mail-theft-h">
+          <div className="wrap wrap-narrow sr-mail">
+            <h2 id="mail-theft-h">{SENIORS.mailTheft.h2}</h2>
+            <p>{SENIORS.mailTheft.body}{privacy && <> {privacy}</>}</p>
+            {fincen && (
+              <p className="sr-stat" data-stat-id="S03">
+                {fincen.wording}{" "}
+                <a href={fincen.url}>{fincen.publisher}, {formatSourceDate(fincen.sourceDate)}</a>
               </p>
-              <TrustRow tone="navy" placement="cta_band" />
-            </div>
+            )}
+            <a className="hero-link" href={SENIORS.mailTheft.sourceHref}>{SENIORS.mailTheft.sourceLabel}</a>
           </div>
         </section>
+
+        <AudienceFaq items={SENIOR_FAQ} heading={SENIORS.faq.h2} idPrefix="sr" />
+
+        <ClosingCallout heading={SENIORS.band.h2} description={SENIORS.band.body}>
+          <ClosingSignupActions persona="senior" />
+        </ClosingCallout>
       </main>
       <Footer />
     </div>

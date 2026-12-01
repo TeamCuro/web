@@ -57,7 +57,7 @@ function Answer({ paragraphs }: { paragraphs: FaqPart[][] }) {
 
 interface AudienceFaqProps {
   items: AudienceFaqItem[];
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   /** Prefix for the heading id (`<prefix>-faq-h`). Item ids are already unique per page. */
   idPrefix: string;
@@ -69,9 +69,11 @@ export default function AudienceFaq({ items, eyebrow, heading, idPrefix }: Audie
     <section className="sec" id={`${idPrefix}-faq`} aria-labelledby={headingId}>
       <div className="wrap">
         <div className="sec-head center" style={{ margin: "0 auto 40px" }}>
-          <span className="eyebrow" style={{ justifyContent: "center" }}>
-            {eyebrow}
-          </span>
+          {eyebrow && (
+            <span className="eyebrow" style={{ justifyContent: "center" }}>
+              {eyebrow}
+            </span>
+          )}
           <h2 id={headingId}>{heading}</h2>
         </div>
         <noscript>

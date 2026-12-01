@@ -1,9 +1,11 @@
 import { ACTIVE_HERO_VISUAL, type HeroVisualId } from "@/content/hero";
+import { isApproved } from "@/content/gated";
+import { FLAGS } from "@/lib/flags";
 
-const FIDURA_ALT =
-  "Sample data. A Fidura check with a QR code the person you pay scans to deposit it, and no account or routing numbers printed on it.";
-const COMPARISON_ALT =
-  "Sample data. A regular check with account and routing numbers printed along the bottom, beside a Fidura check with a QR code and no account or routing numbers.";
+const showPrivacy = isApproved("privacyLine");
+const PRIVACY_ALT = showPrivacy ? " The Fidura check leaves off your account number." : "";
+const FIDURA_ALT = `Sample Fidura check payable to Sunrise Home Care for $250. The recipient scans the QR code to get paid.${PRIVACY_ALT}`;
+const COMPARISON_ALT = `Sample regular check beside a sample Fidura check. The recipient scans the QR code on the Fidura check to get paid.${PRIVACY_ALT}`;
 
 // Decorative QR-like pattern: three finder squares plus fixed pseudo-random modules.
 const QR_SIZE = 25;
@@ -61,13 +63,12 @@ export function FiduraCheck({ className }: { className?: string }) {
           <rect x="-1" y="-1" width="27" height="27" fill="#fff" />
           <path d={QR_D} fill="#092C4C" />
         </svg>
-        <div>
-          <div className="hm-chk-sig">Sender verified &middot; Maria L.</div>
-          <div className="hm-chk-blank" aria-hidden="true" />
+        <div className="hm-chk-notes">
+          <span className="hm-chk-qr-note">Recipient scans this code</span>
+          {FLAGS.identityChecksLive && <span>Sender verified &middot; Maria L.</span>}
+          {showPrivacy && <span>No account number on the check</span>}
         </div>
       </div>
-      <span className="hm-callout hm-callout-scan">Scan to deposit</span>
-      <span className="hm-callout hm-callout-none">No account numbers here</span>
     </div>
   );
 }
@@ -75,7 +76,6 @@ export function FiduraCheck({ className }: { className?: string }) {
 function RegularCheck() {
   return (
     <div className="hm-chk">
-      <span className="hm-chk-tag">Sample check</span>
       <div className="hm-chk-top">
         <span className="hm-chk-bn">First Sample Bank</span>
         <span className="hm-chk-no">No. 1041</span>
@@ -113,7 +113,6 @@ export default function HeroCheck({ visual = ACTIVE_HERO_VISUAL }: { visual?: He
           <FiduraCheck />
         </div>
       </div>
-      <figcaption className="hm-hv-cap">Sample check.</figcaption>
     </figure>
   );
 }

@@ -37,7 +37,7 @@ export const GATED = {
     owner: "product",
     text: null,
     approved: false,
-    note: "Tracking shows 'received' or 'deposited', the Deposited stage, the phone Deposited screen. Product sign-off.",
+    note: "Tracking shows 'received' or 'deposited', including in payment history. Product sign-off.",
   },
   mailedCheckFees: {
     owner: "product",
@@ -121,14 +121,8 @@ export const GATED_PHRASES = {
   privacySentence: { gate: "privacyLine", on: ` ${PRIVACY_LINE}` },
   instantly: { gate: "timingClaims", on: " instantly" },
   inSeconds: { gate: "timingClaims", on: " in seconds" },
-  fastForPayee: { gate: "timingClaims", on: "Fast for the person you pay" },
-  stepSeeItLand: { gate: "trackingClaims", on: "You see it land", off: "Every step is saved" },
   stepReceivedPaid: { gate: "trackingClaims", on: "See when it\u2019s received and when it\u2019s paid. " },
 } as const satisfies Record<string, GatedPart>;
-
-/** The Deposited stage of the check timeline, shown only when trackingClaims is approved. */
-export const DEPOSITED_STAGE = { gate: "trackingClaims", label: "Deposited", sub: "Money reaches them" } as const;
-
 
 export function isApproved(id: GateId): boolean {
   return GATED[id].approved;

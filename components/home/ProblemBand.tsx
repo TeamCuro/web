@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { gatedText } from "@/content/gated";
 import { findApprovedStat, formatSourceDate, type LibraryStat } from "@/lib/claimsLibrary";
 
 // Figure to emphasise per statistic id. The fact is the library wording, printed once; the figure is the part of that
@@ -26,7 +27,10 @@ export default function ProblemBand() {
           <div className="hm-prob-copy">
             <span className="eyebrow">Why it matters</span>
             <h2 id="problem-h">Paper checks in the mail are easy to steal and change.</h2>
-            <p>That&rsquo;s why we leave your account number off the check and add a code that shows it&rsquo;s real.</p>
+            <p>
+              A Fidura check has a code the person you pay can scan to get paid.
+              {gatedText("privacyLine") && <> {gatedText("privacyLine")}</>}
+            </p>
           </div>
           <div className="hm-prob-illus">
             <Image

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { ClosingCallout } from "@/components/ClosingCallout";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
-import TrustRow from "@/components/TrustRow";
 import PartnerForm from "@/components/PartnerForm";
 import PartnerNav from "@/components/PartnerNav";
 import { PARTNERS_OG_IMAGE, socialImage } from "@/lib/seo";
 import Link from "next/link";
 import TodoMark from "@/components/TodoMark";
 import { PRIVACY_LINE } from "@/lib/messaging";
-import { PARTNER_CONTACT, REFERRAL_TERMS } from "@/lib/partners";
+import { PARTNER_BOOKING_URL, PARTNER_CONTACT, REFERRAL_TERMS } from "@/lib/partners";
 import { PARTNER_RESOURCES } from "@/lib/partner-resources";
 
 export const metadata: Metadata = {
@@ -415,21 +415,17 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* CTA BAND */}
-        <section className="sec-sm" id="partner-form">
-          <div className="wrap">
-            <div className="cta-band">
-              <h2>Start a partner conversation</h2>
-              <p>
-                Tell us who you serve. We&rsquo;ll reply within one business day, and you can book a call right
-                after you send this.
-              </p>
-              <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
-              <TrustRow tone="navy" placement="cta_band" />
-              <PartnerForm />
-            </div>
-          </div>
-        </section>
+        <ClosingCallout
+          id="partner-form"
+          variant="form"
+          heading="Start a partner conversation"
+          description={PARTNER_BOOKING_URL
+            ? "Tell us who you serve. We’ll reply within one business day, and you can book a call right after you send this."
+            : "Tell us who you serve. We’ll reply within one business day."}
+          note={<PhoneLink placement="cta_band" />}
+        >
+          <PartnerForm />
+        </ClosingCallout>
       </main>
       <Footer />
     </div>

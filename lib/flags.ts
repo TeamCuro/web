@@ -6,8 +6,8 @@ export const FLAGS = {
   notABankDisclosure: GATED.notABank.approved,
   /** Identity checks live? While false, TrustRow says "Every sender's ID verified at launch". */
   identityChecksLive: false,
-  /** Approval step available to senders? While false, the Approved stage is hidden in the check timeline. */
+  /** Family approvals available to senders? While false, the homepage approval examples stay hidden. */
   approvalsEnabled: false,
-  /** /compare: four placeholder slots for artifact images (WEB 11.2) above the table. */
+  /** /compare: illustrated payment examples below the comparison matrix (WEB 11.2). */
   compareArtifactSlots: true,
 } as const;

@@ -8,6 +8,7 @@ import { GATED } from "@/content/gated";
 interface TrustRowProps {
   /** Analytics label for the phone link, e.g. "home_hero", "cta_band". */
   placement: string;
+  phoneLabel?: string;
   tone?: "light" | "navy";
   layout?: "row" | "stack";
   /** "Not a bank" disclosure line. Defaults to FLAGS.notABankDisclosure. */
@@ -29,6 +30,7 @@ const iconProps = {
 
 export default function TrustRow({
   placement,
+  phoneLabel = "Real people:",
   tone = "light",
   layout = "row",
   showDisclosure = FLAGS.notABankDisclosure,
@@ -62,7 +64,7 @@ export default function TrustRow({
             <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
           </svg>
           <span>
-            Real people:{" "}
+            {phoneLabel}{" "}
             <a href={SUPPORT_PHONE.href} onClick={() => trackEvent("phone_click", { placement })}>
               {SUPPORT_PHONE.display}
             </a>

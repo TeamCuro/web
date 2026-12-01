@@ -25,7 +25,6 @@ export const HOME_FAQ: ReadonlyArray<HomeFaqItem> = [
     question: "What does the person I pay have to do?",
     answerGate: "faqRecipient",
     key: true,
-    link: { href: "/receive", label: "How receiving works", live: false },
   },
   { id: "id", question: "Why does Fidura need my ID?", answerGate: "faqWhyId", key: false },
   { id: "lost", question: "What if a check is lost or never cashed?", answerGate: "faqLostOrUncashed", key: false },

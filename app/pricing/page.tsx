@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
-import RegisterLink from "@/components/RegisterLink";
+import { ClosingCallout, ClosingSignupActions } from "@/components/ClosingCallout";
 import Footer from "@/components/Footer";
-import PhoneLink from "@/components/PhoneLink";
 import ResponsiveTable from "@/components/ResponsiveTable";
 import JsonLd from "@/components/JsonLd";
 import { faqPageSchema, type FaqItem } from "@/lib/schema";
@@ -181,20 +180,13 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* CTA BAND */}
-        <section className="sec-sm">
-          <div className="wrap">
-            <div className="cta-band">
-              <h2>Start sending for free.</h2>
-              <p>Send from your bank at no cost. Pay only if you choose a card or instant option.</p>
-              <div className="cta-row" style={{ justifyContent: "center" }}>
-                <RegisterLink className="btn btn-white btn-lg" />
-              </div>
-              <div className="cta-phone"><PhoneLink placement="cta_band" tone="navy" /></div>
-              <p className="pr-stripe">Payments processed by Stripe. Fees shown before you confirm.</p>
-            </div>
-          </div>
-        </section>
+        <ClosingCallout
+          heading="Start sending for free."
+          description="Send from your bank at no cost. Pay only if you choose a card or instant option."
+          note="Payments processed by Stripe. Fees shown before you confirm."
+        >
+          <ClosingSignupActions />
+        </ClosingCallout>
       </main>
       <Footer />
     </div>

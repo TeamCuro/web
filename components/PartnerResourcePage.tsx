@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClosingCallout } from "./ClosingCallout";
 import Footer from "./Footer";
 import PartnerNav from "./PartnerNav";
 import TodoMark from "./TodoMark";
@@ -20,11 +21,13 @@ export default function PartnerResourcePage({ resource }: { resource: PartnerRes
             <p>
               <TodoMark owner="partner">full copy pending</TodoMark>
             </p>
-            <Link className="btn btn-action btn-lg" href="/partners#partner-form">
-              Become a partner
-            </Link>
           </div>
         </section>
+        <ClosingCallout heading="Start a partner conversation">
+          <Link className="btn btn-primary btn-lg closing-callout-primary" href="/partners#partner-form">
+            Become a partner
+          </Link>
+        </ClosingCallout>
       </main>
       <Footer />
     </div>

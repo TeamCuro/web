@@ -6,7 +6,6 @@ export type HeroVariantId = "A" | "B" | "C" | "D";
 
 export interface HeroVariant {
   id: HeroVariantId;
-  eyebrow: CopyParts;
   h1: CopyParts;
   subhead: CopyParts;
 }
@@ -14,16 +13,17 @@ export interface HeroVariant {
 export const HERO_VARIANTS: Record<HeroVariantId, HeroVariant> = {
   A: {
     id: "A",
-    eyebrow: ["Online checks for everyday payments"],
-    h1: ["Write a check online. Print, mail, or send it", G.instantly, "."],
-    subhead: [G.privacyAndPerson, " you pay doesn't need a Fidura account to deposit it."],
+    h1: ["Write a check online."],
+    subhead: [
+      "Send it online or print and mail it yourself. The person you pay scans a code to get paid. They don’t need a Fidura account.",
+      G.privacySentence,
+    ],
   },
   B: {
     id: "B",
-    eyebrow: [G.fastForPayee],
     h1: ["Write a check online. Receiver can deposit it", G.inSeconds, "."],
     subhead: [
-      "Print, mail, or send it",
+      "Print and mail it yourself or send it online",
       G.instantly,
       ". They scan a QR code with no Fidura account needed",
       G.privacyClause,
@@ -32,19 +32,17 @@ export const HERO_VARIANTS: Record<HeroVariantId, HeroVariant> = {
   },
   C: {
     id: "C",
-    eyebrow: ["Keep your bank details private"],
     h1: ["Write a check online.", G.privacyOnIt],
     subhead: [
-      "Print, mail, or send it",
+      "Print and mail it yourself or send it online",
       G.instantly,
       ". The person you pay scans a QR code to deposit it, with no Fidura account needed.",
     ],
   },
   D: {
     id: "D",
-    eyebrow: ["Still pay by check?"],
     h1: ["Checks, without the checkbook. Write one online and send it", G.inSeconds, "."],
-    subhead: ["Or print and mail it. ", G.privacyAndPerson, " you pay doesn't need a Fidura account."],
+    subhead: ["Or print and mail it yourself. ", G.privacyAndPerson, " you pay doesn't need a Fidura account."],
   },
 };
 
