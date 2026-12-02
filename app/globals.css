@@ -1535,3 +1535,17 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
   .cmpx-sec { padding: 24px 16px; }
   .cmpx-cols { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* About page (Epic 08.2) */
+.ab-facts { margin: 0; }
+.ab-facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; font-size: 18px; color: var(--fg-2); }
+.ab-facts > div + div { border-top: 1px solid var(--border-default); }
+.ab-facts dt { font-family: var(--font-heading); font-weight: 700; color: var(--fg-muted); }
+.ab-facts dd { margin: 0; overflow-wrap: anywhere; }
+.ab-facts a:not(.phone-link) { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.ab-founder { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; margin: 16px 0 24px; }
+.ab-photo { width: 100%; height: auto; border-radius: var(--radius-xl); }
+.ab-role { color: var(--fg-muted); margin: 0 0 12px; }
+.ab-links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cta-band .ab-links { margin-bottom: 0; max-width: none; font-size: 18px; }
+@media (max-width: 600px) { .ab-facts > div, .ab-founder { grid-template-columns: 1fr; } }

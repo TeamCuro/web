@@ -11,8 +11,8 @@ export const SUPPORT_PHONE = {
 
 // Public contact email (BE-102). Change it here only.
 export const SUPPORT_EMAIL = {
-  address: "info@fidurapay.com",
-  href: "mailto:info@fidurapay.com",
+  address: "support@fidurapay.com",
+  href: "mailto:support@fidurapay.com",
 } as const;
 
 export const LEGAL_EMAIL = {

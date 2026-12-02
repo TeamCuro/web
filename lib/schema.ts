@@ -1,7 +1,7 @@
 // schema.org JSON-LD builders. Plain objects; render with components/JsonLd.tsx.
 import { SITE_URL } from "@/lib/register";
-import { POSITIONING_LINE } from "@/lib/messaging";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
+import { FACTS, isPlaceholder } from "@/lib/factBlock";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -27,22 +27,25 @@ export function organizationNode() {
   return {
     "@type": "Organization",
     "@id": ORG_ID,
-    name: "Fidura",
-    alternateName: "CuroPay", // former brand name; never "Curo"
-    description: POSITIONING_LINE,
-    legalName: "Curo Co LLC",
+    name: FACTS.name,
+    alternateName: FACTS.formerName, // former brand name; never "Curo"
+    description: FACTS.positioning,
+    legalName: FACTS.legalName,
     url: `${SITE_URL}/`,
-    email: SUPPORT_EMAIL.address,
-    telephone: SUPPORT_PHONE.e164,
+    email: FACTS.email.address,
+    telephone: FACTS.phone.e164,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "600 Boulevard South, Ste 104",
-      addressLocality: "Huntsville",
-      addressRegion: "AL",
-      postalCode: "35802",
-      addressCountry: "US",
+      streetAddress: FACTS.address.street,
+      addressLocality: FACTS.address.locality,
+      addressRegion: FACTS.address.region,
+      postalCode: FACTS.address.postalCode,
+      addressCountry: FACTS.address.country,
     },
     contactPoint: [SUPPORT_CONTACT_POINT],
+    founder: FACTS.founders.map((f) => ({ "@type": "Person", name: f.name })),
+    // Placeholders never reach JSON-LD.
+    ...(isPlaceholder(FACTS.foundingDate) ? {} : { foundingDate: FACTS.foundingDate }),
   };
 }
 
@@ -81,10 +84,10 @@ export function contactPageSchema({ name, description }: { name: string; descrip
     mainEntity: {
       "@type": "Organization",
       "@id": ORG_ID,
-      name: "Fidura",
+      name: FACTS.name,
       url: `${SITE_URL}/`,
-      telephone: SUPPORT_PHONE.e164,
-      email: SUPPORT_EMAIL.address,
+      telephone: FACTS.phone.e164,
+      email: FACTS.email.address,
       contactPoint: [SUPPORT_CONTACT_POINT],
     },
   };

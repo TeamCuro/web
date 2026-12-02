@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
+import { FACTS } from "@/lib/factBlock";
 import { SIGN_IN_URL } from "@/lib/register";
 import { SUPPORT_PROMISES } from "@/lib/support";
 import { contactPageSchema } from "@/lib/schema";
@@ -96,11 +97,11 @@ export default function ContactPage() {
                   <div>
                     <h2>Mailing address</h2>
                     <p>
-                      Curo Co LLC
+                      {FACTS.legalName}
                       <br />
-                      600 Boulevard South, Ste 104
+                      {FACTS.address.street}
                       <br />
-                      Huntsville, AL 35802
+                      {FACTS.address.locality}, {FACTS.address.region} {FACTS.address.postalCode}
                     </p>
                   </div>
                 </div>
