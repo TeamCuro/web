@@ -17,7 +17,7 @@ import { SUPPORT_EMAIL } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "How Fidura Keeps Your Money Safe | Fidura",
   description:
-    "Fidura is not a bank. See who holds your money, how your account number stays off the check, how to spot a real Fidura check or message, and how to report fraud.",
+    "Fidura is not a bank. See who holds your money, how your account number stays off the check, how to spot a real Fidura check, and how to report fraud.",
 };
 
 const SECTIONS = [

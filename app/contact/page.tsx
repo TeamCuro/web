@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
-import { FACTS } from "@/lib/factBlock";
+import { FACTS, addressLines } from "@/lib/factBlock";
 import { SIGN_IN_URL } from "@/lib/register";
 import { SUPPORT_PROMISES } from "@/lib/support";
 import { contactPageSchema } from "@/lib/schema";
@@ -99,9 +99,9 @@ export default function ContactPage() {
                     <p>
                       {FACTS.legalName}
                       <br />
-                      {FACTS.address.street}
+                      {addressLines()[0]}
                       <br />
-                      {FACTS.address.locality}, {FACTS.address.region} {FACTS.address.postalCode}
+                      {addressLines()[1]}
                     </p>
                   </div>
                 </div>
@@ -119,6 +119,14 @@ export default function ContactPage() {
                     <span>New to Fidura</span>
                     <Link href="/#how">See how it works ›</Link>
                   </div>
+                  <div className="rline">
+                    <span>Is this message really from Fidura?</span>
+                    <Link href="/security#verify-messages">Check here ›</Link>
+                  </div>
+                  <div className="rline">
+                    <span>Questions about using Fidura</span>
+                    <Link href="/help">Help &amp; FAQs ›</Link>
+                  </div>
                 </div>
               </div>
 
@@ -126,7 +134,7 @@ export default function ContactPage() {
               <div className="form-card">
                 <div className="cf-verify">
                   <p>
-                    Not sure a message is really from Fidura? <Link href="/security">Here&rsquo;s how to check</Link>.
+                    Not sure a message is really from Fidura? <Link href="/security#verify-messages">Here&rsquo;s how to check</Link>.
                     We will never ask for your password or verification code.
                   </p>
                   <ul className="cf-promises" role="list">

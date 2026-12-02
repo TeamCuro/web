@@ -47,7 +47,7 @@ test("topic options use 'and'", () => {
 });
 
 test("verification line links to /security", () => {
-  assert.match(html, /<a [^>]*href="\/security"[^>]*>Here(?:&#x27;|&#39;|'|’)s how to check<\/a>/);
+  assert.match(html, /<a [^>]*href="\/security#verify-messages"[^>]*>Here(?:&#x27;|&#39;|'|’)s how to check<\/a>/);
   assert.match(plain, /We will never ask for your password or verification code\./);
 });
 
