@@ -1,39 +1,13 @@
-import Link from "next/link";
-import LiveLink from "@/components/LiveLink";
+import FaqAnswer from "@/components/FaqAnswer";
 import FaqDisclosure from "@/components/home/FaqDisclosure";
-import { HOME_FAQ, type HomeFaqItem } from "@/content/home-faq";
-import { gatedText } from "@/content/gated";
-
-function Answer({ item, text }: { item: HomeFaqItem; text: string }) {
-  const l = item.link;
-  return (
-    <p>
-      {text}
-      {l && (
-        <>
-          {" "}
-          {l.live ? (
-            <Link className="hm-link" href={l.href}>
-              {l.label}
-            </Link>
-          ) : (
-            <LiveLink className="hm-link" href={l.href}>
-              {l.label}
-            </LiveLink>
-          )}
-        </>
-      )}
-    </p>
-  );
-}
+import { GATED, isApproved } from "@/content/gated";
+import { FAQ_SETS, faqsByIds } from "@/lib/faqs";
 
 // Only approved answers render; the whole section stays hidden until at least one is approved.
 export default function HomeFaq() {
-  const shown = HOME_FAQ.flatMap((item) => {
-    const text = gatedText(item.answerGate);
-    return text ? [{ item, text }] : [];
-  });
+  const shown = faqsByIds(FAQ_SETS.home.ids).filter((entry) => entry.gate && isApproved(entry.gate) && GATED[entry.gate].text != null);
   if (shown.length === 0) return null;
+  const openIds: readonly string[] = FAQ_SETS.home.open;
   return (
     <section className="sec" id="s-faq" aria-labelledby="hm-faq-h">
       <div className="wrap">
@@ -47,17 +21,17 @@ export default function HomeFaq() {
           <style>{"@layer base{.hm-faq-ans[hidden]{display:block!important}}"}</style>
         </noscript>
         <div className="hm-faq">
-          {shown.map(({ item, text }) =>
-            item.key ? (
-              <div className="hm-faq-open" key={item.id}>
-                <h3>{item.question}</h3>
+          {shown.map((entry) =>
+            openIds.includes(entry.id) ? (
+              <div className="hm-faq-open" key={entry.id}>
+                <h3>{entry.question}</h3>
                 <div className="hm-faq-ans">
-                  <Answer item={item} text={text} />
+                  <FaqAnswer answer={entry.answer} />
                 </div>
               </div>
             ) : (
-              <FaqDisclosure key={item.id} id={item.id} question={item.question}>
-                <Answer item={item} text={text} />
+              <FaqDisclosure key={entry.id} id={entry.id} question={entry.question}>
+                <FaqAnswer answer={entry.answer} />
               </FaqDisclosure>
             ),
           )}

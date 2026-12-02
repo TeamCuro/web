@@ -10,6 +10,9 @@ export const INSTANT_PAYOUT_BPS = 150;
 export const BANK_FUNDING_CENTS = 0;
 export const STANDARD_PAYOUT_CENTS = 0;
 
+// TODO(product): confirm payout timing. null renders a visible TodoMark; never write a timing claim until product signs off (GATED.payoutTiming).
+export const PAYOUT_TIMING: { standard: string | null; instant: string | null } = { standard: null, instant: null };
+
 /** Wallet payout row on /pricing. Hidden until counsel clears it. */
 export const SHOW_WALLET_PAYOUT = false;
 

@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
 import ResponsiveTable from "@/components/ResponsiveTable";
 import JsonLd from "@/components/JsonLd";
-import { faqPageSchema, type FaqItem } from "@/lib/schema";
+import { faqPageSchema } from "@/lib/schema";
+import { FAQ_SETS, faqPlainText, faqsByIds } from "@/lib/faqs";
 import {
   CARD_FUNDING_LABEL,
   INSTANT_PAYOUT_LABEL,
@@ -22,30 +23,8 @@ export const metadata: Metadata = {
     "Fidura pricing: $0 for checks paid from your bank account and standard bank deposits, 2.9% + $0.30 to pay by debit card, instant payout to a debit card (1.5% fee). No monthly fees.",
 };
 
-// Single source for the visible FAQ and the FAQPage JSON-LD; keep them identical.
-const PRICING_FAQ: readonly FaqItem[] = [
-  {
-    question: "Is there a signup or monthly fee?",
-    answer: "No. There are no subscriptions, monthly fees, or signup fees.",
-  },
-  {
-    question: "Are there any hidden fees?",
-    answer: "No. Every fee is shown before you confirm a payment, so you see the exact cost up front.",
-  },
-  {
-    question: "What\u2019s the cheapest way to send?",
-    answer: "Pay from your bank account. Checks paid from your bank account and standard bank deposits are free.",
-  },
-  {
-    question: "Who pays the instant payout fee?",
-    answer: `The person you pay, only if they choose instant payout to a debit card (${INSTANT_PAYOUT_LABEL} fee). It comes out of their payment.`,
-  },
-  {
-    question: "What about physical check delivery?",
-    answer:
-      "We\u2019re not publishing that fee yet. When it\u2019s available, you\u2019ll see the exact cost before you confirm the payment.",
-  },
-];
+// Single source for the visible FAQ and the FAQPage JSON-LD (lib/faqs.ts); keep them identical.
+const PRICING_FAQ = faqsByIds(FAQ_SETS.pricing.ids).map((e) => ({ question: e.question, answer: faqPlainText(e) }));
 
 const EXAMPLES = pricingExamples();
 

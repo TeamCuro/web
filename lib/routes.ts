@@ -11,6 +11,7 @@ export const ROUTE_LAST_MODIFIED = {
   "/partners": "2026-12-01T12:00:00+05:00",
   "/pricing": "2026-12-01T12:00:00+05:00",
   "/contact": "2026-12-02T09:00:00+05:00",
+  "/help": "2026-12-02T10:00:00+05:00",
   "/about": "2026-12-02T09:00:00+05:00",
   "/terms": "2026-12-02T09:00:00+05:00",
   "/privacy": "2026-11-23T19:19:19+05:00",
@@ -19,5 +20,6 @@ export const ROUTE_LAST_MODIFIED = {
 export const LIVE_ROUTES = Object.keys(ROUTE_LAST_MODIFIED);
 
 export function isLive(path: string): boolean {
-  return LIVE_ROUTES.includes(path);
+  // Anchors count: "/security#qr-code" is live when "/security" is.
+  return LIVE_ROUTES.includes(path.split("#")[0]);
 }

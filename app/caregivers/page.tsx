@@ -7,7 +7,8 @@ import PhoneLink from "@/components/PhoneLink";
 import TrustRow from "@/components/TrustRow";
 import TodoMark from "@/components/TodoMark";
 import AudienceFaq from "@/components/AudienceFaq";
-import { CAREGIVERS, CAREGIVER_FAQ, WALKTHROUGH_HREF } from "@/content/audience";
+import { CAREGIVERS, WALKTHROUGH_HREF } from "@/content/audience";
+import { FAQ_SETS, faqsByIds } from "@/lib/faqs";
 import { SUPPORT_PHONE } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -344,7 +345,7 @@ export default function CaregiversPage() {
         </section>
 
         {/* FAQ */}
-        <AudienceFaq items={CAREGIVER_FAQ} eyebrow={CAREGIVERS.faq.eyebrow} heading={CAREGIVERS.faq.h2} idPrefix="cg" />
+        <AudienceFaq items={faqsByIds(FAQ_SETS.caregivers.ids)} openIds={FAQ_SETS.caregivers.open} eyebrow={CAREGIVERS.faq.eyebrow} heading={CAREGIVERS.faq.h2} idPrefix="cg" />
 
         {/* FIDUCIARY QUOTE SLOT */}
         <section className="sec-sm bg-tint">

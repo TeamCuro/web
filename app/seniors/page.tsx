@@ -9,7 +9,8 @@ import QrPicture from "@/components/QrPicture";
 import { findApprovedStat, formatSourceDate } from "@/lib/claimsLibrary";
 import { FiduraCheck } from "@/components/home/HeroCheck";
 import AudienceFaq from "@/components/AudienceFaq";
-import { SENIORS, SENIOR_FAQ } from "@/content/audience";
+import { SENIORS } from "@/content/audience";
+import { FAQ_SETS, faqsByIds } from "@/lib/faqs";
 import { SUPPORT_PHONE } from "@/lib/contact";
 import { SUPPORT_PROMISES } from "@/lib/support";
 
@@ -214,7 +215,7 @@ export default function SeniorsPage() {
         </section>
 
         {/* FAQ */}
-        <AudienceFaq items={SENIOR_FAQ} eyebrow={SENIORS.faq.eyebrow} heading={SENIORS.faq.h2} idPrefix="sr" />
+        <AudienceFaq items={faqsByIds(FAQ_SETS.seniors.ids)} openIds={FAQ_SETS.seniors.open} eyebrow={SENIORS.faq.eyebrow} heading={SENIORS.faq.h2} idPrefix="sr" />
 
         {/* CTA BAND */}
         <section className="sec-sm">
