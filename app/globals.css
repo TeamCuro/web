@@ -1596,3 +1596,30 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .sx-qr-pic { flex: none; padding: 6px; }
 .sx-more { margin: 0; font-size: 18px; color: var(--fg-2); }
 @media (max-width: 600px) { .sx-body { margin-left: 0; } .sx-qr { flex-direction: column; gap: 16px; } }
+
+/* /receive */
+.rcv-callout { border: 2px solid var(--color-primary); border-left-width: 8px; border-radius: 16px; background: #fff; padding: 20px 22px; max-width: 640px; }
+.rcv-callout p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--color-primary); }
+.rcv-steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
+.rcv-step { display: flex; gap: 16px; align-items: flex-start; }
+.rcv-num { flex: none; width: 52px; height: 52px; border-radius: 999px; background: var(--color-primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 800 28px/1 var(--font-heading); }
+.rcv-body { min-width: 0; flex: 1; }
+.rcv-body h3 { margin: 4px 0 8px; font-size: 1.4rem; line-height: 1.25; color: var(--color-primary); }
+.rcv-body p, .rcv-p, .rcv-list, .rcv-timing { font-size: 18px; line-height: 1.55; color: var(--fg-2); }
+.rcv-body p { margin: 0 0 12px; }
+.rcv-body a, .rcv-p a, .rcv-links a { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.rcv-qr { margin-top: 4px; border: 1px solid var(--border-ui); border-radius: 12px; max-width: 100%; height: auto; }
+.rcv-opts { display: grid; gap: 14px; }
+.rcv-opt { border: 1px solid var(--border-ui); border-radius: 16px; background: #fff; padding: 16px 18px; }
+.rcv-opt h4 { margin: 0 0 6px; font: 700 1.15rem/1.3 var(--font-heading); color: var(--color-primary); }
+.rcv-opt p { margin: 0 0 4px; }
+.rcv-fee { font-size: 1.15rem; }
+.rcv-timing, .rcv-list { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.rcv-timing { list-style: none; padding-left: 0; }
+.rcv-p { margin: 0 0 14px; }
+.rcv-call { margin-top: 20px; }
+.rcv-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 18px; }
+.rcv-links a, .rcv-p a { display: inline-flex; align-items: center; min-height: 44px; }
+.rcv-body a:focus-visible, .rcv-p a:focus-visible, .rcv-links a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+@media (min-width: 720px) { .rcv-opts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 400px) { .rcv-num { width: 44px; height: 44px; font-size: 24px; } .rcv-step { gap: 12px; } }
