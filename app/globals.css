@@ -1633,3 +1633,11 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .a11y-list { margin: 0 0 14px; padding-left: 24px; }
 .a11y-list li { margin-bottom: 8px; }
 .a11y-body a { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 404 */
+.nf-links { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.nf-links a { display: flex; align-items: center; min-height: 56px; padding: 12px 20px; background: #fff; border: 1px solid var(--border-ui); border-radius: 12px; font: 700 18px/1.3 var(--font-heading); color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
+.nf-links a:hover { color: var(--color-action-hover); }
+.nf-links a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.nf-call { font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+@media (min-width: 720px) { .nf-links { grid-template-columns: 1fr 1fr; } }
