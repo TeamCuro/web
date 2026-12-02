@@ -112,7 +112,7 @@ The rule: `scripts/check-claims.mjs` validates the library on every run and fail
 
 ## Form Submissions
 
-Every lead form on the site (waitlist, contact, partner) shares the same [FormSubmit.co](https://formsubmit.co) integration in `lib/formsubmit.ts`. It POSTs JSON to `https://formsubmit.co/ajax/0419ebb025863ab88db0f5f681c6f88f`, which emails the submission to the configured address.
+Every lead form on the site (waitlist, contact, partner) shares the same [FormSubmit.co](https://formsubmit.co) integration in `lib/formsubmit.ts`. It POSTs form-encoded data to `https://formsubmit.co/ajax/1882ef500fdb4cae148944414f5c9e15`, the activated FormSubmit alias for info@fidurapay.com.
 
 **How it works:**
 1. The form POSTs to `https://formsubmit.co/ajax/<endpoint>` via `fetch`

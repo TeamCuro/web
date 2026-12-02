@@ -1,4 +1,6 @@
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/0419ebb025863ab88db0f5f681c6f88f";
+// FormSubmit alias for info@fidurapay.com (activated). Using the alias keeps the address
+// out of the client bundle.
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/1882ef500fdb4cae148944414f5c9e15";
 
 export type FormSubmitResult = { ok: true } | { ok: false; message: string };
 
@@ -25,15 +27,30 @@ export function submitPartnerLead(lead: PartnerLead): Promise<FormSubmitResult> 
  * payload shape.
  */
 export async function submitLead(payload: Record<string, unknown>): Promise<FormSubmitResult> {
-  try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+  // Form-encoded body with only safelisted headers makes this a CORS "simple request":
+  // no OPTIONS preflight, so one round trip to FormSubmit instead of two. FormSubmit sits
+  // behind Cloudflare and intermittently answers 522/timeouts without CORS headers, which
+  // the browser reports as a CORS error and fetch rejects with a TypeError.
+  const body = new URLSearchParams();
+  for (const [key, value] of Object.entries(payload)) {
+    if (value !== undefined && value !== null) body.append(key, String(value));
+  }
+  const send = () =>
+    fetch(FORMSUBMIT_ENDPOINT, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
+      headers: { Accept: "application/json" },
+      body,
     });
+
+  try {
+    let response: Response;
+    try {
+      response = await send();
+    } catch {
+      // Network-level failure (outage, 522 without CORS headers): retry once after a short pause.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      response = await send();
+    }
 
     const rawResponse = await response.text();
     let result: Record<string, unknown> | null = null;
