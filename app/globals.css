@@ -1623,3 +1623,13 @@ p a:not(.btn), label a:not(.btn) { text-decoration-line: underline; text-underli
 .rcv-body a:focus-visible, .rcv-p a:focus-visible, .rcv-links a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 @media (min-width: 720px) { .rcv-opts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 400px) { .rcv-num { width: 44px; height: 44px; font-size: 24px; } .rcv-step { gap: 12px; } }
+
+/* /accessibility */
+.a11y-reviewed { margin-top: 12px; font-size: 16px; color: var(--fg-muted); }
+.a11y-body { max-width: 65ch; }
+.a11y-body h2 { margin: 40px 0 12px; }
+.a11y-body p, .a11y-list li { font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+.a11y-body p { margin: 0 0 14px; }
+.a11y-list { margin: 0 0 14px; padding-left: 24px; }
+.a11y-list li { margin-bottom: 8px; }
+.a11y-body a { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }

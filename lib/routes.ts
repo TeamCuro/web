@@ -15,6 +15,7 @@ export const ROUTE_LAST_MODIFIED = {
   "/help": "2026-12-02T10:00:00+05:00",
   "/security": "2026-12-02T11:00:00+05:00",
   "/about": "2026-12-02T09:00:00+05:00",
+  "/accessibility": "2026-12-02T13:00:00+05:00",
   "/terms": "2026-12-02T09:00:00+05:00",
   "/privacy": "2026-11-23T19:19:19+05:00",
 } as const satisfies Record<string, string>;
